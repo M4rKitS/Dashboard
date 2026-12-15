@@ -28,7 +28,7 @@ export function Proyectos() {
 
       <section className="tarjeta" aria-labelledby="lista-titulo">
         <h2 id="lista-titulo" className="etiqueta">
-          Proyectos
+          Clientes y proyectos propios
         </h2>
         {proyectos.length === 0 ? (
           <p className="secundario proyectos-vacio">{POR_ANADIR} Todavía no hay proyectos.</p>
