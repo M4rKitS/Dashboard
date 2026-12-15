@@ -1,0 +1,11 @@
+{
+  // Un solo Worker: sirve la web, la API en /api y, más adelante, los avisos programados.
+  "name": "panel-m4rkits",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Las rutas del panel las resuelve React Router en el navegador.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  }
+}
