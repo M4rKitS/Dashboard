@@ -61,6 +61,7 @@ function DialogoLead({ lead, onCerrar, onCambio }: { lead?: Lead; onCerrar: () =
       categoria: "fria",
       etapa: "Prospecto",
       nota: lead.anguloVenta,
+      proyecto: { sector: lead.sector },
     });
     if (bien) {
       await ejecutar(() => llamar("PATCH", `/api/leads/${lead.id}`, { contacto: lead.contacto === "nuevo" ? "contactado" : lead.contacto }));

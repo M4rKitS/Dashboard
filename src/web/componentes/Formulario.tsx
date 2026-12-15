@@ -9,6 +9,8 @@ export interface CampoForm {
   opciones?: { valor: string; texto: string }[];
   requerido?: boolean;
   ayuda?: string;
+  /** Sugerencias para escribir más rápido; el campo sigue siendo libre. */
+  sugerencias?: string[];
 }
 
 export type Valores = Record<string, string | boolean>;
@@ -123,10 +125,18 @@ export function Formulario({ titulo, campos, inicial, onGuardar, onBorrar, aviso
                 ) : (
                   <input
                     {...comun}
+                    list={c.sugerencias ? `${id}-lista` : undefined}
                     type={c.tipo === "fecha" ? "date" : c.tipo === "hora" ? "time" : c.tipo === "numero" ? "number" : "text"}
                     step={c.tipo === "numero" ? "any" : undefined}
                     onChange={(e) => poner(c.id, e.target.value)}
                   />
+                )}
+                {c.sugerencias && (
+                  <datalist id={`${id}-lista`}>
+                    {c.sugerencias.map((s) => (
+                      <option key={s} value={s} />
+                    ))}
+                  </datalist>
                 )}
                 {c.ayuda && <p className="secundario formulario-ayuda">{c.ayuda}</p>}
               </div>
