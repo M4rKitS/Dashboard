@@ -1,0 +1,109 @@
+.calendario-barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calendario-mes {
+  min-width: 190px;
+  font-size: 1.625rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendario-nota {
+  margin: 12px 0;
+}
+
+.calendario {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendario th {
+  padding: 8px;
+  border-bottom: 2px solid var(--borde);
+  color: var(--nota);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.calendario td {
+  height: 112px;
+  padding: 6px;
+  border: 1px solid var(--borde);
+  vertical-align: top;
+}
+
+.calendario td.fuera {
+  background: var(--fondo);
+}
+
+.dia {
+  display: inline-block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.fuera .dia {
+  color: var(--texto-secundario);
+}
+
+.dia.hoy {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--azul);
+  color: #fff;
+}
+
+/* Tonos de evento dentro de la paleta; cada tipo también se distingue por su texto. */
+.evento {
+  display: block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.evento.llamada {
+  background: var(--azul);
+  color: #fff;
+}
+
+.evento.reunion {
+  background: var(--azul-profundo);
+  color: #fff;
+}
+
+.evento.entrega {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.evento.demo {
+  background: var(--cian);
+  color: var(--tinta);
+}
+
+.evento.paso {
+  border: 1px dashed var(--nota);
+  background: var(--tarjeta);
+  color: var(--nota);
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 16px;
+}
+
+.leyenda .evento {
+  display: inline-block;
+  margin-top: 0;
+}
