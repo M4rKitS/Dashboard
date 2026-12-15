@@ -22,7 +22,8 @@ export default defineConfig({
         display: "standalone",
         background_color: "#F4F7FB",
         theme_color: "#0B1F3A",
-        // Los iconos cuadrados 192 y 512 se añaden en cuanto estén los archivos de marca.
+        // Falta el icono de 512 px: se añade aquí en cuanto exista el archivo de marca.
+        icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
       },
       workbox: {
         // La API nunca se sirve desde la caché del navegador.
