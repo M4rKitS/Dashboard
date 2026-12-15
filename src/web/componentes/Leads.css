@@ -1,0 +1,44 @@
+.leads-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 14px;
+}
+
+.leads-filtros .campo {
+  flex: 1 1 180px;
+}
+
+.leads-cuenta {
+  margin: 12px 0;
+}
+
+.leads-telefono {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.leads-estado {
+  min-width: 140px;
+}
+
+.leads-mas {
+  margin-top: 14px;
+}
+
+.leads-mensaje {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-control);
+  font-weight: 600;
+}
+
+.leads-acciones {
+  margin-top: 18px;
+}
+
+.leads-acciones a {
+  text-decoration: none;
+}

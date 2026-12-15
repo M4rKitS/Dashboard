@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { AvisoError } from "../componentes/AvisoError";
 import { Cabecera } from "../componentes/Cabecera";
 import { DialogoEmbudo, DialogoProyecto, DialogoTarjeta } from "../componentes/Dialogos";
+import { Leads } from "../componentes/Leads";
 import { useDatos } from "../datos/DatosProvider";
 import type { Proyecto } from "../datos/tipos";
 import { tarjetaDe } from "../lib/relaciones";
@@ -78,33 +79,7 @@ export function Prospeccion() {
         )}
       </section>
 
-      <section className="tarjeta" aria-labelledby="leads-titulo">
-        <h2 id="leads-titulo" className="etiqueta">
-          Lista de leads
-        </h2>
-        <p className="secundario embudo-nota">leads-instaladores-levante · 333 filas, se cargan en la Fase 2</p>
-        <div className="tabla-caja">
-          <table className="tabla leads-tabla">
-            <thead>
-              <tr>
-                <th scope="col">Puntuación</th>
-                <th scope="col">Nombre</th>
-                <th scope="col">Ciudad</th>
-                <th scope="col">Estado web</th>
-                <th scope="col">Sector</th>
-                <th scope="col">Ángulo de venta</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td colSpan={6} className="secundario">
-                  {POR_ANADIR} Todavía no hay leads cargados.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <Leads />
 
       <section aria-labelledby="proyectos-titulo">
         <div className="seccion-cabecera">

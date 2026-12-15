@@ -21,3 +21,4 @@ datos-iniciales.*.json
 node_modules.nosync/
 node_modules
 semilla.sql
+leads.sql

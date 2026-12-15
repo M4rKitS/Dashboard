@@ -12,6 +12,7 @@
     "icloud": "[ -L node_modules ] || { rm -rf node_modules.nosync && mv node_modules node_modules.nosync && ln -s node_modules.nosync node_modules; }",
     "db:generar": "drizzle-kit generate",
     "db:migrar": "wrangler d1 migrations apply DB --local --persist-to \"${PANEL_DATOS:-$HOME/Library/Application Support/PanelM4rKitS/datos}\"",
+    "db:leads": "node scripts/importar-leads.mjs && wrangler d1 execute DB --local --persist-to \"${PANEL_DATOS:-$HOME/Library/Application Support/PanelM4rKitS/datos}\" --file=leads.sql",
     "db:semilla": "node scripts/generar-semilla.mjs && wrangler d1 execute DB --local --persist-to \"${PANEL_DATOS:-$HOME/Library/Application Support/PanelM4rKitS/datos}\" --file=semilla.sql",
     "iniciar": "vite preview --host 127.0.0.1 --port 5180 --strictPort",
     "servicio": "node scripts/servicio.mjs",
