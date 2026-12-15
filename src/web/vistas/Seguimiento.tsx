@@ -1,7 +1,9 @@
 import { useState, type DragEvent } from "react";
+import { AvisoError } from "../componentes/AvisoError";
 import { Cabecera } from "../componentes/Cabecera";
+import { DialogoTarjeta } from "../componentes/Dialogos";
 import { useDatos } from "../datos/DatosProvider";
-import { ETAPAS, type Categoria } from "../datos/tipos";
+import { ETAPAS, type Categoria, type Tarjeta } from "../datos/tipos";
 import { valor } from "../lib/texto";
 import "./Seguimiento.css";
 
@@ -16,7 +18,9 @@ const filtros: { id: Filtro; nombre: string }[] = [
 const nombresRelacion = { cliente: "Cliente", prospecto: "Prospecto", propio: "Proyecto propio" } as const;
 
 export function Seguimiento() {
-  const { datos, moverTarjeta, aviso, cerrarAviso } = useDatos();
+  const { datos, moverTarjeta } = useDatos();
+  // Ventana abierta: nueva tarjeta (en una columna), o edición de una existente.
+  const [dialogo, setDialogo] = useState<{ tarjeta?: Tarjeta; etapa?: string } | null>(null);
   const [filtro, setFiltro] = useState<Filtro>("todos");
   // Tarjeta que se está arrastrando y columna sobre la que está.
   const [arrastrando, setArrastrando] = useState<string | null>(null);
@@ -53,17 +57,17 @@ export function Seguimiento() {
         subtitulo="Cada cliente y prospecto en su etapa. Arrastra una tarjeta a otra columna, o usa «Mover a»."
       />
 
-      {aviso && (
-        <div className="aviso-error" role="alert">
-          <span>{aviso}</span>
-          <button type="button" className="boton-claro" onClick={cerrarAviso}>
-            Cerrar
-          </button>
-        </div>
-      )}
+      <AvisoError />
+      {dialogo && <DialogoTarjeta tarjeta={dialogo.tarjeta} etapa={dialogo.etapa} onCerrar={() => setDialogo(null)} />}
       <p className="solo-lector" role="status">
         {anuncio}
       </p>
+
+      <div className="acciones">
+        <button type="button" className="boton" onClick={() => setDialogo({})}>
+          Nueva tarjeta
+        </button>
+      </div>
 
       <div role="group" aria-label="Filtrar el seguimiento" className="filtros">
         <span className="secundario">Filtrar</span>
@@ -104,6 +108,9 @@ export function Seguimiento() {
                 </h2>
                 <span aria-label={`${tarjetas.length} ${tarjetas.length === 1 ? "tarjeta" : "tarjetas"}`}>{tarjetas.length}</span>
               </div>
+              <button type="button" className="enlace-boton columna-anadir" onClick={() => setDialogo({ etapa })}>
+                + Añadir en {etapa}
+              </button>
               {tarjetas.map((t) => (
                 <article
                   key={t.id}
@@ -126,6 +133,9 @@ export function Seguimiento() {
                   <p>{valor(t.nota)}.</p>
                   <p className="siguiente">Siguiente: {valor(t.siguiente)}</p>
                   {t.enPausa && <span className="chip">En pausa</span>}
+                  <button type="button" className="boton-claro boton-pequeno" onClick={() => setDialogo({ tarjeta: t })}>
+                    Editar {t.nombre}
+                  </button>
                   {/* Alternativa al arrastre para teclado y pantallas táctiles. */}
                   <div className="campo ficha-mover">
                     <label htmlFor={`mover-${t.id}`}>Mover {t.nombre} a</label>

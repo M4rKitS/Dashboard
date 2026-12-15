@@ -30,3 +30,20 @@
   margin-top: 4px;
   color: var(--cian-claro);
 }
+
+.recordatorio {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--borde);
+}
+
+.recordatorio .enlace-boton {
+  flex: none;
+  margin-top: 12px;
+}
+
+.recordatorios-hechos {
+  margin-top: 20px;
+}

@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router";
+import { AvisoError } from "../componentes/AvisoError";
 import { Cabecera } from "../componentes/Cabecera";
+import { DialogoEmbudo, DialogoTarea, DialogoTarifas } from "../componentes/Dialogos";
 import { useDatos } from "../datos/DatosProvider";
-import { mesActual } from "../lib/fechas";
+import type { Tarea } from "../datos/tipos";
+import { fechaCorta, hoyISO, mesActual } from "../lib/fechas";
 import { POR_ANADIR } from "../lib/texto";
 import "./Resumen.css";
 
@@ -24,6 +28,10 @@ function Cifra({ etiqueta, valor, nota }: CifraProps) {
 export function Resumen() {
   const { datos, marcarTarea } = useDatos();
   const { embudo, tarifas, tarjetas, tareasSemana } = datos;
+  // Ventana abierta: tarea nueva o editada, cifras del embudo o tarifas.
+  const [ventana, setVentana] = useState<{ tipo: "tarea"; tarea?: Tarea } | { tipo: "embudo" } | { tipo: "tarifas" } | null>(null);
+  const hoy = hoyISO(datos.ajustes.zonaHoraria);
+  const proximos = datos.recordatorios.filter((r) => !r.hecho && r.fecha >= hoy).slice(0, 4);
   const hechas = tareasSemana.filter((t) => t.hecha).length;
 
   const clientes = datos.proyectos.filter((p) => p.tipo === "cliente");
@@ -36,6 +44,11 @@ export function Resumen() {
         etiqueta={mesActual(datos.ajustes.zonaHoraria)}
         subtitulo="Clientes, prospección, webs y proyectos propios en una sola pantalla."
       />
+
+      <AvisoError />
+      {ventana?.tipo === "tarea" && <DialogoTarea tarea={ventana.tarea} onCerrar={() => setVentana(null)} />}
+      {ventana?.tipo === "embudo" && <DialogoEmbudo onCerrar={() => setVentana(null)} />}
+      {ventana?.tipo === "tarifas" && <DialogoTarifas onCerrar={() => setVentana(null)} />}
 
       <section aria-label="Cifras" className="cifras">
         <Cifra
@@ -61,6 +74,11 @@ export function Resumen() {
         />
         <Cifra etiqueta="Cobrado" valor="[ ]" nota="por añadir" />
       </section>
+      <div className="acciones">
+        <button type="button" className="boton-claro boton-pequeno" onClick={() => setVentana({ tipo: "embudo" })}>
+          {embudo ? "Editar cifras del embudo" : "Añadir cifras del embudo"}
+        </button>
+      </div>
 
       <div className="resumen-cuerpo">
         <section className="tarjeta semana" aria-labelledby="semana-titulo">
@@ -71,6 +89,11 @@ export function Resumen() {
             <p className="secundario">
               {hechas} de {tareasSemana.length} hechas
             </p>
+          </div>
+          <div className="acciones semana-acciones">
+            <button type="button" className="boton boton-pequeno" onClick={() => setVentana({ tipo: "tarea" })}>
+              Nueva tarea
+            </button>
           </div>
           {tareasSemana.length === 0 ? (
             <p className="secundario">{POR_ANADIR} Todavía no hay tareas esta semana.</p>
@@ -85,6 +108,10 @@ export function Resumen() {
                       {t.contexto && <span className="secundario tarea-contexto">{t.contexto}</span>}
                     </span>
                   </label>
+                  <button type="button" className="enlace-boton tarea-editar" onClick={() => setVentana({ tipo: "tarea", tarea: t })}>
+                    Editar
+                    <span className="solo-lector"> {t.titulo}</span>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -96,9 +123,21 @@ export function Resumen() {
             <h2 id="recordatorios-titulo" className="etiqueta">
               Próximos recordatorios
             </h2>
-            <p className="resumen-texto">
-              Aún no hay ninguno. Se crean desde cualquier tarjeta, evento o tarea, con fecha, hora y repetición.
-            </p>
+            {proximos.length === 0 ? (
+              <p className="resumen-texto">Aún no hay ninguno. Se crean con fecha, hora y repetición.</p>
+            ) : (
+              <ul className="resumen-proximos">
+                {proximos.map((r) => (
+                  <li key={r.id}>
+                    <span className="tarea-titulo">{r.titulo}</span>
+                    <span className="secundario tarea-contexto">
+                      {fechaCorta(r.fecha)}
+                      {r.hora && ` · ${r.hora}`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <Link className="boton" to="/recordatorios">
               Ir a recordatorios
             </Link>
@@ -125,6 +164,9 @@ export function Resumen() {
               </div>
             </dl>
             {tarifas && <p>Pago: {tarifas.pago}.</p>}
+            <button type="button" className="boton-claro boton-pequeno tarifas-editar" onClick={() => setVentana({ tipo: "tarifas" })}>
+              {tarifas ? "Editar tarifas" : "Añadir tarifas"}
+            </button>
           </section>
         </div>
       </div>

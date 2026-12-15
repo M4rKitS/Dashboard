@@ -43,7 +43,22 @@
   font-weight: 600;
 }
 
-.sistema p {
+.sistema-contenido {
   margin-bottom: 6px;
   color: var(--nota);
+  white-space: pre-wrap;
+}
+
+.proyectos-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.proyecto-editar {
+  display: flex;
+  margin-top: 6px;
+  font-weight: 600;
 }

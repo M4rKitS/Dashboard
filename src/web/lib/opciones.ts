@@ -1,0 +1,34 @@
+import type { Datos } from "../datos/tipos";
+import { ESTADOS_LEAD, ETAPAS, REPETICIONES, TIPOS_EVENTO } from "../datos/tipos";
+
+// Listas de opciones de los formularios, con el texto que ve el usuario.
+export const opcionesEtapa = ETAPAS.map((e) => ({ valor: e, texto: e }));
+
+export const opcionesCategoria = [
+  { valor: "cercana", texto: "Red cercana" },
+  { valor: "fria", texto: "Prospección fría" },
+];
+
+export const opcionesTipoProyecto = [
+  { valor: "cliente", texto: "Cliente" },
+  { valor: "prospecto", texto: "Prospecto" },
+  { valor: "propio", texto: "Proyecto propio" },
+];
+
+const textoEvento = { llamada: "Llamada", reunion: "Reunión", entrega: "Entrega", demo: "Demo", otro: "Otro" } as const;
+export const nombreEvento = textoEvento;
+export const opcionesEvento = TIPOS_EVENTO.map((t) => ({ valor: t, texto: textoEvento[t] }));
+
+const textoRepeticion = { ninguna: "No se repite", diaria: "Cada día", semanal: "Cada semana", mensual: "Cada mes" } as const;
+export const nombreRepeticion = textoRepeticion;
+export const opcionesRepeticion = REPETICIONES.map((r) => ({ valor: r, texto: textoRepeticion[r] }));
+
+const textoLead = { nuevo: "Nuevo", contactado: "Contactado", interesado: "Interesado", descartado: "Descartado" } as const;
+export const nombreLead = textoLead;
+export const opcionesLead = ESTADOS_LEAD.map((e) => ({ valor: e, texto: textoLead[e] }));
+
+/** «Ninguno» más todos los proyectos, para elegir a cuál se refiere un evento o un aviso. */
+export const opcionesProyecto = (datos: Datos) => [
+  { valor: "", texto: "Ninguno" },
+  ...datos.proyectos.map((p) => ({ valor: p.id, texto: p.nombre })),
+];

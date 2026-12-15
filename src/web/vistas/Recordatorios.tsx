@@ -1,24 +1,71 @@
+import { useState } from "react";
+import { AvisoError } from "../componentes/AvisoError";
 import { Cabecera } from "../componentes/Cabecera";
+import { DialogoRecordatorio } from "../componentes/Dialogos";
+import { useDatos } from "../datos/DatosProvider";
+import type { Recordatorio } from "../datos/tipos";
+import { fechaCorta, hoyISO } from "../lib/fechas";
+import { nombreRepeticion } from "../lib/opciones";
 import "./Recordatorios.css";
 
-// Fase 1: solo el esqueleto de la vista. Crear, aplazar y marcar como hecho llegan en la Fase 5.
+// Los avisos se guardan aquí. Que el Mac los muestre como notificación llega en la Fase 5.
 export function Recordatorios() {
+  const { datos, guardar } = useDatos();
+  const [ventana, setVentana] = useState<{ recordatorio?: Recordatorio } | null>(null);
+  const hoy = hoyISO(datos.ajustes.zonaHoraria);
+  const pendientes = datos.recordatorios.filter((r) => !r.hecho);
+  const hechos = datos.recordatorios.filter((r) => r.hecho);
+  const proyecto = (id: string | null) => datos.proyectos.find((p) => p.id === id)?.nombre;
+
+  const fila = (r: Recordatorio) => (
+    <li key={r.id} className="recordatorio">
+      <label className="tarea">
+        <input type="checkbox" checked={r.hecho} onChange={(e) => void guardar("PATCH", `/api/recordatorios/${r.id}`, { hecho: e.target.checked })} />
+        <span>
+          <span className="tarea-titulo">{r.titulo}</span>
+          <span className="secundario tarea-contexto">
+            {r.fecha < hoy && !r.hecho && "Vencido · "}
+            {fechaCorta(r.fecha)}
+            {r.hora && ` · ${r.hora}`}
+            {r.repeticion !== "ninguna" && ` · ${nombreRepeticion[r.repeticion]}`}
+            {proyecto(r.proyectoId) && ` · ${proyecto(r.proyectoId)}`}
+          </span>
+          {r.nota && <span className="secundario tarea-contexto">{r.nota}</span>}
+        </span>
+      </label>
+      <button type="button" className="enlace-boton" onClick={() => setVentana({ recordatorio: r })}>
+        Editar<span className="solo-lector"> {r.titulo}</span>
+      </button>
+    </li>
+  );
+
   return (
     <>
-      <Cabecera
-        etiqueta="Recordatorios"
-        subtitulo="Avisos en el móvil y por correo, con repetición y aplazamiento."
-      />
+      <Cabecera etiqueta="Recordatorios" subtitulo="Avisos con fecha, hora y repetición. Se pueden crear, cambiar y borrar." />
+      <AvisoError />
+      {ventana && <DialogoRecordatorio recordatorio={ventana.recordatorio} onCerrar={() => setVentana(null)} />}
 
       <div className="recordatorios-cuerpo">
         <section className="tarjeta" aria-labelledby="pendientes-titulo">
-          <h2 id="pendientes-titulo" className="etiqueta">
-            Pendientes
-          </h2>
-          <p className="recordatorios-vacio">
-            Aún no hay recordatorios. Se crearán desde cualquier tarjeta, evento o tarea, con fecha, hora y
-            repetición diaria, semanal o mensual.
-          </p>
+          <div className="seccion-cabecera">
+            <h2 id="pendientes-titulo" className="etiqueta">
+              Pendientes
+            </h2>
+            <button type="button" className="boton" onClick={() => setVentana({})}>
+              Nuevo recordatorio
+            </button>
+          </div>
+          {pendientes.length === 0 ? (
+            <p className="recordatorios-vacio">No hay recordatorios pendientes.</p>
+          ) : (
+            <ul>{pendientes.map(fila)}</ul>
+          )}
+          {hechos.length > 0 && (
+            <>
+              <h3 className="etiqueta recordatorios-hechos">Hechos</h3>
+              <ul>{hechos.map(fila)}</ul>
+            </>
+          )}
         </section>
 
         <section className="tarjeta oscura" aria-labelledby="aviso-titulo">
@@ -30,7 +77,7 @@ export function Recordatorios() {
             <p>Tienes un recordatorio pendiente.</p>
             <p className="aviso-enlace">Abrir el panel</p>
           </div>
-          <p>Sin nombres de clientes ni datos: solo un título genérico y un enlace.</p>
+          <p>Notificación del Mac, sin nombres de clientes ni datos: solo un título genérico. Llega en la Fase 5.</p>
         </section>
       </div>
     </>

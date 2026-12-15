@@ -1,15 +1,20 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
+import { AvisoError } from "../componentes/AvisoError";
 import { Cabecera } from "../componentes/Cabecera";
+import { Comentarios } from "../componentes/Comentarios";
+import { DialogoProyecto, DialogoTarjeta } from "../componentes/Dialogos";
 import { useDatos } from "../datos/DatosProvider";
 import { fechaCorta } from "../lib/fechas";
 import { tarjetaDe } from "../lib/relaciones";
 import { valor } from "../lib/texto";
 import "./FichaProspecto.css";
 
-// Ficha de un proyecto de prospección. Es de solo lectura hasta la Fase 2.
+// Ficha de un proyecto de prospección: datos, comentarios y botones para editarla o borrarla.
 export function FichaProspecto() {
   const { id } = useParams();
   const { datos } = useDatos();
+  const [editando, setEditando] = useState(false);
   const proyecto = datos.proyectos.find((p) => p.id === id && p.tipo === "prospecto");
 
   if (!proyecto) {
@@ -28,9 +33,21 @@ export function FichaProspecto() {
   return (
     <>
       <Cabecera etiqueta={proyecto.nombre} subtitulo={valor(proyecto.lugar)} />
-      <Link className="boton-claro ficha-volver" to="/prospeccion">
-        ← Volver a Prospección
-      </Link>
+      <AvisoError />
+      {editando &&
+        (tarjeta ? (
+          <DialogoTarjeta tarjeta={tarjeta} onCerrar={() => setEditando(false)} />
+        ) : (
+          <DialogoProyecto proyecto={proyecto} onCerrar={() => setEditando(false)} />
+        ))}
+      <div className="acciones">
+        <Link className="boton-claro ficha-volver" to="/prospeccion">
+          ← Volver a Prospección
+        </Link>
+        <button type="button" className="boton" onClick={() => setEditando(true)}>
+          Editar {proyecto.nombre}
+        </button>
+      </div>
 
       <div className="ficha-cuerpo">
         <section className="tarjeta" aria-labelledby="estado-titulo">
@@ -53,10 +70,6 @@ export function FichaProspecto() {
             <div>
               <dt>Fecha del paso</dt>
               <dd>{valor(fechaCorta(tarjeta?.fechaSiguiente ?? null))}</dd>
-            </div>
-            <div>
-              <dt>Último contacto</dt>
-              <dd>{valor(null)}</dd>
             </div>
             <div>
               <dt>Notas</dt>
@@ -89,6 +102,10 @@ export function FichaProspecto() {
           </dl>
         </section>
       </div>
+
+      <section className="tarjeta">
+        <Comentarios proyectoId={proyecto.id} />
+      </section>
     </>
   );
 }

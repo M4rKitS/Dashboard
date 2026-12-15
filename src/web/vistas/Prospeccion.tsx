@@ -1,6 +1,10 @@
+import { useState } from "react";
 import { Link } from "react-router";
+import { AvisoError } from "../componentes/AvisoError";
 import { Cabecera } from "../componentes/Cabecera";
+import { DialogoEmbudo, DialogoProyecto, DialogoTarjeta } from "../componentes/Dialogos";
 import { useDatos } from "../datos/DatosProvider";
+import type { Proyecto } from "../datos/tipos";
 import { tarjetaDe } from "../lib/relaciones";
 import { POR_ANADIR, valor } from "../lib/texto";
 import "./Prospeccion.css";
@@ -8,6 +12,10 @@ import "./Prospeccion.css";
 export function Prospeccion() {
   const { datos } = useDatos();
   const { embudo } = datos;
+  // Ventana abierta: nuevo prospecto, edición de uno o cifras del embudo.
+  const [ventana, setVentana] = useState<
+    { tipo: "nuevo" } | { tipo: "editar"; proyecto: Proyecto } | { tipo: "embudo" } | null
+  >(null);
   const prospectos = datos.proyectos.filter((p) => p.tipo === "prospecto");
 
   // El ancho de las barras es decorativo (cada paso es más estrecho que el anterior), no una escala.
@@ -28,10 +36,28 @@ export function Prospeccion() {
         subtitulo="Embudo de instaladores, lista de leads y una ficha por cada proyecto de prospección."
       />
 
+      <AvisoError />
+      {ventana?.tipo === "nuevo" && <DialogoTarjeta etapa="Prospecto" onCerrar={() => setVentana(null)} />}
+      {ventana?.tipo === "embudo" && <DialogoEmbudo onCerrar={() => setVentana(null)} />}
+      {ventana?.tipo === "editar" &&
+        (() => {
+          const tarjeta = tarjetaDe(ventana.proyecto, datos.tarjetas);
+          return tarjeta ? (
+            <DialogoTarjeta tarjeta={tarjeta} onCerrar={() => setVentana(null)} />
+          ) : (
+            <DialogoProyecto proyecto={ventana.proyecto} onCerrar={() => setVentana(null)} />
+          );
+        })()}
+
       <section className="tarjeta" aria-labelledby="embudo-titulo">
-        <h2 id="embudo-titulo" className="etiqueta">
-          Embudo de instaladores en Levante
-        </h2>
+        <div className="seccion-cabecera">
+          <h2 id="embudo-titulo" className="etiqueta">
+            Embudo de instaladores en Levante
+          </h2>
+          <button type="button" className="boton-claro boton-pequeno" onClick={() => setVentana({ tipo: "embudo" })}>
+            {embudo ? "Editar cifras del embudo" : "Añadir cifras del embudo"}
+          </button>
+        </div>
         {embudo ? (
           <>
             <p className="secundario embudo-nota">
@@ -81,9 +107,14 @@ export function Prospeccion() {
       </section>
 
       <section aria-labelledby="proyectos-titulo">
-        <h2 id="proyectos-titulo" className="etiqueta prospectos-titulo">
-          Proyectos de prospección
-        </h2>
+        <div className="seccion-cabecera">
+          <h2 id="proyectos-titulo" className="etiqueta prospectos-titulo">
+            Proyectos de prospección
+          </h2>
+          <button type="button" className="boton" onClick={() => setVentana({ tipo: "nuevo" })}>
+            Nuevo prospecto
+          </button>
+        </div>
         {prospectos.length === 0 ? (
           <p className="secundario">{POR_ANADIR} Todavía no hay proyectos de prospección.</p>
         ) : (
@@ -104,9 +135,14 @@ export function Prospeccion() {
                     <strong>Repositorio:</strong> {p.repo ?? "sin repositorio"}
                   </p>
                   <p className="siguiente">Siguiente: {valor(tarjeta?.siguiente)}</p>
-                  <Link className="prospecto-enlace" to={`/prospeccion/${p.id}`}>
-                    Abrir ficha de {p.nombre}
-                  </Link>
+                  <div className="acciones prospecto-acciones">
+                    <Link className="prospecto-enlace" to={`/prospeccion/${p.id}`}>
+                      Abrir ficha de {p.nombre}
+                    </Link>
+                    <button type="button" className="boton-claro boton-pequeno" onClick={() => setVentana({ tipo: "editar", proyecto: p })}>
+                      Editar {p.nombre}
+                    </button>
+                  </div>
                 </li>
               );
             })}

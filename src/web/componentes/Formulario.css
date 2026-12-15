@@ -1,0 +1,97 @@
+.dialogo {
+  width: min(680px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  color: var(--tinta);
+}
+
+.dialogo::backdrop {
+  background: rgb(11 31 58 / 0.55);
+}
+
+.dialogo-cuerpo {
+  padding: 28px;
+}
+
+.dialogo-cuerpo h2 {
+  margin-bottom: 18px;
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formulario-separador {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borde);
+}
+
+.formulario-ayuda {
+  font-size: 0.875rem;
+}
+
+.formulario-casilla {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formulario-casilla input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--azul);
+}
+
+textarea.control {
+  resize: vertical;
+}
+
+.formulario-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.formulario-borrar {
+  margin-left: auto;
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.formulario-confirmar {
+  padding: 14px 16px;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio-control);
+  font-weight: 600;
+}
+
+.formulario-borrar-seguro {
+  border-color: var(--tinta);
+  background: var(--tinta);
+}
+
+/* Barra de acciones de cada vista (Nuevo…, Editar…) */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.boton-pequeno {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.9375rem;
+}

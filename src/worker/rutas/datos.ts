@@ -158,38 +158,54 @@ rutasDatos.post("/api/tarjetas", async (c) => {
   const etapa = tarjeta.etapa ?? "Prospecto";
   const nombre = tarjeta.nombre as string;
 
-  // Cada tarjeta nace con su proyecto; un identificador repetido recibe un sufijo.
-  let proyectoId = nombreDeArchivo(nombre);
-  const [existente] = await db.select({ id: proyectos.id }).from(proyectos).where(eq(proyectos.id, proyectoId));
-  if (existente) proyectoId = `${proyectoId}-${crypto.randomUUID().slice(0, 6)}`;
+  // Cada tarjeta nace con su proyecto, salvo que se indique uno que ya exista (proyectoId).
+  const proyectoExistente = typeof cuerpo.proyectoId === "string" ? cuerpo.proyectoId : null;
+  let proyectoId: string;
+  if (proyectoExistente) {
+    const [encontrado] = await db.select({ id: proyectos.id }).from(proyectos).where(eq(proyectos.id, proyectoExistente));
+    if (!encontrado) return c.json({ error: "Proyecto no encontrado" }, 404);
+    const [yaTiene] = await db.select({ id: tarjetas.id }).from(tarjetas).where(eq(tarjetas.proyectoId, proyectoExistente));
+    if (yaTiene) return c.json({ error: "Ese proyecto ya está en el seguimiento" }, 400);
+    proyectoId = proyectoExistente;
+  } else {
+    proyectoId = nombreDeArchivo(nombre);
+    const [existente] = await db.select({ id: proyectos.id }).from(proyectos).where(eq(proyectos.id, proyectoId));
+    if (existente) proyectoId = `${proyectoId}-${crypto.randomUUID().slice(0, 6)}`;
+  }
   const id = `c-${proyectoId}`;
 
-  await db.batch([
-    db.insert(proyectos).values({
-      id: proyectoId,
-      nombre,
-      tipo: etapa === ETAPA_CLIENTE ? "cliente" : "prospecto",
-      lugar: tarjeta.lugar ?? null,
-      estado: proyecto.estado ?? null,
-      demo: proyecto.demo ?? null,
-      stack: proyecto.stack ?? null,
-      repo: proyecto.repo ?? null,
-      carpeta: proyecto.carpeta ?? null,
-    }),
-    db.insert(tarjetas).values({
-      id,
-      nombre,
-      lugar: tarjeta.lugar ?? null,
-      categoria: tarjeta.categoria ?? "fria",
-      etapa,
-      nota: tarjeta.nota ?? null,
-      siguiente: tarjeta.siguiente ?? null,
-      fechaSiguiente: tarjeta.fechaSiguiente ?? null,
-      enPausa: tarjeta.enPausa ?? false,
-      proyectoId,
-      orden: await ultimaPosicion(db, etapa),
-    }),
-  ]);
+  const alta = db.insert(tarjetas).values({
+    id,
+    nombre,
+    lugar: tarjeta.lugar ?? null,
+    categoria: tarjeta.categoria ?? "fria",
+    etapa,
+    nota: tarjeta.nota ?? null,
+    siguiente: tarjeta.siguiente ?? null,
+    fechaSiguiente: tarjeta.fechaSiguiente ?? null,
+    enPausa: tarjeta.enPausa ?? false,
+    proyectoId,
+    orden: await ultimaPosicion(db, etapa),
+  });
+  if (proyectoExistente) {
+    await alta;
+    if (etapa === ETAPA_CLIENTE) await db.update(proyectos).set({ tipo: "cliente" }).where(eq(proyectos.id, proyectoId));
+  } else {
+    await db.batch([
+      db.insert(proyectos).values({
+        id: proyectoId,
+        nombre,
+        tipo: etapa === ETAPA_CLIENTE ? "cliente" : "prospecto",
+        lugar: tarjeta.lugar ?? null,
+        estado: proyecto.estado ?? null,
+        demo: proyecto.demo ?? null,
+        stack: proyecto.stack ?? null,
+        repo: proyecto.repo ?? null,
+        carpeta: proyecto.carpeta ?? null,
+      }),
+      alta,
+    ]);
+  }
   return c.json({ ok: true, id }, 201);
 });
 

@@ -39,7 +39,33 @@
 }
 
 .semana li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
   border-top: 1px solid var(--borde);
+}
+
+.semana-acciones {
+  margin-top: 12px;
+}
+
+.tarea-editar {
+  flex: none;
+  margin-top: 12px;
+}
+
+.resumen-proximos {
+  margin: 10px 0 14px;
+}
+
+.resumen-proximos li {
+  padding: 8px 0;
+  border-top: 1px solid var(--borde);
+}
+
+.tarifas-editar {
+  margin-top: 14px;
 }
 
 .tarea {

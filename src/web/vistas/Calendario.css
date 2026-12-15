@@ -107,3 +107,50 @@
   display: inline-block;
   margin-top: 0;
 }
+
+.calendario-nuevo {
+  margin-left: auto;
+}
+
+.calendario td {
+  position: relative;
+}
+
+/* Botón + de cada día: discreto, pero con zona de clic suficiente. */
+.dia-anadir {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--azul);
+  font: 700 1.125rem/1 var(--fuente);
+  cursor: pointer;
+}
+
+.dia-anadir:hover {
+  background: var(--fondo);
+}
+
+.evento-boton {
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.evento.otro {
+  border: 1px solid var(--azul);
+  background: var(--tarjeta);
+  color: var(--azul-profundo);
+}
+
+.evento.aviso-cal {
+  border: 1px solid var(--tinta);
+  background: var(--tarjeta);
+  color: var(--tinta);
+}

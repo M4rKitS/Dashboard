@@ -1,8 +1,8 @@
 // Forma de los datos del panel tal como los entrega la API (/api/datos).
-import type { Categoria, Etapa, TipoProyecto } from "../../compartido/modelo";
+import type { Categoria, EstadoLead, Etapa, Repeticion, TipoEvento, TipoProyecto } from "../../compartido/modelo";
 
-export { ETAPAS } from "../../compartido/modelo";
-export type { Categoria, Etapa, TipoProyecto };
+export { ESTADOS_LEAD, ETAPAS, REPETICIONES, TIPOS_EVENTO } from "../../compartido/modelo";
+export type { Categoria, EstadoLead, Etapa, Repeticion, TipoEvento, TipoProyecto };
 
 export interface Tarjeta {
   id: string;
@@ -39,6 +39,65 @@ export interface Tarea {
   hecha: boolean;
 }
 
+export interface Evento {
+  id: string;
+  titulo: string;
+  /** Fecha ISO (AAAA-MM-DD). */
+  fecha: string;
+  /** Horas HH:MM; vacías si dura todo el día. */
+  hora: string | null;
+  horaFin: string | null;
+  tipo: TipoEvento;
+  nota: string | null;
+  proyectoId: string | null;
+}
+
+export interface Recordatorio {
+  id: string;
+  titulo: string;
+  fecha: string;
+  hora: string | null;
+  repeticion: Repeticion;
+  hecho: boolean;
+  nota: string | null;
+  proyectoId: string | null;
+}
+
+export interface Comentario {
+  id: string;
+  proyectoId: string;
+  texto: string;
+  /** Fecha y hora ISO de cuando se escribió. */
+  creadoEn: string;
+}
+
+export interface Sistema {
+  id: string;
+  titulo: string;
+  contenido: string | null;
+}
+
+export interface Lead {
+  id: number;
+  puntuacion: number | null;
+  nombre: string;
+  telefono: string | null;
+  ciudad: string | null;
+  provincia: string | null;
+  estadoWeb: string | null;
+  web: string | null;
+  valoracion: number | null;
+  resenas: number | null;
+  sector: string | null;
+  tipo: string | null;
+  cadena: string | null;
+  resumen: string | null;
+  anguloVenta: string | null;
+  maps: string | null;
+  contacto: EstadoLead;
+  notas: string | null;
+}
+
 export interface Datos {
   ajustes: {
     zonaHoraria: string;
@@ -52,4 +111,8 @@ export interface Datos {
   tareasSemana: Tarea[];
   proyectos: Proyecto[];
   tarjetas: Tarjeta[];
+  eventos: Evento[];
+  recordatorios: Recordatorio[];
+  comentarios: Comentario[];
+  sistemas: Sistema[];
 }

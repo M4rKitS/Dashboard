@@ -45,8 +45,10 @@ export function validar(cuerpo: unknown, reglas: Reglas, crear: boolean): Record
       salida[campo] = valor;
     } else {
       // entero y numero: se aceptan números y textos numéricos; vacío es null
-      if (valor === null || valor === "") salida[campo] = null;
-      else {
+      if (valor === null || valor === "") {
+        if (obligatorio) return `Falta ${campo}`;
+        salida[campo] = null;
+      } else {
         const n = Number(valor);
         if (!Number.isFinite(n) || (tipo === "entero" && !Number.isInteger(n))) return `Número no válido en ${campo}`;
         salida[campo] = n;
