@@ -252,3 +252,51 @@ a {
   background: var(--tarjeta);
   font-weight: 600;
 }
+
+/* Etiquetas de estado reutilizables */
+.etiqueta-cliente,
+.etiqueta-prospecto,
+.etiqueta-pausa,
+.ficha-fecha {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.etiqueta-cliente {
+  background: var(--azul);
+  color: #fff;
+}
+
+.etiqueta-prospecto {
+  border: 1px solid var(--azul);
+  color: var(--azul-apoyo);
+}
+
+.etiqueta-pausa {
+  background: var(--columna);
+  color: var(--nota);
+}
+
+.ficha-fecha {
+  background: var(--tinta);
+  color: #fff;
+}
+
+
+.etiqueta-etapa {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--columna);
+  color: var(--tinta);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.resumen-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -6px 0 20px;
+}

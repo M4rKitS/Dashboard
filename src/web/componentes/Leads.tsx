@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { llamar, useDatos } from "../datos/DatosProvider";
 import type { EstadoLead, Lead } from "../datos/tipos";
 import { nombreLead, opcionesLead } from "../lib/opciones";
 import { Formulario, type CampoForm } from "./Formulario";
 import "./Leads.css";
 
-const POR_PAGINA = 25;
+const POR_PAGINA = 20;
 const sinTexto = (v: string | number | null | undefined) => (v === null || v === undefined ? "" : String(v));
 
 function DialogoLead({ lead, onCerrar, onCambio }: { lead?: Lead; onCerrar: () => void; onCambio: () => Promise<void> }) {
@@ -14,7 +14,7 @@ function DialogoLead({ lead, onCerrar, onCambio }: { lead?: Lead; onCerrar: () =
 
   const campos: CampoForm[] = [
     { id: "nombre", etiqueta: "Nombre", requerido: true },
-    { id: "contacto", etiqueta: "Estado de contacto", tipo: "select", opciones: opcionesLead },
+    { id: "contacto", etiqueta: "Estado de contacto", tipo: "botones", opciones: opcionesLead },
     { id: "notas", etiqueta: "Notas", tipo: "area" },
     { id: "sep", etiqueta: "Datos de la empresa", tipo: "separador" },
     { id: "puntuacion", etiqueta: "Puntuación", tipo: "numero" },
@@ -105,15 +105,191 @@ function DialogoLead({ lead, onCerrar, onCambio }: { lead?: Lead; onCerrar: () =
   );
 }
 
-/** Lista de instaladores de Levante: buscar, filtrar, cambiar el estado de contacto y llevarlos al Seguimiento. */
+const gentilicio = (l: Lead) => [l.ciudad, l.provincia].filter(Boolean).join(", ");
+
+/** Una sola línea de dato con su etiqueta, o nada si no hay valor. */
+function Dato({ etiqueta, valor }: { etiqueta: string; valor: string | number | null | undefined }) {
+  if (valor === null || valor === undefined || valor === "") return null;
+  return (
+    <div className="lead-dato">
+      <dt>{etiqueta}</dt>
+      <dd>{valor}</dd>
+    </div>
+  );
+}
+
+type Seccion = "resumen" | "contacto" | "datos";
+const secciones: { id: Seccion; nombre: string }[] = [
+  { id: "resumen", nombre: "Resumen" },
+  { id: "contacto", nombre: "Contacto" },
+  { id: "datos", nombre: "Datos" },
+];
+
+/** Ficha desplegada de un lead, repartida en pestañas para que no se amontone. */
+function FichaLead({ lead, onCambio, onEditar }: { lead: Lead; onCambio: () => Promise<void>; onEditar: () => void }) {
+  const { guardar } = useDatos();
+  const idBase = useId();
+  const [seccion, setSeccion] = useState<Seccion>("resumen");
+  const [notas, setNotas] = useState(lead.notas ?? "");
+  const [mensaje, setMensaje] = useState<string | null>(null);
+  const [borrando, setBorrando] = useState(false);
+
+  const cambiar = async (cuerpo: Record<string, unknown>) => {
+    try {
+      await llamar("PATCH", `/api/leads/${lead.id}`, cuerpo);
+      await onCambio();
+      return true;
+    } catch (e) {
+      setMensaje(`No se pudo guardar: ${e instanceof Error ? e.message : "error"}.`);
+      return false;
+    }
+  };
+
+  const alSeguimiento = async () => {
+    const bien = await guardar("POST", "/api/tarjetas", {
+      nombre: lead.nombre,
+      lugar: gentilicio(lead) || null,
+      categoria: "fria",
+      etapa: "Prospecto",
+      nota: lead.anguloVenta,
+      proyecto: { sector: lead.sector },
+    });
+    if (bien) {
+      if (lead.contacto === "nuevo") await cambiar({ contacto: "contactado" });
+      setMensaje("Añadido al Seguimiento, en la columna Prospecto.");
+    }
+  };
+
+  return (
+    <div className="lead-ficha">
+      <div role="tablist" aria-label={`Secciones de ${lead.nombre}`} className="segmentos lead-pestanas">
+        {secciones.map((x) => (
+          <button key={x.id} type="button" role="tab" id={`${idBase}-${x.id}`} aria-selected={seccion === x.id} onClick={() => setSeccion(x.id)}>
+            {x.nombre}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel" aria-labelledby={`${idBase}-${seccion}`} className="lead-panel" key={seccion}>
+        {seccion === "resumen" && (
+          <>
+            <div className="lead-bloque">
+              <h4>Qué hace</h4>
+              <p>{lead.resumen ?? "[por añadir]"}</p>
+            </div>
+            <div className="lead-bloque lead-bloque-destacado">
+              <h4>Ángulo de venta</h4>
+              <p>{lead.anguloVenta ?? "[por añadir]"}</p>
+            </div>
+          </>
+        )}
+
+        {seccion === "contacto" && (
+          <>
+            <div className="lead-bloque">
+              <h4>Estado</h4>
+              <div className="opciones" role="radiogroup" aria-label="Estado de contacto">
+                {opcionesLead.map((o) => (
+                  <button key={o.valor} type="button" role="radio" aria-checked={lead.contacto === o.valor} onClick={() => void cambiar({ contacto: o.valor })}>
+                    {o.texto}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="lead-bloque">
+              <h4>Llegar a ellos</h4>
+              <div className="acciones">
+                {lead.telefono ? (
+                  <a className="boton-claro" href={`tel:${lead.telefono.replace(/[^+\d]/g, "")}`}>
+                    Llamar · {lead.telefono}
+                  </a>
+                ) : (
+                  <span className="secundario">Sin teléfono</span>
+                )}
+                {lead.web && /^https?:\/\//.test(lead.web) && (
+                  <a className="boton-claro" href={lead.web} target="_blank" rel="noreferrer noopener">
+                    Abrir su web
+                  </a>
+                )}
+                {lead.maps && (
+                  <a className="boton-claro" href={lead.maps} target="_blank" rel="noreferrer noopener">
+                    Ver en Maps
+                  </a>
+                )}
+              </div>
+            </div>
+            <div className="lead-bloque">
+              <h4>Notas</h4>
+              <label className="solo-lector" htmlFor={`${idBase}-notas`}>
+                Notas de {lead.nombre}
+              </label>
+              <textarea id={`${idBase}-notas`} className="control" rows={3} value={notas} onChange={(e) => setNotas(e.target.value)} />
+              <div className="acciones">
+                <button type="button" className="boton boton-pequeno" disabled={notas === (lead.notas ?? "")} onClick={() => void cambiar({ notas })}>
+                  Guardar notas
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+
+        {seccion === "datos" && (
+          <dl className="lead-datos">
+            <Dato etiqueta="Puntuación" valor={lead.puntuacion} />
+            <Dato etiqueta="Sector" valor={lead.sector} />
+            <Dato etiqueta="Vende a" valor={lead.tipo} />
+            <Dato etiqueta="Cadena" valor={lead.cadena} />
+            <Dato etiqueta="Zona" valor={gentilicio(lead)} />
+            <Dato etiqueta="Estado de la web" valor={lead.estadoWeb} />
+            <Dato etiqueta="Valoración" valor={lead.valoracion !== null ? `${String(lead.valoracion).replace(".", ",")} ★` : null} />
+            <Dato etiqueta="Reseñas" valor={lead.resenas} />
+          </dl>
+        )}
+      </div>
+
+      {mensaje && (
+        <p className="leads-mensaje" role="status">
+          {mensaje}
+        </p>
+      )}
+
+      <div className="lead-pie">
+        <button type="button" className="boton" onClick={() => void alSeguimiento()}>
+          Añadir al Seguimiento
+        </button>
+        <button type="button" className="boton-claro" onClick={onEditar}>
+          Editar todos los datos
+        </button>
+        {!borrando ? (
+          <button type="button" className="boton-claro lead-borrar" onClick={() => setBorrando(true)}>
+            Borrar
+          </button>
+        ) : (
+          <span className="lead-confirmar" role="alert">
+            ¿Borrar {lead.nombre}?
+            <button type="button" className="boton boton-pequeno" onClick={async () => { try { await llamar("DELETE", `/api/leads/${lead.id}`); await onCambio(); } catch { setMensaje("No se pudo borrar."); } }}>
+              Sí, borrar
+            </button>
+            <button type="button" className="boton-claro boton-pequeno" onClick={() => setBorrando(false)}>
+              No
+            </button>
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Lista de instaladores de Levante: pestañas por estado de contacto y cada lead se despliega. */
 export function Leads() {
   const [leads, setLeads] = useState<Lead[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busqueda, setBusqueda] = useState("");
-  const [contacto, setContacto] = useState("");
+  const [contacto, setContacto] = useState<"todos" | EstadoLead>("todos");
   const [estadoWeb, setEstadoWeb] = useState("");
   const [provincia, setProvincia] = useState("");
   const [visibles, setVisibles] = useState(POR_PAGINA);
+  const [abierto, setAbierto] = useState<number | null>(null);
   const [ventana, setVentana] = useState<{ lead?: Lead } | null>(null);
 
   const cargar = useCallback(async () => {
@@ -132,31 +308,30 @@ export function Leads() {
   const valores = (campo: "estadoWeb" | "provincia") =>
     [...new Set((leads ?? []).map((l) => l[campo]).filter((v): v is string => !!v))].sort((a, b) => a.localeCompare(b, "es"));
 
+  const cuentas = useMemo(() => {
+    const c: Record<string, number> = { todos: leads?.length ?? 0 };
+    for (const l of leads ?? []) c[l.contacto] = (c[l.contacto] ?? 0) + 1;
+    return c;
+  }, [leads]);
+
   const filtrados = useMemo(() => {
     const q = busqueda.trim().toLowerCase();
     return (leads ?? []).filter(
       (l) =>
-        (!contacto || l.contacto === contacto) &&
+        (contacto === "todos" || l.contacto === contacto) &&
         (!estadoWeb || l.estadoWeb === estadoWeb) &&
         (!provincia || l.provincia === provincia) &&
         (!q || [l.nombre, l.ciudad, l.sector, l.telefono].some((v) => v?.toLowerCase().includes(q))),
     );
   }, [leads, busqueda, contacto, estadoWeb, provincia]);
 
-  const cambiarContacto = async (lead: Lead, nuevo: EstadoLead) => {
-    setLeads((ls) => ls?.map((l) => (l.id === lead.id ? { ...l, contacto: nuevo } : l)) ?? null);
-    try {
-      await llamar("PATCH", `/api/leads/${lead.id}`, { contacto: nuevo });
-    } catch {
-      setError("No se pudo guardar el estado de contacto.");
-      await cargar();
-    }
-  };
-
   const reiniciar = (f: () => void) => {
     f();
     setVisibles(POR_PAGINA);
+    setAbierto(null);
   };
+
+  const pestanasContacto = [{ valor: "todos", texto: "Todos" }, ...opcionesLead];
 
   return (
     <section className="tarjeta" aria-labelledby="leads-titulo">
@@ -184,21 +359,19 @@ export function Leads() {
         <p className="secundario">[por añadir] Todavía no hay leads. Se cargan con «npm run db:leads».</p>
       ) : (
         <>
+          <div role="tablist" aria-label="Estado de contacto" className="segmentos leads-estados">
+            {pestanasContacto.map((o) => (
+              <button key={o.valor} type="button" role="tab" aria-selected={contacto === o.valor} onClick={() => reiniciar(() => setContacto(o.valor as "todos" | EstadoLead))}>
+                {o.texto}
+                <span className="leads-cuenta-pestana">{cuentas[o.valor] ?? 0}</span>
+              </button>
+            ))}
+          </div>
+
           <div className="leads-filtros">
             <div className="campo">
               <label htmlFor="lead-buscar">Buscar</label>
               <input id="lead-buscar" className="control" type="search" placeholder="Nombre, ciudad, sector…" value={busqueda} onChange={(e) => reiniciar(() => setBusqueda(e.target.value))} />
-            </div>
-            <div className="campo">
-              <label htmlFor="lead-contacto">Contacto</label>
-              <select id="lead-contacto" className="control" value={contacto} onChange={(e) => reiniciar(() => setContacto(e.target.value))}>
-                <option value="">Todos</option>
-                {opcionesLead.map((o) => (
-                  <option key={o.valor} value={o.valor}>
-                    {o.texto}
-                  </option>
-                ))}
-              </select>
             </div>
             <div className="campo">
               <label htmlFor="lead-web">Estado de la web</label>
@@ -221,53 +394,42 @@ export function Leads() {
           </div>
 
           <p className="secundario leads-cuenta" role="status">
-            {filtrados.length} de {leads.length} leads, de mayor a menor puntuación.
+            {filtrados.length} {filtrados.length === 1 ? "lead" : "leads"}, de mayor a menor puntuación.
           </p>
 
           {filtrados.length === 0 ? (
             <p className="secundario">Ningún lead coincide con esos filtros.</p>
           ) : (
-            <div className="tabla-caja">
-              <table className="tabla leads-tabla">
-                <thead>
-                  <tr>
-                    <th scope="col">Pts.</th>
-                    <th scope="col">Empresa</th>
-                    <th scope="col">Ciudad</th>
-                    <th scope="col">Web</th>
-                    <th scope="col">Contacto</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtrados.slice(0, visibles).map((l) => (
-                    <tr key={l.id}>
-                      <td>{l.puntuacion ?? "–"}</td>
-                      <th scope="row">
-                        {l.nombre}
-                        {l.telefono && <span className="secundario leads-telefono">{l.telefono}</span>}
-                        <button type="button" className="enlace-boton" onClick={() => setVentana({ lead: l })}>
-                          Ver y editar<span className="solo-lector"> {l.nombre}</span>
-                        </button>
-                      </th>
-                      <td>{l.ciudad ?? "–"}</td>
-                      <td>{l.estadoWeb ?? "–"}</td>
-                      <td>
-                        <label className="solo-lector" htmlFor={`contacto-${l.id}`}>
-                          Estado de contacto de {l.nombre}
-                        </label>
-                        <select id={`contacto-${l.id}`} className="control leads-estado" value={l.contacto} onChange={(e) => void cambiarContacto(l, e.target.value as EstadoLead)}>
-                          {opcionesLead.map((o) => (
-                            <option key={o.valor} value={o.valor}>
-                              {nombreLead[o.valor as EstadoLead]}
-                            </option>
-                          ))}
-                        </select>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ul className="leads-lista">
+              {filtrados.slice(0, visibles).map((l) => {
+                const abierta = abierto === l.id;
+                return (
+                  <li key={l.id} className={`lead${abierta ? " abierto" : ""}`}>
+                    <h3 className="lead-titulo">
+                      <button type="button" className="lead-cabeza" aria-expanded={abierta} aria-controls={`lead-${l.id}`} onClick={() => setAbierto(abierta ? null : l.id)}>
+                        <span className="lead-puntos" aria-label={`Puntuación ${l.puntuacion ?? "sin dato"}`}>
+                          {l.puntuacion ?? "–"}
+                        </span>
+                        <span className="lead-nombre">
+                          <span className="lead-nombre-texto">{l.nombre}</span>
+                          <span className="secundario lead-zona">{gentilicio(l) || "Sin zona"}</span>
+                        </span>
+                        <span className="lead-etiquetas">
+                          {l.estadoWeb && <span className="etiqueta-etapa">{l.estadoWeb}</span>}
+                          <span className={`lead-estado lead-estado-${l.contacto}`}>{nombreLead[l.contacto]}</span>
+                        </span>
+                        <span className="lead-flecha" aria-hidden="true" />
+                      </button>
+                    </h3>
+                    {abierta && (
+                      <div id={`lead-${l.id}`}>
+                        <FichaLead lead={l} onCambio={cargar} onEditar={() => setVentana({ lead: l })} />
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           )}
           {filtrados.length > visibles && (
             <button type="button" className="boton-claro leads-mas" onClick={() => setVisibles((v) => v + POR_PAGINA)}>

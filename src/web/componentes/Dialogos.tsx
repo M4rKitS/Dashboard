@@ -4,7 +4,7 @@ import {
   opcionesCategoria, opcionesEtapa, opcionesEvento, opcionesProyecto, opcionesRepeticion, opcionesTipoProyecto, sugerenciasSector,
 } from "../lib/opciones";
 import { Comentarios } from "./Comentarios";
-import { Formulario, type CampoForm } from "./Formulario";
+import { Formulario, type CampoForm, type Pestana } from "./Formulario";
 
 // Un formulario por cosa que se puede añadir, editar o borrar. Todos reciben `onCerrar`.
 interface Cierre {
@@ -19,27 +19,49 @@ export function DialogoTarjeta({ tarjeta, etapa, onCerrar }: Cierre & { tarjeta?
   const proyecto = datos.proyectos.find((p) => p.id === tarjeta?.proyectoId);
 
   const campos: CampoForm[] = [
-    { id: "nombre", etiqueta: "Nombre", requerido: true },
-    { id: "lugar", etiqueta: "Lugar" },
-    { id: "proyecto.sector", etiqueta: "Tipo de negocio", sugerencias: sugerenciasSector(datos), ayuda: "Hostelería, clínica, taller… escribe el que sea." },
-    { id: "categoria", etiqueta: "Categoría", tipo: "select", opciones: opcionesCategoria },
-    { id: "etapa", etiqueta: "Columna", tipo: "select", opciones: opcionesEtapa, ayuda: "«Cliente» es cuando ya ha confirmado que hagas el proyecto para publicar." },
-    { id: "nota", etiqueta: "Nota", tipo: "area" },
-    { id: "siguiente", etiqueta: "Siguiente paso" },
-    { id: "fechaSiguiente", etiqueta: "Fecha del siguiente paso", tipo: "fecha", ayuda: "Si la pones, el paso aparece solo en el calendario." },
-    { id: "enPausa", etiqueta: "En pausa", tipo: "casilla" },
-    { id: "sep", etiqueta: "Proyecto", tipo: "separador" },
-    { id: "proyecto.estado", etiqueta: "Estado del proyecto" },
-    { id: "proyecto.demo", etiqueta: "Demo" },
-    { id: "proyecto.stack", etiqueta: "Stack" },
-    { id: "proyecto.repo", etiqueta: "Repositorio", ayuda: "Por ejemplo M4rKitS/nombre-del-repo." },
-    { id: "proyecto.carpeta", etiqueta: "Carpeta", ayuda: "Ruta completa, o relativa a la carpeta base." },
+    { id: "nombre", etiqueta: "Nombre", requerido: true, pestana: "ficha" },
+    { id: "lugar", etiqueta: "Lugar", pestana: "ficha" },
+    { id: "etapa", etiqueta: "Etapa", tipo: "botones", opciones: opcionesEtapa, pestana: "ficha", ayuda: "«Cliente» es cuando ya ha confirmado que hagas el proyecto para publicar." },
+    { id: "categoria", etiqueta: "Origen", tipo: "botones", opciones: opcionesCategoria, pestana: "ficha" },
+    { id: "proyecto.sector", etiqueta: "Tipo de negocio", sugerencias: sugerenciasSector(datos), pestana: "ficha", ayuda: "Hostelería, clínica, taller… escribe el que sea." },
+    { id: "enPausa", etiqueta: "Poner en pausa", tipo: "casilla", pestana: "ficha" },
+    { id: "nota", etiqueta: "Nota", tipo: "area", pestana: "ficha" },
+    { id: "siguiente", etiqueta: "Siguiente paso", pestana: "paso" },
+    { id: "fechaSiguiente", etiqueta: "Fecha del paso", tipo: "fecha", pestana: "paso", ayuda: "Con fecha, el paso aparece solo en el calendario." },
+    { id: "proyecto.estado", etiqueta: "Estado del proyecto", pestana: "proyecto" },
+    { id: "proyecto.demo", etiqueta: "Demo", pestana: "proyecto" },
+    { id: "proyecto.stack", etiqueta: "Stack", pestana: "proyecto" },
+    { id: "proyecto.repo", etiqueta: "Repositorio", pestana: "proyecto", ayuda: "Por ejemplo M4rKitS/nombre-del-repo." },
+    { id: "proyecto.carpeta", etiqueta: "Carpeta", pestana: "proyecto", ancho: "completo", ayuda: "Ruta completa, o relativa a la carpeta base." },
   ];
+
+  const pestanas: Pestana[] = [
+    { id: "ficha", nombre: "Ficha" },
+    { id: "paso", nombre: "Siguiente paso" },
+    { id: "proyecto", nombre: "Proyecto" },
+    ...(tarjeta && proyecto
+      ? [
+          { id: "comentarios", nombre: "Comentarios", contenido: <Comentarios proyectoId={proyecto.id} /> },
+        ]
+      : []),
+  ];
+
+  const esCliente = proyecto?.tipo === "cliente";
 
   return (
     <Formulario
-      titulo={tarjeta ? `Editar ${tarjeta.nombre}` : "Nueva tarjeta"}
+      titulo={tarjeta ? tarjeta.nombre : "Nueva tarjeta"}
+      resumen={
+        tarjeta && (
+          <div className="resumen-etiquetas">
+            <span className={esCliente ? "etiqueta-cliente" : "etiqueta-prospecto"}>{esCliente ? "Cliente" : "Prospecto"}</span>
+            <span className="etiqueta-etapa">Etapa: {tarjeta.etapa}</span>
+            {tarjeta.enPausa && <span className="etiqueta-pausa">En pausa</span>}
+          </div>
+        )
+      }
       campos={campos}
+      pestanas={pestanas}
       inicial={{
         nombre: tarjeta?.nombre ?? "",
         lugar: sinTexto(tarjeta?.lugar),
@@ -60,13 +82,7 @@ export function DialogoTarjeta({ tarjeta, etapa, onCerrar }: Cierre & { tarjeta?
       onBorrar={tarjeta ? () => guardar("DELETE", `/api/tarjetas/${tarjeta.id}`) : undefined}
       avisoBorrado={tarjeta && proyecto?.tipo === "propio" ? "Se quitará la tarjeta del seguimiento; el proyecto se conserva." : `Se borrará ${tarjeta?.nombre} con su proyecto y sus comentarios.`}
       onCerrar={onCerrar}
-    >
-      {tarjeta && proyecto && (
-        <>
-          <Comentarios proyectoId={proyecto.id} />
-        </>
-      )}
-    </Formulario>
+    />
   );
 }
 
@@ -77,7 +93,7 @@ export function DialogoProyecto({ proyecto, tipoInicial, onCerrar }: Cierre & { 
 
   const campos: CampoForm[] = [
     { id: "nombre", etiqueta: "Nombre", requerido: true },
-    { id: "tipo", etiqueta: "Tipo", tipo: "select", opciones: opcionesTipoProyecto },
+    { id: "tipo", etiqueta: "Tipo", tipo: "botones", opciones: opcionesTipoProyecto },
     { id: "estado", etiqueta: "Estado" },
     { id: "lugar", etiqueta: "Lugar" },
     { id: "sector", etiqueta: "Tipo de negocio", sugerencias: sugerenciasSector(datos) },
@@ -145,7 +161,7 @@ export function DialogoEvento({ evento, fecha, onCerrar }: Cierre & { evento?: E
     { id: "fecha", etiqueta: "Fecha", tipo: "fecha", requerido: true },
     { id: "hora", etiqueta: "Hora de inicio", tipo: "hora", ayuda: `Hora de ${datos.ajustes.zonaHoraria}. Déjala vacía si dura todo el día.` },
     { id: "horaFin", etiqueta: "Hora de fin", tipo: "hora" },
-    { id: "tipo", etiqueta: "Tipo", tipo: "select", opciones: opcionesEvento },
+    { id: "tipo", etiqueta: "Tipo", tipo: "botones", opciones: opcionesEvento },
     { id: "proyectoId", etiqueta: "Proyecto", tipo: "select", opciones: opcionesProyecto(datos) },
     { id: "nota", etiqueta: "Nota", tipo: "area" },
   ];
@@ -177,7 +193,7 @@ export function DialogoRecordatorio({ recordatorio, onCerrar }: Cierre & { recor
     { id: "titulo", etiqueta: "Qué hay que recordar", requerido: true },
     { id: "fecha", etiqueta: "Fecha", tipo: "fecha", requerido: true },
     { id: "hora", etiqueta: "Hora", tipo: "hora", ayuda: `Hora de ${datos.ajustes.zonaHoraria}.` },
-    { id: "repeticion", etiqueta: "Repetición", tipo: "select", opciones: opcionesRepeticion },
+    { id: "repeticion", etiqueta: "Repetición", tipo: "botones", opciones: opcionesRepeticion },
     { id: "proyectoId", etiqueta: "Proyecto", tipo: "select", opciones: opcionesProyecto(datos) },
     { id: "nota", etiqueta: "Nota", tipo: "area" },
     ...(recordatorio ? [{ id: "hecho", etiqueta: "Hecho", tipo: "casilla" as const }] : []),
