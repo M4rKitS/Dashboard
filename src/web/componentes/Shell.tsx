@@ -11,6 +11,7 @@ export const secciones = [
   { ruta: "/prospeccion", nombre: "Prospección" },
   { ruta: "/proyectos", nombre: "Proyectos" },
   { ruta: "/calendario", nombre: "Calendario" },
+  { ruta: "/instagram", nombre: "Instagram" },
   { ruta: "/recordatorios", nombre: "Recordatorios" },
 ] as const;
 

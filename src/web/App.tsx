@@ -9,6 +9,9 @@ import { FichaProspecto } from "./vistas/FichaProspecto";
 import { Proyectos } from "./vistas/Proyectos";
 import { Calendario } from "./vistas/Calendario";
 import { Recordatorios } from "./vistas/Recordatorios";
+import { Instagram } from "./vistas/Instagram";
+import { InstagramPieza } from "./vistas/InstagramPieza";
+import { InstagramProvider } from "./instagram/InstagramProvider";
 
 // Una entrada por vista del menú (ver `secciones` en Shell.tsx).
 const vistas: Record<string, ReactElement> = {
@@ -18,6 +21,8 @@ const vistas: Record<string, ReactElement> = {
   "/proyectos": <Proyectos />,
   "/calendario": <Calendario />,
   "/recordatorios": <Recordatorios />,
+  // Instagram tiene sus propias rutas más abajo (lista y ficha de cada publicación).
+  "/instagram": <></>,
 };
 
 export function App() {
@@ -26,11 +31,18 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Shell />}>
-          {secciones.map((s) => (
-            <Route key={s.ruta} path={s.ruta} element={vistas[s.ruta]} />
-          ))}
+          {secciones
+            .filter((s) => s.ruta !== "/instagram")
+            .map((s) => (
+              <Route key={s.ruta} path={s.ruta} element={vistas[s.ruta]} />
+            ))}
           {/* Ficha de cada proyecto de prospección */}
           <Route path="/prospeccion/:id" element={<FichaProspecto />} />
+          {/* Apartado Instagram: lee dashboard/instagram.json y guarda tus marcas aparte */}
+          <Route path="/instagram" element={<InstagramProvider />}>
+            <Route index element={<Instagram />} />
+            <Route path=":id" element={<InstagramPieza />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
