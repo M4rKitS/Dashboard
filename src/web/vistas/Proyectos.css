@@ -1,0 +1,49 @@
+.proyectos-vacio,
+.proyectos-nota {
+  margin-top: 12px;
+}
+
+.proyectos-tabla {
+  min-width: 800px;
+  margin-top: 8px;
+}
+
+.proyecto-tipo {
+  display: block;
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.sistemas-titulo {
+  margin-bottom: 6px;
+}
+
+.sistemas-intro {
+  margin-bottom: 14px;
+}
+
+.sistemas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.sistema {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px;
+}
+
+.sistema h3 {
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+
+.sistema p {
+  margin-bottom: 6px;
+  color: var(--nota);
+}

@@ -4,6 +4,9 @@ import { Shell, secciones } from "./componentes/Shell";
 import { Cabecera } from "./componentes/Cabecera";
 import { Resumen } from "./vistas/Resumen";
 import { Seguimiento } from "./vistas/Seguimiento";
+import { Prospeccion } from "./vistas/Prospeccion";
+import { FichaProspecto } from "./vistas/FichaProspecto";
+import { Proyectos } from "./vistas/Proyectos";
 
 // Vista provisional: solo la cabecera. Cada vista real la sustituye en su propio paso.
 function Provisional({ nombre }: { nombre: string }) {
@@ -14,6 +17,8 @@ function Provisional({ nombre }: { nombre: string }) {
 const vistas: Record<string, ReactElement> = {
   "/": <Resumen />,
   "/seguimiento": <Seguimiento />,
+  "/prospeccion": <Prospeccion />,
+  "/proyectos": <Proyectos />,
 };
 
 export function App() {
@@ -24,6 +29,8 @@ export function App() {
           {secciones.map((s) => (
             <Route key={s.ruta} path={s.ruta} element={vistas[s.ruta] ?? <Provisional nombre={s.nombre} />} />
           ))}
+          {/* Ficha de cada proyecto de prospección */}
+          <Route path="/prospeccion/:id" element={<FichaProspecto />} />
         </Route>
       </Routes>
     </BrowserRouter>
