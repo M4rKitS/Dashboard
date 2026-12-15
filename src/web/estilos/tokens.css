@@ -1,0 +1,37 @@
+/*
+  Paleta Medianoche. Son los únicos colores del panel: no se añade ninguno
+  nuevo sin decidirlo aquí. Contrastes AA comprobados contra los fondos de uso.
+*/
+:root {
+  /* Marca */
+  --tinta: #0b1f3a; /* texto principal y bloques oscuros */
+  --azul: #2457e6; /* acento: etiquetas, botones, enlaces */
+  --azul-apoyo: #1b46c8; /* "Siguiente:" y estados activos sobre claro */
+  --azul-profundo: #16367f; /* apoyo y bordes sobre oscuro */
+  --cian: #38bdf8; /* eventos de tipo demo */
+  --cian-claro: #7dd3fc; /* SOLO sobre fondo oscuro */
+
+  /* Texto y superficies */
+  --texto-secundario: #566579;
+  --nota: #33506b;
+  --fondo: #f4f7fb;
+  --tarjeta: #ffffff;
+  --borde: #d5ddea;
+  --columna: #e6ecf5; /* fondo de las columnas del seguimiento */
+
+  /* Forma */
+  --radio: 16px;
+  --radio-control: 12px;
+
+  /* Únicos degradados permitidos */
+  --degradado-cabecera: linear-gradient(115deg, #0b1f3a 0%, #0f2a57 55%, #16367f 100%);
+  --degradado-menu: linear-gradient(160deg, #16367f, #0b1f3a 70%);
+
+  /* Tipografía */
+  --fuente: "Barlow", system-ui, sans-serif;
+  --fuente-acento: "Fraunces", Georgia, serif;
+
+  /* Medidas */
+  --ancho-menu: 260px;
+  --separacion: 24px;
+}
