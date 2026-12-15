@@ -26,15 +26,18 @@ function celdasDelMes(anio: number, mes: number) {
   });
 }
 
+const largo = (iso: string) =>
+  new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+
 export function Calendario() {
   const { datos } = useDatos();
   const hoy = hoyISO(datos.ajustes.zonaHoraria);
   const [anio, setAnio] = useState(Number(hoy.slice(0, 4)));
   const [mes, setMes] = useState(Number(hoy.slice(5, 7)) - 1);
-
-  // Ventana abierta: evento nuevo (con fecha opcional), evento editado o recordatorio editado.
+  // Día elegido en el propio calendario: «Añadir» lo usa como fecha.
+  const [elegido, setElegido] = useState(hoy);
   const [ventana, setVentana] = useState<
-    { tipo: "evento"; evento?: Evento; fecha?: string } | { tipo: "aviso"; recordatorio: Recordatorio } | null
+    { tipo: "evento"; evento?: Evento } | { tipo: "aviso"; recordatorio: Recordatorio } | null
   >(null);
 
   const celdas = celdasDelMes(anio, mes);
@@ -43,128 +46,161 @@ export function Calendario() {
     .format(new Date(Date.UTC(anio, mes, 1)))
     .replace(" de ", " ");
 
-  // Los siguientes pasos del seguimiento que tengan fecha aparecen solos en el calendario.
   const pasos = datos.tarjetas.filter((t) => t.fechaSiguiente && t.siguiente);
-  const pasosDelDia = (iso: string) => pasos.filter((t) => t.fechaSiguiente === iso);
+  const delDia = (iso: string) => ({
+    eventos: datos.eventos.filter((e) => e.fecha === iso),
+    avisos: datos.recordatorios.filter((r) => r.fecha === iso && !r.hecho),
+    pasos: pasos.filter((t) => t.fechaSiguiente === iso),
+  });
+  const delElegido = delDia(elegido);
+  const vacioElegido = delElegido.eventos.length + delElegido.avisos.length + delElegido.pasos.length === 0;
 
-  const eventosDelDia = (iso: string) => datos.eventos.filter((e) => e.fecha === iso);
-  const avisosDelDia = (iso: string) => datos.recordatorios.filter((r) => r.fecha === iso && !r.hecho);
-
-  const mover = (delta: number) => {
-    const nueva = new Date(Date.UTC(anio, mes + delta, 1));
+  const irA = (anioNuevo: number, mesNuevo: number) => {
+    const nueva = new Date(Date.UTC(anioNuevo, mesNuevo, 1));
     setAnio(nueva.getUTCFullYear());
     setMes(nueva.getUTCMonth());
   };
 
+  const elegir = (iso: string) => {
+    setElegido(iso);
+    // Pulsar un día de un mes vecino lleva el calendario a ese mes.
+    if (Number(iso.slice(5, 7)) - 1 !== mes) irA(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1);
+  };
+
   return (
     <>
-      <Cabecera
-        etiqueta="Calendario"
-        subtitulo="Llamadas, reuniones, entregas y demos, junto a los siguientes pasos con fecha del seguimiento."
-      />
-
+      <Cabecera etiqueta="Calendario" subtitulo="Elige un día y pulsa Añadir. Los siguientes pasos con fecha aparecen solos." />
       <AvisoError />
-      {ventana?.tipo === "evento" && <DialogoEvento evento={ventana.evento} fecha={ventana.fecha} onCerrar={() => setVentana(null)} />}
+      {ventana?.tipo === "evento" && <DialogoEvento evento={ventana.evento} fecha={elegido} onCerrar={() => setVentana(null)} />}
       {ventana?.tipo === "aviso" && <DialogoRecordatorio recordatorio={ventana.recordatorio} onCerrar={() => setVentana(null)} />}
 
-      <section className="tarjeta" aria-labelledby="mes-titulo">
-        <div className="calendario-barra">
-          <button type="button" className="boton-claro" aria-label="Mes anterior" onClick={() => mover(-1)}>
-            ←
-          </button>
-          <h2 id="mes-titulo" className="calendario-mes" aria-live="polite">
-            {titulo.charAt(0).toUpperCase() + titulo.slice(1)}
-          </h2>
-          <button type="button" className="boton-claro" aria-label="Mes siguiente" onClick={() => mover(1)}>
-            →
-          </button>
-          <button
-            type="button"
-            className="boton-claro"
-            onClick={() => {
-              setAnio(Number(hoy.slice(0, 4)));
-              setMes(Number(hoy.slice(5, 7)) - 1);
-            }}
-          >
-            Hoy
-          </button>
-          <button type="button" className="boton calendario-nuevo" onClick={() => setVentana({ tipo: "evento", fecha: hoy })}>
-            Nuevo evento
-          </button>
-        </div>
-        <p className="secundario calendario-nota">
-          Hora de {datos.ajustes.zonaHoraria}.
-          {pasos.length + datos.eventos.length === 0 && " Aún no hay eventos. Pulsa «Nuevo evento» o el + de un día."}
-        </p>
+      <div className="calendario-cuerpo">
+        <section className="tarjeta" aria-labelledby="mes-titulo">
+          <div className="calendario-barra">
+            <button type="button" className="boton-claro" aria-label="Mes anterior" onClick={() => irA(anio, mes - 1)}>
+              ←
+            </button>
+            <h2 id="mes-titulo" className="calendario-mes" aria-live="polite">
+              {titulo.charAt(0).toUpperCase() + titulo.slice(1)}
+            </h2>
+            <button type="button" className="boton-claro" aria-label="Mes siguiente" onClick={() => irA(anio, mes + 1)}>
+              →
+            </button>
+            <button
+              type="button"
+              className="boton-claro"
+              onClick={() => {
+                irA(Number(hoy.slice(0, 4)), Number(hoy.slice(5, 7)) - 1);
+                setElegido(hoy);
+              }}
+            >
+              Hoy
+            </button>
+            <button type="button" className="boton calendario-nuevo" onClick={() => setVentana({ tipo: "evento" })}>
+              Añadir
+            </button>
+          </div>
 
-        <div className="tabla-caja">
-          <table className="calendario">
-            <caption className="solo-lector">Calendario de {titulo}</caption>
-            <thead>
-              <tr>
-                {diasSemana.map((d) => (
-                  <th key={d} scope="col">
-                    {d}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {semanas.map((semana) => (
-                <tr key={semana[0]?.iso}>
-                  {semana.map((c) => (
-                    <td key={c.iso} className={c.delMes ? "" : "fuera"} aria-current={c.iso === hoy ? "date" : undefined}>
-                      <span className={c.iso === hoy ? "dia hoy" : "dia"}>{c.dia}</span>
-                      <button
-                        type="button"
-                        className="dia-anadir"
-                        aria-label={`Añadir evento el ${c.dia} de ${titulo}`}
-                        onClick={() => setVentana({ tipo: "evento", fecha: c.iso })}
-                      >
-                        +
-                      </button>
-                      {eventosDelDia(c.iso).map((e) => (
-                        <button
-                          key={e.id}
-                          type="button"
-                          className={`evento evento-boton ${e.tipo}`}
-                          onClick={() => setVentana({ tipo: "evento", evento: e })}
-                        >
-                          {e.hora && `${e.hora} `}
-                          {e.titulo}
-                          <span className="solo-lector"> ({nombreEvento[e.tipo]}, editar)</span>
-                        </button>
-                      ))}
-                      {avisosDelDia(c.iso).map((r) => (
-                        <button key={r.id} type="button" className="evento evento-boton aviso-cal" onClick={() => setVentana({ tipo: "aviso", recordatorio: r })}>
-                          {r.hora && `${r.hora} `}
-                          {r.titulo}
-                          <span className="solo-lector"> (recordatorio, editar)</span>
-                        </button>
-                      ))}
-                      {pasosDelDia(c.iso).map((t) => (
-                        <span key={t.id} className="evento paso">
-                          {t.nombre}: {t.siguiente}
-                        </span>
-                      ))}
-                    </td>
+          <div className="tabla-caja">
+            <table className="calendario">
+              <caption className="solo-lector">Calendario de {titulo}. Hora de {datos.ajustes.zonaHoraria}.</caption>
+              <thead>
+                <tr>
+                  {diasSemana.map((d) => (
+                    <th key={d} scope="col">
+                      {d}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {semanas.map((semana) => (
+                  <tr key={semana[0]?.iso}>
+                    {semana.map((c) => {
+                      const d = delDia(c.iso);
+                      return (
+                        <td
+                          key={c.iso}
+                          className={`${c.delMes ? "" : "fuera "}${c.iso === elegido ? "elegido" : ""}`}
+                          aria-current={c.iso === hoy ? "date" : undefined}
+                          onClick={() => elegir(c.iso)}
+                        >
+                          <button type="button" className={`dia${c.iso === hoy ? " hoy" : ""}`} aria-pressed={c.iso === elegido} aria-label={largo(c.iso)}>
+                            {c.dia}
+                          </button>
+                          {d.eventos.map((e) => (
+                            <span key={e.id} className={`evento ${e.tipo}`}>
+                              {e.hora && `${e.hora} `}
+                              {e.titulo}
+                            </span>
+                          ))}
+                          {d.avisos.map((r) => (
+                            <span key={r.id} className="evento aviso-cal">
+                              {r.hora && `${r.hora} `}
+                              {r.titulo}
+                            </span>
+                          ))}
+                          {d.pasos.map((t) => (
+                            <span key={t.id} className="evento paso">
+                              {t.nombre}
+                            </span>
+                          ))}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-        <ul aria-label="Leyenda" className="leyenda">
-          <li className="evento llamada">Llamada</li>
-          <li className="evento reunion">Reunión</li>
-          <li className="evento entrega">Entrega</li>
-          <li className="evento demo">Demo</li>
-          <li className="evento otro">Otro</li>
-          <li className="evento aviso-cal">Recordatorio</li>
-          <li className="evento paso">Siguiente paso del seguimiento</li>
-        </ul>
-      </section>
+          <ul aria-label="Leyenda" className="leyenda">
+            <li className="evento llamada">Llamada</li>
+            <li className="evento reunion">Reunión</li>
+            <li className="evento entrega">Entrega</li>
+            <li className="evento demo">Demo</li>
+            <li className="evento otro">Otro</li>
+            <li className="evento aviso-cal">Recordatorio</li>
+            <li className="evento paso">Paso del seguimiento</li>
+          </ul>
+        </section>
+
+        <aside className="tarjeta dia-detalle" aria-labelledby="dia-titulo" aria-live="polite">
+          <p className="etiqueta">{elegido === hoy ? "Hoy" : "Día elegido"}</p>
+          <h2 id="dia-titulo">{largo(elegido)}</h2>
+          {vacioElegido ? (
+            <p className="secundario">Nada este día. Pulsa «Añadir» para crear algo.</p>
+          ) : (
+            <ul className="dia-lista">
+              {delElegido.eventos.map((e) => (
+                <li key={e.id}>
+                  <button type="button" className="dia-item" onClick={() => setVentana({ tipo: "evento", evento: e })}>
+                    <span className={`evento ${e.tipo}`}>{nombreEvento[e.tipo]}</span>
+                    <span className="dia-item-titulo">{e.titulo}</span>
+                    <span className="secundario">{e.hora ? `${e.hora}${e.horaFin ? `–${e.horaFin}` : ""}` : "Todo el día"}</span>
+                  </button>
+                </li>
+              ))}
+              {delElegido.avisos.map((r) => (
+                <li key={r.id}>
+                  <button type="button" className="dia-item" onClick={() => setVentana({ tipo: "aviso", recordatorio: r })}>
+                    <span className="evento aviso-cal">Recordatorio</span>
+                    <span className="dia-item-titulo">{r.titulo}</span>
+                    <span className="secundario">{r.hora ?? "Todo el día"}</span>
+                  </button>
+                </li>
+              ))}
+              {delElegido.pasos.map((t) => (
+                <li key={t.id} className="dia-item dia-paso">
+                  <span className="evento paso">Seguimiento</span>
+                  <span className="dia-item-titulo">{t.nombre}</span>
+                  <span className="secundario">{t.siguiente}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </aside>
+      </div>
     </>
   );
 }
