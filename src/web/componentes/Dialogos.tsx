@@ -1,7 +1,7 @@
 import { useDatos } from "../datos/DatosProvider";
 import type { Evento, Proyecto, Recordatorio, Sistema, Tarea, Tarjeta } from "../datos/tipos";
 import {
-  opcionesCategoria, opcionesEtapa, opcionesEvento, opcionesProyecto, opcionesRepeticion, opcionesTipoProyecto,
+  opcionesCategoria, opcionesEtapa, opcionesEvento, opcionesProyecto, opcionesRepeticion, opcionesTipoProyecto, sugerenciasSector,
 } from "../lib/opciones";
 import { Comentarios } from "./Comentarios";
 import { Formulario, type CampoForm } from "./Formulario";
@@ -21,6 +21,7 @@ export function DialogoTarjeta({ tarjeta, etapa, onCerrar }: Cierre & { tarjeta?
   const campos: CampoForm[] = [
     { id: "nombre", etiqueta: "Nombre", requerido: true },
     { id: "lugar", etiqueta: "Lugar" },
+    { id: "proyecto.sector", etiqueta: "Tipo de negocio", sugerencias: sugerenciasSector(datos), ayuda: "Hostelería, clínica, taller… escribe el que sea." },
     { id: "categoria", etiqueta: "Categoría", tipo: "select", opciones: opcionesCategoria },
     { id: "etapa", etiqueta: "Columna", tipo: "select", opciones: opcionesEtapa, ayuda: "«Cliente» es cuando ya ha confirmado que hagas el proyecto para publicar." },
     { id: "nota", etiqueta: "Nota", tipo: "area" },
@@ -42,6 +43,7 @@ export function DialogoTarjeta({ tarjeta, etapa, onCerrar }: Cierre & { tarjeta?
       inicial={{
         nombre: tarjeta?.nombre ?? "",
         lugar: sinTexto(tarjeta?.lugar),
+        "proyecto.sector": sinTexto(proyecto?.sector),
         categoria: tarjeta?.categoria ?? "fria",
         etapa: tarjeta?.etapa ?? etapa ?? "Prospecto",
         nota: sinTexto(tarjeta?.nota),
@@ -59,7 +61,11 @@ export function DialogoTarjeta({ tarjeta, etapa, onCerrar }: Cierre & { tarjeta?
       avisoBorrado={tarjeta && proyecto?.tipo === "propio" ? "Se quitará la tarjeta del seguimiento; el proyecto se conserva." : `Se borrará ${tarjeta?.nombre} con su proyecto y sus comentarios.`}
       onCerrar={onCerrar}
     >
-      {tarjeta && proyecto && <Comentarios proyectoId={proyecto.id} />}
+      {tarjeta && proyecto && (
+        <>
+          <Comentarios proyectoId={proyecto.id} />
+        </>
+      )}
     </Formulario>
   );
 }
@@ -74,6 +80,7 @@ export function DialogoProyecto({ proyecto, tipoInicial, onCerrar }: Cierre & { 
     { id: "tipo", etiqueta: "Tipo", tipo: "select", opciones: opcionesTipoProyecto },
     { id: "estado", etiqueta: "Estado" },
     { id: "lugar", etiqueta: "Lugar" },
+    { id: "sector", etiqueta: "Tipo de negocio", sugerencias: sugerenciasSector(datos) },
     { id: "demo", etiqueta: "Demo" },
     { id: "stack", etiqueta: "Stack" },
     { id: "repo", etiqueta: "Repositorio", ayuda: "Por ejemplo M4rKitS/nombre-del-repo." },
@@ -112,6 +119,7 @@ export function DialogoProyecto({ proyecto, tipoInicial, onCerrar }: Cierre & { 
         tipo: proyecto?.tipo ?? tipoInicial ?? "propio",
         estado: sinTexto(proyecto?.estado),
         lugar: sinTexto(proyecto?.lugar),
+        sector: sinTexto(proyecto?.sector),
         demo: sinTexto(proyecto?.demo),
         stack: sinTexto(proyecto?.stack),
         repo: sinTexto(proyecto?.repo),
