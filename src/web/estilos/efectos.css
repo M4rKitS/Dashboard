@@ -30,9 +30,12 @@
   }
 }
 
-@keyframes subraya {
+@keyframes destello {
   from {
-    transform: scaleX(0);
+    background-position: 0% 0, 0 0;
+  }
+  to {
+    background-position: 100% 0, 0 0;
   }
 }
 
@@ -45,23 +48,35 @@
 .contenido > :nth-child(4) { animation-delay: 180ms; }
 .contenido > :nth-child(n + 5) { animation-delay: 240ms; }
 
-/* Cabecera: bajo la palabra clave se dibuja un subrayado. */
+/* Palabra clave de la cabecera: degradado en el texto y un destello que lo cruza.
+   Es el mismo efecto que en m4rkits.dev (versión para fondo oscuro). El destello
+   se repite cada vez que la cabecera entra en pantalla (ver Cabecera.tsx). */
 .cabecera em {
-  position: relative;
-  display: inline-block;
+  padding: 0.18em 0.16em 0.36em;
+  margin: 0 -0.16em;
+  color: var(--cian-claro);
+  background-image:
+    linear-gradient(
+      104deg,
+      transparent 0 42%,
+      rgba(47, 107, 255, 0) 42%,
+      rgba(56, 189, 248, 0.9) 46.5%,
+      rgba(255, 255, 255, 1) 48.5%,
+      rgba(56, 189, 248, 0.9) 50.5%,
+      rgba(47, 107, 255, 0) 55%,
+      transparent 55% 100%
+    ),
+    linear-gradient(95deg, #a9c4ff 0%, #7fa6ff 38%, #5b8dff 54%, #38bdf8 78%, #a9c4ff 100%);
+  background-size: 260% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.cabecera em::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--cian-claro);
-  transform-origin: left;
-  animation: subraya 0.8s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.cabecera em.destello {
+  animation: destello 1.9s cubic-bezier(0.45, 0.05, 0.3, 1) 1;
 }
 
 /* Menú: los enlaces se desplazan al pasar el ratón y la vista activa queda adelantada. */
