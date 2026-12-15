@@ -29,8 +29,12 @@ Los datos de partida salen de `datos-iniciales.json`, que no se sube a GitHub:
 
 ```bash
 npm run db:migrar   # crea o actualiza las tablas
-npm run db:semilla  # carga datos-iniciales.json (sustituye lo que haya)
+npm run db:semilla  # carga datos-iniciales.json (sustituye proyectos, tarjetas, tareas, eventos y comentarios)
+npm run db:leads    # carga los leads del CSV (una sola vez, con la tabla vacía; si no, se duplican)
 ```
+
+Todo lo que se ve en el panel se añade, edita y borra desde la propia pantalla; no hace falta
+volver a cargar la semilla. Cargarla sobre una base con datos reales borra lo que hayas escrito.
 
 ## Desarrollo
 
