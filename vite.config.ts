@@ -2,6 +2,12 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { VitePWA } from "vite-plugin-pwa";
+import { homedir } from "node:os";
+import { join } from "node:path";
+
+// La base de datos local vive fuera de las carpetas que sincroniza iCloud. Se puede cambiar
+// con la variable de entorno PANEL_DATOS.
+const carpetaDatos = process.env.PANEL_DATOS ?? join(homedir(), "Library/Application Support/PanelM4rKitS/datos");
 
 // El plugin de Cloudflare ejecuta el Worker (API y avisos) junto a la web,
 // tanto en desarrollo como al compilar.
@@ -11,7 +17,7 @@ export default defineConfig({
   resolve: { preserveSymlinks: true },
   plugins: [
     react(),
-    cloudflare(),
+    cloudflare({ persistState: { path: carpetaDatos } }),
     // Aplicación instalable: manifiesto y service worker que guarda la carcasa de la web.
     VitePWA({
       registerType: "autoUpdate",

@@ -11,8 +11,12 @@
     "typecheck": "tsc --noEmit",
     "icloud": "[ -L node_modules ] || { rm -rf node_modules.nosync && mv node_modules node_modules.nosync && ln -s node_modules.nosync node_modules; }",
     "db:generar": "drizzle-kit generate",
-    "db:migrar": "wrangler d1 migrations apply DB --local",
-    "db:semilla": "node scripts/generar-semilla.mjs && wrangler d1 execute DB --local --file=semilla.sql"
+    "db:migrar": "wrangler d1 migrations apply DB --local --persist-to \"$HOME/Library/Application Support/PanelM4rKitS/datos\"",
+    "db:semilla": "node scripts/generar-semilla.mjs && wrangler d1 execute DB --local --persist-to \"$HOME/Library/Application Support/PanelM4rKitS/datos\" --file=semilla.sql",
+    "iniciar": "vite preview --host 127.0.0.1 --port 5180 --strictPort",
+    "servicio": "node scripts/servicio.mjs",
+    "copia": "node scripts/copia-seguridad.mjs",
+    "actualizar": "npm run build && node scripts/servicio.mjs reiniciar"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
