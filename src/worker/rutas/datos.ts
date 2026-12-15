@@ -90,6 +90,7 @@ interface CamposProyecto {
   stack?: string | null;
   demo?: string | null;
   estado?: string | null;
+  sector?: string | null;
 }
 
 /** Valida el cuerpo recibido. Devuelve los campos buenos o un mensaje de error. */
@@ -130,7 +131,7 @@ function leerCampos(cuerpo: Record<string, unknown>): { tarjeta: CamposTarjeta; 
 
   const datosProyecto = cuerpo.proyecto;
   if (datosProyecto && typeof datosProyecto === "object") {
-    for (const campo of ["carpeta", "repo", "stack", "demo", "estado"] as const) {
+    for (const campo of ["carpeta", "repo", "stack", "demo", "estado", "sector"] as const) {
       if (!(campo in datosProyecto)) continue;
       const valor = texto((datosProyecto as Record<string, unknown>)[campo]);
       if (valor === undefined) return `Valor no válido en ${campo}`;
@@ -198,6 +199,7 @@ rutasDatos.post("/api/tarjetas", async (c) => {
         tipo: etapa === ETAPA_CLIENTE ? "cliente" : "prospecto",
         lugar: tarjeta.lugar ?? null,
         estado: proyecto.estado ?? null,
+        sector: proyecto.sector ?? null,
         demo: proyecto.demo ?? null,
         stack: proyecto.stack ?? null,
         repo: proyecto.repo ?? null,

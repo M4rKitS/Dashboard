@@ -15,6 +15,8 @@ export const proyectos = sqliteTable("proyectos", {
   stack: text("stack"),
   repo: text("repo"),
   carpeta: text("carpeta"),
+  /** Tipo de negocio del prospecto (hostelería, clínica, taller…). */
+  sector: text("sector"),
   ultimaActividad: text("ultima_actividad"),
 });
 

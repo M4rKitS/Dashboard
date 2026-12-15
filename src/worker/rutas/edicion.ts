@@ -28,7 +28,7 @@ export function bajaDeProyecto(db: Db, id: string) {
 // ---- Proyectos ----
 const reglasProyecto: Reglas = {
   nombre: "texto!", tipo: TIPOS_PROYECTO, estado: "texto", lugar: "texto", demo: "texto",
-  stack: "texto", repo: "texto", carpeta: "texto", ultimaActividad: "fecha",
+  stack: "texto", repo: "texto", carpeta: "texto", sector: "texto", ultimaActividad: "fecha",
 };
 
 rutasEdicion.post("/api/proyectos", async (c) => {
