@@ -29,7 +29,7 @@ export function Proyectos() {
       {proyecto && <DialogoProyecto proyecto={proyecto.proyecto} onCerrar={() => setProyecto(null)} />}
       {sistema && <DialogoSistema sistema={sistema.sistema} onCerrar={() => setSistema(null)} />}
 
-      <section className="tarjeta" aria-labelledby="lista-titulo">
+      <section className="tarjeta bento" aria-labelledby="lista-titulo">
         <div className="proyectos-cabecera">
           <h2 id="lista-titulo" className="etiqueta">
             Clientes y proyectos propios

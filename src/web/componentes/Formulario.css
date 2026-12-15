@@ -3,8 +3,9 @@
   max-height: 92vh;
   padding: 0;
   border: 1px solid var(--borde);
-  border-radius: var(--radio);
+  border-radius: 28px;
   background: var(--tarjeta);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
   color: var(--tinta);
 }
 

@@ -32,7 +32,7 @@ export function Cabecera({ etiqueta, titulo, subtitulo }: Props) {
   }, [titulo]);
 
   return (
-    <header ref={cabecera} className="cabecera sobre-oscuro">
+    <header ref={cabecera} className="cabecera">
       <p className="etiqueta">{etiqueta}</p>
       <h1>
         {antes}

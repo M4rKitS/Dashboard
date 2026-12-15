@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { useDatos } from "../datos/DatosProvider";
 import { fechaCorta } from "../lib/fechas";
@@ -15,12 +15,10 @@ export const secciones = [
 ] as const;
 
 export function Shell() {
-  const [abierto, setAbierto] = useState(false);
   const { pathname } = useLocation();
 
   // En el móvil el menú se cierra al cambiar de vista y el título de la pestaña la nombra.
   useEffect(() => {
-    setAbierto(false);
     const seccion = secciones.find((s) => (s.ruta === "/" ? pathname === "/" : pathname.startsWith(s.ruta)));
     document.title = `${seccion?.nombre ?? "Panel"} · Panel M4rKitS.dev`;
   }, [pathname]);
@@ -33,40 +31,29 @@ export function Shell() {
       <a className="saltar" href="#contenido">
         Saltar al contenido
       </a>
-      <aside className={`menu sobre-oscuro${abierto ? " abierto" : ""}`}>
-        <div className="menu-cabecera">
-          <NavLink to="/" aria-label="M4rKitS.dev, ir al resumen" className="menu-logo">
-            <img
-              src="/assets/logo-m4rkits-fondo-oscuro.png"
-              width={792}
-              height={166}
-              alt="M4rKitS.dev, Full Stack Developer"
-            />
-          </NavLink>
-          <button
-            type="button"
-            className="menu-boton"
-            aria-expanded={abierto}
-            aria-controls="menu-principal"
-            onClick={() => setAbierto((a) => !a)}
-          >
-            Menú
-          </button>
-        </div>
-        <nav id="menu-principal" aria-label="Principal" className="menu-nav">
+      <header className="menu">
+        <NavLink to="/" aria-label="M4rKitS.dev, ir al resumen" className="menu-logo">
+          <img
+            src="/assets/logo-m4rkits-fondo-claro.png"
+            width={792}
+            height={166}
+            alt="M4rKitS.dev, Full Stack Developer"
+          />
+        </NavLink>
+        <nav aria-label="Principal" className="menu-nav">
           {secciones.map((s) => (
             <NavLink key={s.ruta} to={s.ruta} end={s.ruta === "/"}>
               {s.nombre}
             </NavLink>
           ))}
         </nav>
-        <p className="menu-pie">
-          {actualizado ? `Actualizado el ${actualizado}. ` : ""}Los estados salen de lo que me has contado y se
-          pueden ajustar.
-        </p>
-      </aside>
+        {actualizado && <p className="menu-estado">Actualizado el {actualizado}</p>}
+      </header>
       <main id="contenido" className="contenido" tabIndex={-1}>
         <Outlet />
+        <p className="pie-pagina">
+          Los estados salen de lo que me has contado y se pueden ajustar desde cada vista.
+        </p>
       </main>
     </div>
   );

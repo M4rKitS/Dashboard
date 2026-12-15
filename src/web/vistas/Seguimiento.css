@@ -42,8 +42,10 @@
 .columnas {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  padding-bottom: 8px;
+  gap: 14px;
+  padding: 22px;
+  border-radius: var(--radio-bento);
+  background: var(--pastel);
   overflow-x: auto;
   scroll-snap-type: x proximity;
 }
@@ -56,8 +58,8 @@
   min-height: 160px;
   padding: 16px 12px 14px;
   border-top: 4px solid var(--tono);
-  border-radius: var(--radio);
-  background: var(--columna);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
   scroll-snap-align: start;
   transition: background-color 0.2s, outline-color 0.2s;
 }
@@ -98,7 +100,8 @@
 /* La tarjeta entera es un solo botón: un clic y se abre todo. */
 .ficha {
   border: 1px solid var(--borde);
-  border-radius: var(--radio-control);
+  border-radius: 18px;
+  box-shadow: 0 1px 0 #f1f3f5;
   background: var(--tarjeta);
   animation: sube 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: calc(var(--n, 0) * 50ms);

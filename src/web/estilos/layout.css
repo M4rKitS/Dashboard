@@ -1,62 +1,117 @@
-/* Estructura general: menú lateral + contenido. En móvil el menú pasa arriba y se pliega. */
+/*
+  Estructura general, copiada de m4rkits.dev: marco blanco de esquinas muy redondeadas
+  sobre el fondo gris azulado y un menú flotante en pastilla, con efecto cristal.
+*/
 
-.app {
-  display: grid;
-  grid-template-columns: var(--ancho-menu) minmax(0, 1fr);
-  min-height: 100vh;
+body {
+  background: var(--fondo-pagina);
 }
 
+.app {
+  position: relative;
+  max-width: 1320px;
+  min-height: calc(100vh - 40px);
+  margin: 20px auto;
+  border-radius: var(--radio-marco);
+  background: #fff;
+  box-shadow: 0 0 0 1px #eceef0;
+  overflow: clip;
+}
+
+/* Menú flotante */
 .menu {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 60;
   display: flex;
-  flex-direction: column;
-  gap: 32px;
-  padding: 32px; /* margen libre del logo: mayor que la altura de la "M" */
-  background: var(--degradado-menu);
-  color: #fff;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  width: calc(100% - 24px);
+  max-width: 1120px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 30px;
+  background: rgba(236, 239, 243, 0.8);
+  box-shadow: var(--sombra-flotante);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  transform: translateX(-50%);
 }
 
 .menu-logo {
   display: block;
+  flex: none;
 }
 
 .menu-logo img {
   display: block;
-  width: 100%;
+  width: 168px;
   height: auto;
-}
-
-.menu-boton {
-  display: none;
 }
 
 .menu-nav {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  order: 3;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.menu-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .menu-nav a {
-  display: block;
-  padding: 12px 16px;
-  border-radius: var(--radio-control);
-  color: #fff;
-  font-size: 1.0625rem;
-  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: #5b6f82;
+  font-size: 1rem;
   text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
 }
 
 .menu-nav a:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--tinta);
 }
 
 .menu-nav a[aria-current="page"] {
   background: #fff;
+  box-shadow: 0 1px 0 rgba(11, 42, 71, 0.08);
   color: var(--tinta);
+  font-weight: 500;
 }
 
-.menu-pie {
-  margin-top: auto;
-  font-size: 0.9375rem;
+.menu-estado {
+  display: none;
+  margin-left: auto;
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 960px) {
+  .menu {
+    flex-wrap: nowrap;
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+
+  .menu-nav {
+    order: 0;
+    width: auto;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  .menu-estado {
+    display: block;
+    margin-left: 0;
+  }
 }
 
 .contenido {
@@ -64,91 +119,101 @@
   flex-direction: column;
   gap: var(--separacion);
   min-width: 0;
-  padding: 32px;
+  max-width: calc(var(--ancho-contenido) + 64px);
+  margin: 0 auto;
+  padding: 112px 20px 24px;
+}
+
+@media (min-width: 760px) {
+  .contenido {
+    padding: 120px 32px 32px;
+  }
+}
+
+@media (max-width: 959px) {
+  .contenido {
+    padding-top: 128px;
+  }
 }
 
 .contenido:focus {
   outline: none;
 }
 
+/* Cabecera de cada vista: el «hero» de la web, en pequeño. Rejilla fina y manchas de color suaves detrás. */
 .cabecera {
-  padding: 36px 40px;
-  border-radius: var(--radio);
-  background: var(--degradado-cabecera);
-  color: #fff;
+  position: relative;
+  isolation: isolate;
+  padding: 8px 0 20px;
+  text-align: center;
+}
+
+.cabecera::before {
+  content: "";
+  position: absolute;
+  inset: -60px -32px 0;
+  z-index: -1;
+  background-image: linear-gradient(#eef1f4 1px, transparent 1px), linear-gradient(90deg, #eef1f4 1px, transparent 1px);
+  background-size: 82px 82px;
+  -webkit-mask-image: radial-gradient(75% 90% at 50% 45%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(75% 90% at 50% 45%, #000 25%, transparent 78%);
+}
+
+.cabecera::after {
+  content: "";
+  position: absolute;
+  inset: -60px -40px 0;
+  z-index: -1;
+  background:
+    radial-gradient(30% 55% at 8% 40%, rgba(246, 209, 239, 0.55), transparent 70%),
+    radial-gradient(32% 55% at 96% 25%, rgba(210, 241, 217, 0.6), transparent 70%),
+    radial-gradient(28% 50% at 80% 70%, rgba(252, 227, 210, 0.55), transparent 70%),
+    radial-gradient(30% 50% at 30% 5%, rgba(207, 227, 250, 0.6), transparent 70%);
+  filter: blur(18px);
+}
+
+.cabecera .etiqueta {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--sombra-suave);
+  color: #5b6f82;
+  font-size: 0.8125rem;
 }
 
 .cabecera h1 {
-  margin: 10px 0 8px;
-  font-size: clamp(1.9rem, 4.2vw, 2.875rem);
+  max-width: 17em;
+  margin: 22px auto 0;
+  color: var(--tinta);
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
   font-weight: 600;
-  line-height: 1.1;
+  letter-spacing: -0.01em;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
 .cabecera em {
   font-family: var(--fuente-acento);
   font-style: italic;
-  font-weight: 500;
-  color: var(--cian-claro);
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: 0;
+  color: var(--azul);
 }
 
 .cabecera-subtitulo {
+  max-width: 34em;
+  margin: 16px auto 0;
+  color: var(--texto-secundario);
   font-size: 1.125rem;
 }
 
-@media (max-width: 820px) {
-  .app {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .menu {
-    gap: 16px;
-    padding: 28px;
-  }
-
-  .menu-cabecera {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .menu-logo {
-    width: 180px;
-  }
-
-  .menu-boton {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 10px 16px;
-    border: 0;
-    border-radius: var(--radio-control);
-    background: #fff;
-    color: var(--tinta);
-    font: 600 1rem/1 var(--fuente);
-    cursor: pointer;
-  }
-
-  .menu-nav,
-  .menu-pie {
-    display: none;
-  }
-
-  .menu.abierto .menu-nav,
-  .menu.abierto .menu-pie {
-    display: flex;
-  }
-
-  .menu.abierto .menu-pie {
-    display: block;
-  }
-
-  .contenido {
-    padding: 16px;
-  }
-
-  .cabecera {
-    padding: 24px;
-  }
+.pie-pagina {
+  margin-top: 16px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--borde);
+  color: var(--texto-secundario);
+  font-size: 0.9375rem;
+  text-align: center;
 }

@@ -1,5 +1,5 @@
 /*
-  Paleta Medianoche. Son los únicos colores del panel: no se añade ninguno
+  Paleta Medianoche y formas copiadas de m4rkits.dev. No se añade ningún color
   nuevo sin decidirlo aquí. Contrastes AA comprobados contra los fondos de uso.
 */
 :root {
@@ -14,24 +14,29 @@
   /* Texto y superficies */
   --texto-secundario: #566579;
   --nota: #33506b;
-  --fondo: #f4f7fb;
+  --fondo: #f8fafc; /* superficie suave dentro de tarjetas */
+  --fondo-pagina: #dae1eb; /* el fondo de la página, como en m4rkits.dev */
+  --pastel: #e3e9f2; /* contenedor tipo «bento» que agrupa tarjetas */
   --tarjeta: #ffffff;
-  --borde: #d5ddea;
-  --columna: #e6ecf5; /* fondo de las columnas del seguimiento */
+  --borde: #e1e6ee;
+  --borde-control: #8896a8; /* bordes de campos: contraste 3:1 sobre blanco */
+  --columna: #eef2f8; /* fondo de las columnas del seguimiento */
 
-  /* Forma */
-  --radio: 16px;
-  --radio-control: 12px;
+  /* Forma: mismas curvas que la web (marco 34, bento 32, tarjetas 24-28, botones en pastilla) */
+  --radio: 24px;
+  --radio-control: 14px;
+  --radio-bento: 32px;
+  --radio-marco: 34px;
 
-  /* Únicos degradados permitidos */
-  --degradado-cabecera: linear-gradient(115deg, #0b1f3a 0%, #0f2a57 55%, #16367f 100%);
-  --degradado-menu: linear-gradient(160deg, #16367f, #0b1f3a 70%);
+  /* Sombras suaves de la web: solo para lo que flota o se levanta */
+  --sombra-suave: 0 1px 0 #e8ebee, 0 8px 20px -12px rgba(11, 42, 71, 0.3);
+  --sombra-flotante: 0 16px 36px -22px rgba(11, 42, 71, 0.45);
 
   /* Tipografía */
   --fuente: "Barlow", system-ui, sans-serif;
   --fuente-acento: "Fraunces", Georgia, serif;
 
   /* Medidas */
-  --ancho-menu: 260px;
+  --ancho-contenido: 1160px;
   --separacion: 24px;
 }
