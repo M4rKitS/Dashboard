@@ -1,0 +1,20 @@
+# Dependencias y compilación
+node_modules/
+dist/
+.wrangler/
+
+# Secretos y variables locales: nunca se suben
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# Datos reales del negocio: se cargan en D1 con un script
+datos-iniciales.json
+datos-iniciales.*.json
+
+# Sistema y editores
+.DS_Store
+*.log
+.vscode/
+.idea/
