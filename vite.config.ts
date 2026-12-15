@@ -22,8 +22,13 @@ export default defineConfig({
         display: "standalone",
         background_color: "#F4F7FB",
         theme_color: "#0B1F3A",
-        // Falta el icono de 512 px: se añade aquí en cuanto exista el archivo de marca.
-        icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+        // Cada tamaño en versión normal y "maskable" (símbolo dentro del 60 % central).
+        icons: [
+          { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "/icons/icon-192-maskable.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+          { src: "/icons/icon-512-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        ],
       },
       workbox: {
         // La API nunca se sirve desde la caché del navegador.
