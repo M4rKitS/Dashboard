@@ -18,3 +18,5 @@ datos-iniciales.*.json
 *.log
 .vscode/
 .idea/
+node_modules.nosync/
+node_modules
