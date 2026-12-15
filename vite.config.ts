@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { VitePWA } from "vite-plugin-pwa";
+import { instagram } from "./servidor/instagram";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -16,6 +17,8 @@ export default defineConfig({
   // conservar el enlace evita que Vite deje de tratar esas carpetas como dependencias.
   resolve: { preserveSymlinks: true },
   plugins: [
+    // Lee la carpeta de Instagram (solo lectura). Va antes que el Worker.
+    instagram(),
     react(),
     cloudflare({ persistState: { path: carpetaDatos } }),
     // Aplicación instalable: manifiesto y service worker que guarda la carcasa de la web.
