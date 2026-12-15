@@ -20,3 +20,4 @@ datos-iniciales.*.json
 .idea/
 node_modules.nosync/
 node_modules
+semilla.sql

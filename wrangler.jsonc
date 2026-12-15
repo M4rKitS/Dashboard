@@ -3,6 +3,16 @@
   "name": "panel-m4rkits",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // Base de datos D1. El identificador es provisional: sirve en local y se sustituye por el real
+  // al crear la base en Cloudflare (Fase 3).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "panel",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migraciones"
+    }
+  ],
   "assets": {
     // Las rutas del panel las resuelve React Router en el navegador.
     "not_found_handling": "single-page-application",

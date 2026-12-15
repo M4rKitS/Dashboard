@@ -8,11 +8,16 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "icloud": "[ -L node_modules ] || { rm -rf node_modules.nosync && mv node_modules node_modules.nosync && ln -s node_modules.nosync node_modules; }",
+    "db:generar": "drizzle-kit generate",
+    "db:migrar": "wrangler d1 migrations apply DB --local",
+    "db:semilla": "node scripts/generar-semilla.mjs && wrangler d1 execute DB --local --file=semilla.sql"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/fraunces": "^5.3.2",
+    "drizzle-orm": "^0.45.4",
     "hono": "^5.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -20,9 +25,11 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.2",
+    "@cloudflare/workers-types": "^5.20261214.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "drizzle-kit": "^0.31.11",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
