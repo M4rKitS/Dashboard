@@ -1,5 +1,7 @@
 import { Hono } from "hono";
 import { rutasDatos } from "./rutas/datos";
+import { rutasEdicion } from "./rutas/edicion";
+import { rutasLeads } from "./rutas/leads";
 import type { Entorno } from "./tipos";
 
 // API del panel. Cada recurso nuevo (eventos, recordatorios…) vive en su propio
@@ -31,5 +33,7 @@ app.use("/api/*", async (c, next) => {
 // Comprobación sencilla de que el Worker responde.
 app.get("/api/salud", (c) => c.json({ ok: true }));
 app.route("/", rutasDatos);
+app.route("/", rutasEdicion);
+app.route("/", rutasLeads);
 
 export default app;

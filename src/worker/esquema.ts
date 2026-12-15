@@ -1,5 +1,5 @@
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
-import { CATEGORIAS, TIPOS_PROYECTO } from "../compartido/modelo";
+import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { CATEGORIAS, ESTADOS_LEAD, REPETICIONES, TIPOS_EVENTO, TIPOS_PROYECTO } from "../compartido/modelo";
 
 // Solo información del negocio. Nada de datos bancarios, gastos del hogar ni credenciales.
 // Para añadir una tabla nueva: se declara aquí, se genera la migración (npm run db:generar)
@@ -45,4 +45,72 @@ export const tareas = sqliteTable("tareas", {
 export const ajustes = sqliteTable("ajustes", {
   clave: text("clave").primaryKey(),
   valor: text("valor").notNull(),
+});
+
+/** Citas propias del calendario. Los siguientes pasos con fecha de las tarjetas se muestran aparte. */
+export const eventos = sqliteTable("eventos", {
+  id: text("id").primaryKey(),
+  titulo: text("titulo").notNull(),
+  /** Fecha ISO (AAAA-MM-DD). */
+  fecha: text("fecha").notNull(),
+  /** Horas HH:MM en la zona horaria de los ajustes; vacías si dura todo el día. */
+  hora: text("hora"),
+  horaFin: text("hora_fin"),
+  tipo: text("tipo", { enum: TIPOS_EVENTO }).notNull().default("otro"),
+  nota: text("nota"),
+  proyectoId: text("proyecto_id").references(() => proyectos.id),
+});
+
+/** Anotaciones con fecha sobre un proyecto, cliente o prospecto. */
+export const comentarios = sqliteTable("comentarios", {
+  id: text("id").primaryKey(),
+  proyectoId: text("proyecto_id")
+    .notNull()
+    .references(() => proyectos.id),
+  texto: text("texto").notNull(),
+  /** Fecha y hora ISO de cuando se escribió. */
+  creadoEn: text("creado_en").notNull(),
+});
+
+/** Lista de prospección de instaladores (se carga desde el CSV con npm run db:leads). */
+export const leads = sqliteTable("leads", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  puntuacion: integer("puntuacion"),
+  nombre: text("nombre").notNull(),
+  telefono: text("telefono"),
+  ciudad: text("ciudad"),
+  provincia: text("provincia"),
+  estadoWeb: text("estado_web"),
+  web: text("web"),
+  valoracion: real("valoracion"),
+  resenas: integer("resenas"),
+  sector: text("sector"),
+  tipo: text("tipo"),
+  cadena: text("cadena"),
+  resumen: text("resumen"),
+  anguloVenta: text("angulo_venta"),
+  maps: text("maps"),
+  /** Seguimiento propio del lead (no viene del CSV). */
+  contacto: text("contacto", { enum: ESTADOS_LEAD }).notNull().default("nuevo"),
+  notas: text("notas"),
+});
+
+/** Avisos con fecha, hora y repetición. Los avisos en pantalla llegan en la Fase 5. */
+export const recordatorios = sqliteTable("recordatorios", {
+  id: text("id").primaryKey(),
+  titulo: text("titulo").notNull(),
+  fecha: text("fecha").notNull(),
+  hora: text("hora"),
+  repeticion: text("repeticion", { enum: REPETICIONES }).notNull().default("ninguna"),
+  hecho: integer("hecho", { mode: "boolean" }).notNull().default(false),
+  nota: text("nota"),
+  proyectoId: text("proyecto_id").references(() => proyectos.id),
+});
+
+/** Bloques de la sección Sistemas de Proyectos: lo que sostiene el negocio por detrás. */
+export const sistemas = sqliteTable("sistemas", {
+  id: text("id").primaryKey(),
+  titulo: text("titulo").notNull(),
+  contenido: text("contenido"),
+  orden: integer("orden").notNull().default(0),
 });

@@ -8,6 +8,9 @@ const texto = (v) => (v === null || v === undefined ? "NULL" : `'${String(v).rep
 const logico = (v) => (v ? 1 : 0);
 
 const sql = [
+  "DELETE FROM comentarios;",
+  "DELETE FROM eventos;",
+  "DELETE FROM recordatorios;",
   "DELETE FROM tarjetas;",
   "DELETE FROM tareas;",
   "DELETE FROM proyectos;",
@@ -51,4 +54,5 @@ for (const [clave, valor] of Object.entries(ajustes)) {
 }
 
 writeFileSync("semilla.sql", sql.join("\n") + "\n");
+console.log("AVISO: cargar esta semilla sustituye los proyectos, tarjetas, tareas, eventos, recordatorios y comentarios actuales.");
 console.log(`semilla.sql listo: ${datos.proyectos?.length ?? 0} proyectos, ${datos.tarjetas?.length ?? 0} tarjetas, ${datos.tareasSemana?.length ?? 0} tareas.`);
