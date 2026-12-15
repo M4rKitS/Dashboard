@@ -27,6 +27,8 @@ export function Resumen() {
   const [hechas, setHechas] = useState<Set<string>>(new Set());
   const { embudo, tarifas, tarjetas, tareasSemana } = datos;
 
+  const clientes = datos.proyectos.filter((p) => p.tipo === "cliente");
+  // Una web entregada no convierte al prospecto en cliente: se muestran por separado.
   const entregadas = tarjetas.filter((t) => t.etapa === "Entregado").map((t) => t.nombre);
   const alternar = (id: string) =>
     setHechas((previas) => {
@@ -44,7 +46,12 @@ export function Resumen() {
       />
 
       <section aria-label="Cifras" className="cifras">
-        <Cifra etiqueta="En cartera" valor={String(tarjetas.length)} nota="proyectos y prospectos" />
+        <Cifra
+          etiqueta="Clientes"
+          valor={String(clientes.length)}
+          nota={clientes.length ? clientes.map((c) => c.nombre).join(" y ") : POR_ANADIR}
+        />
+        <Cifra etiqueta="En seguimiento" valor={String(tarjetas.length)} nota="clientes y prospectos" />
         <Cifra
           etiqueta="Webs entregadas"
           valor={String(entregadas.length)}

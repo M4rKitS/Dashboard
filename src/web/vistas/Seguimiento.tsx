@@ -13,6 +13,13 @@ const filtros: { id: Filtro; nombre: string }[] = [
   { id: "fria", nombre: "Prospección fría" },
 ];
 
+const nombresRelacion = { cliente: "Cliente", prospecto: "Prospecto", propio: "Proyecto propio" } as const;
+
+function relacion(proyectoId: string | undefined): string {
+  const proyecto = datos.proyectos.find((p) => p.id === proyectoId);
+  return proyecto ? nombresRelacion[proyecto.tipo] : "Sin clasificar";
+}
+
 export function Seguimiento() {
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const visibles = datos.tarjetas.filter((t) => filtro === "todos" || t.categoria === filtro);
@@ -53,6 +60,8 @@ export function Seguimiento() {
               {tarjetas.map((t) => (
                 <article key={t.id} className="tarjeta ficha">
                   <h3>{t.nombre}</h3>
+                  {/* La etapa dice por dónde va el trabajo; la relación dice si ya es cliente. */}
+                  <p className="ficha-relacion">{relacion(t.proyectoId ?? undefined)}</p>
                   <p className="secundario">{valor(t.lugar)}</p>
                   <p>{valor(t.nota)}.</p>
                   <p className="siguiente">Siguiente: {valor(t.siguiente)}</p>

@@ -82,3 +82,11 @@
     flex-basis: 300px;
   }
 }
+
+.ficha-relacion {
+  color: var(--azul);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
