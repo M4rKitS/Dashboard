@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { rutasDatos } from "./rutas/datos";
 import { rutasEdicion } from "./rutas/edicion";
+import { rutasInstagram } from "./rutas/instagram";
 import { rutasLeads } from "./rutas/leads";
 import type { Entorno } from "./tipos";
 
@@ -35,5 +36,6 @@ app.get("/api/salud", (c) => c.json({ ok: true }));
 app.route("/", rutasDatos);
 app.route("/", rutasEdicion);
 app.route("/", rutasLeads);
+app.route("/", rutasInstagram);
 
 export default app;

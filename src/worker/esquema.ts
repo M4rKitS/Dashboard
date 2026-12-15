@@ -116,3 +116,30 @@ export const sistemas = sqliteTable("sistemas", {
   contenido: text("contenido"),
   orden: integer("orden").notNull().default(0),
 });
+
+// Apartado Instagram. El contenido (piezas, tareas, estrategia…) vive en dashboard/instagram.json
+// y lo lee el servidor. Aquí solo se guarda lo que marca Marcos, con los ids estables del JSON,
+// para que actualizar el JSON no borre nada.
+export const instagramTareas = sqliteTable("instagram_tareas", {
+  /** Id de la tarea en el JSON. Las repetidas llevan la fecha detrás: «r-interaccion@2026-12-15». */
+  tareaId: text("tarea_id").primaryKey(),
+  hecha: integer("hecha", { mode: "boolean" }).notNull().default(false),
+  actualizado: text("actualizado").notNull(),
+});
+
+export const instagramResultados = sqliteTable("instagram_resultados", {
+  piezaId: text("pieza_id").primaryKey(),
+  visualizaciones: integer("visualizaciones"),
+  guardados: integer("guardados"),
+  compartidos: integer("compartidos"),
+  mensajes: integer("mensajes"),
+  seguidores: integer("seguidores"),
+  actualizado: text("actualizado").notNull(),
+});
+
+export const instagramDecisiones = sqliteTable("instagram_decisiones", {
+  decisionId: text("decision_id").primaryKey(),
+  respuesta: text("respuesta"),
+  resuelta: integer("resuelta", { mode: "boolean" }).notNull().default(false),
+  actualizado: text("actualizado").notNull(),
+});
