@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { Cabecera } from "../componentes/Cabecera";
-import { datos } from "../datos/cargar";
+import { useDatos } from "../datos/DatosProvider";
 import { fechaCorta } from "../lib/fechas";
 import { POR_ANADIR, valor } from "../lib/texto";
 import "./Proyectos.css";
@@ -16,6 +16,7 @@ const sistemas = [
 const tipos = { cliente: "Cliente", propio: "Propio", prospecto: "Prospecto" } as const;
 
 export function Proyectos() {
+  const { datos } = useDatos();
   // Los prospectos viven en su propia sección.
   const proyectos = datos.proyectos.filter((p) => p.tipo !== "prospecto");
 

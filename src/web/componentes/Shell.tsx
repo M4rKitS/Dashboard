@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
-import { datos } from "../datos/cargar";
+import { useDatos } from "../datos/DatosProvider";
 import { fechaCorta } from "../lib/fechas";
 
 // Para añadir una vista nueva: crear su archivo en /vistas, su ruta en App.tsx
@@ -25,6 +25,7 @@ export function Shell() {
     document.title = `${seccion?.nombre ?? "Panel"} · Panel M4rKitS.dev`;
   }, [pathname]);
 
+  const { datos } = useDatos();
   const actualizado = fechaCorta(datos.actualizado);
 
   return (

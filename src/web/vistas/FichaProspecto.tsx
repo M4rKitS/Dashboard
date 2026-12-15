@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import { Cabecera } from "../componentes/Cabecera";
-import { datos } from "../datos/cargar";
+import { useDatos } from "../datos/DatosProvider";
 import { fechaCorta } from "../lib/fechas";
 import { tarjetaDe } from "../lib/relaciones";
 import { valor } from "../lib/texto";
@@ -9,6 +9,7 @@ import "./FichaProspecto.css";
 // Ficha de un proyecto de prospección. Es de solo lectura hasta la Fase 2.
 export function FichaProspecto() {
   const { id } = useParams();
+  const { datos } = useDatos();
   const proyecto = datos.proyectos.find((p) => p.id === id && p.tipo === "prospecto");
 
   if (!proyecto) {
@@ -22,7 +23,7 @@ export function FichaProspecto() {
     );
   }
 
-  const tarjeta = tarjetaDe(proyecto);
+  const tarjeta = tarjetaDe(proyecto, datos.tarjetas);
 
   return (
     <>

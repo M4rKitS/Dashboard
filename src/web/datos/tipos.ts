@@ -1,17 +1,15 @@
-// Forma de los datos del panel. En la Fase 2 estos mismos tipos saldrán de D1.
+// Forma de los datos del panel tal como los entrega la API (/api/datos).
+import type { Categoria, Etapa, TipoProyecto } from "../../compartido/modelo";
 
-export const ETAPAS = ["Prospecto", "Contactado", "Propuesta", "En desarrollo", "Entregado"] as const;
-export type Etapa = (typeof ETAPAS)[number];
-
-export type Categoria = "cercana" | "fria";
-export type TipoProyecto = "cliente" | "prospecto" | "propio";
+export { ETAPAS } from "../../compartido/modelo";
+export type { Categoria, Etapa, TipoProyecto };
 
 export interface Tarjeta {
   id: string;
   nombre: string;
   lugar: string | null;
   categoria: Categoria;
-  etapa: Etapa;
+  etapa: string;
   nota: string | null;
   siguiente: string | null;
   /** Fecha ISO (AAAA-MM-DD). Si existe, el paso aparece solo en el calendario. */

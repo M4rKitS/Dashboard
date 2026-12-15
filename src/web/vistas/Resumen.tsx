@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import { Cabecera } from "../componentes/Cabecera";
-import { datos } from "../datos/cargar";
+import { useDatos } from "../datos/DatosProvider";
 import { mesActual } from "../lib/fechas";
 import { POR_ANADIR } from "../lib/texto";
 import "./Resumen.css";
@@ -23,25 +22,18 @@ function Cifra({ etiqueta, valor, nota }: CifraProps) {
 }
 
 export function Resumen() {
-  // Las casillas se marcan en esta sesión; en la Fase 2 se guardan en la base de datos.
-  const [hechas, setHechas] = useState<Set<string>>(new Set());
+  const { datos, marcarTarea } = useDatos();
   const { embudo, tarifas, tarjetas, tareasSemana } = datos;
+  const hechas = tareasSemana.filter((t) => t.hecha).length;
 
   const clientes = datos.proyectos.filter((p) => p.tipo === "cliente");
   // Una web entregada no convierte al prospecto en cliente: se muestran por separado.
   const entregadas = tarjetas.filter((t) => t.etapa === "Entregado").map((t) => t.nombre);
-  const alternar = (id: string) =>
-    setHechas((previas) => {
-      const nuevas = new Set(previas);
-      if (nuevas.has(id)) nuevas.delete(id);
-      else nuevas.add(id);
-      return nuevas;
-    });
 
   return (
     <>
       <Cabecera
-        etiqueta={mesActual()}
+        etiqueta={mesActual(datos.ajustes.zonaHoraria)}
         subtitulo="Clientes, prospección, webs y proyectos propios en una sola pantalla."
       />
 
@@ -77,7 +69,7 @@ export function Resumen() {
               Esta semana
             </h2>
             <p className="secundario">
-              {hechas.size} de {tareasSemana.length} hechas
+              {hechas} de {tareasSemana.length} hechas
             </p>
           </div>
           {tareasSemana.length === 0 ? (
@@ -87,7 +79,7 @@ export function Resumen() {
               {tareasSemana.map((t) => (
                 <li key={t.id}>
                   <label className="tarea">
-                    <input type="checkbox" checked={hechas.has(t.id)} onChange={() => alternar(t.id)} />
+                    <input type="checkbox" checked={t.hecha} onChange={(e) => void marcarTarea(t.id, e.target.checked)} />
                     <span>
                       <span className="tarea-titulo">{t.titulo}</span>
                       {t.contexto && <span className="secundario tarea-contexto">{t.contexto}</span>}

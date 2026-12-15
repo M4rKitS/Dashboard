@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Cabecera } from "../componentes/Cabecera";
-import { datos } from "../datos/cargar";
+import { useDatos } from "../datos/DatosProvider";
 import { hoyISO } from "../lib/fechas";
 import "./Calendario.css";
 
@@ -23,7 +23,8 @@ function celdasDelMes(anio: number, mes: number) {
 }
 
 export function Calendario() {
-  const hoy = hoyISO();
+  const { datos } = useDatos();
+  const hoy = hoyISO(datos.ajustes.zonaHoraria);
   const [anio, setAnio] = useState(Number(hoy.slice(0, 4)));
   const [mes, setMes] = useState(Number(hoy.slice(5, 7)) - 1);
 

@@ -1,11 +1,12 @@
 import { Link } from "react-router";
 import { Cabecera } from "../componentes/Cabecera";
-import { datos } from "../datos/cargar";
+import { useDatos } from "../datos/DatosProvider";
 import { tarjetaDe } from "../lib/relaciones";
 import { POR_ANADIR, valor } from "../lib/texto";
 import "./Prospeccion.css";
 
 export function Prospeccion() {
+  const { datos } = useDatos();
   const { embudo } = datos;
   const prospectos = datos.proyectos.filter((p) => p.tipo === "prospecto");
 
@@ -88,7 +89,7 @@ export function Prospeccion() {
         ) : (
           <ul className="prospectos">
             {prospectos.map((p) => {
-              const tarjeta = tarjetaDe(p);
+              const tarjeta = tarjetaDe(p, datos.tarjetas);
               return (
                 <li key={p.id} className="tarjeta prospecto">
                   <div className="prospecto-cabecera">

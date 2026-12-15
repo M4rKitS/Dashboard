@@ -6,6 +6,9 @@ import { VitePWA } from "vite-plugin-pwa";
 // El plugin de Cloudflare ejecuta el Worker (API y avisos) junto a la web,
 // tanto en desarrollo como al compilar.
 export default defineConfig({
+  // node_modules es un enlace a node_modules.nosync (para que iCloud no lo sincronice):
+  // conservar el enlace evita que Vite deje de tratar esas carpetas como dependencias.
+  resolve: { preserveSymlinks: true },
   plugins: [
     react(),
     cloudflare(),

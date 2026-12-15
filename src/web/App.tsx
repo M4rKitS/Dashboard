@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { Shell, secciones } from "./componentes/Shell";
+import { DatosProvider } from "./datos/DatosProvider";
 import { Resumen } from "./vistas/Resumen";
 import { Seguimiento } from "./vistas/Seguimiento";
 import { Prospeccion } from "./vistas/Prospeccion";
@@ -21,6 +22,7 @@ const vistas: Record<string, ReactElement> = {
 
 export function App() {
   return (
+    <DatosProvider>
     <BrowserRouter>
       <Routes>
         <Route element={<Shell />}>
@@ -32,5 +34,6 @@ export function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </DatosProvider>
   );
 }

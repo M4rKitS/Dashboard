@@ -227,3 +227,15 @@ a {
     transition: none !important;
   }
 }
+
+/* Pantalla de carga o de error al pedir los datos */
+.estado-carga {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  color: var(--tinta);
+  font-size: 1.125rem;
+}
