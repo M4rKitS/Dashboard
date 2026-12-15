@@ -1,0 +1,146 @@
+/*
+  Movimiento del panel. Todo es transición y desplazamiento sobre la paleta existente:
+  sin sombras ni colores nuevos. Con «reducir movimiento» activado en el sistema, nada se anima.
+*/
+
+@keyframes sube {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes crece {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@keyframes subraya {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Al entrar en una vista, sus bloques suben uno tras otro. */
+.contenido > * {
+  animation: sube 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.contenido > :nth-child(2) { animation-delay: 60ms; }
+.contenido > :nth-child(3) { animation-delay: 120ms; }
+.contenido > :nth-child(4) { animation-delay: 180ms; }
+.contenido > :nth-child(n + 5) { animation-delay: 240ms; }
+
+/* Cabecera: bajo la palabra clave se dibuja un subrayado. */
+.cabecera em {
+  position: relative;
+  display: inline-block;
+}
+
+.cabecera em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cian-claro);
+  transform-origin: left;
+  animation: subraya 0.8s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Menú: los enlaces se desplazan al pasar el ratón y la vista activa queda adelantada. */
+.menu-nav a {
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.menu-nav a:hover {
+  transform: translateX(4px);
+}
+
+.menu-nav a[aria-current="page"] {
+  transform: translateX(6px);
+}
+
+/* Tarjetas, cifras y bloques: el borde se enciende al pasar el ratón. */
+.tarjeta {
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.cifra:hover,
+.sistema:hover {
+  border-color: var(--azul);
+  transform: translateY(-3px);
+}
+
+/* Botones: respuesta al pasar y al pulsar. */
+.boton,
+.boton-claro,
+.enlace-boton {
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.boton:active,
+.boton-claro:active {
+  transform: scale(0.96);
+}
+
+.boton-claro:hover {
+  border-color: var(--azul-apoyo);
+}
+
+/* Ventanas: entran con un pequeño salto y el fondo se oscurece suave. */
+.dialogo[open] {
+  animation: pop 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.dialogo[open]::backdrop {
+  animation: aparece 0.28s both;
+}
+
+/* Tareas y recordatorios: al marcarlos se tachan. */
+.tarea input:checked + span .tarea-titulo {
+  color: var(--texto-secundario);
+  text-decoration: line-through;
+}
+
+.tarea-titulo {
+  transition: color 0.25s;
+}
+
+/* Tablas: la fila bajo el ratón se resalta. */
+.tabla tbody tr {
+  transition: background-color 0.15s;
+}
+
+.tabla tbody tr:hover {
+  background: var(--fondo);
+}
+
+.aviso-error {
+  animation: pop 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

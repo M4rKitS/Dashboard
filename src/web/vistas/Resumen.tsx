@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { AvisoError } from "../componentes/AvisoError";
 import { Cabecera } from "../componentes/Cabecera";
+import { Contador } from "../componentes/Contador";
 import { DialogoEmbudo, DialogoTarea, DialogoTarifas } from "../componentes/Dialogos";
 import { useDatos } from "../datos/DatosProvider";
 import type { Tarea } from "../datos/tipos";
@@ -11,7 +12,7 @@ import "./Resumen.css";
 
 interface CifraProps {
   etiqueta: string;
-  valor: string;
+  valor: ReactNode;
   nota: string;
 }
 
@@ -53,23 +54,23 @@ export function Resumen() {
       <section aria-label="Cifras" className="cifras">
         <Cifra
           etiqueta="Clientes"
-          valor={String(clientes.length)}
+          valor={<Contador n={clientes.length} />}
           nota={clientes.length ? clientes.map((c) => c.nombre).join(" y ") : POR_ANADIR}
         />
-        <Cifra etiqueta="En seguimiento" valor={String(tarjetas.length)} nota="clientes y prospectos" />
+        <Cifra etiqueta="En seguimiento" valor={<Contador n={tarjetas.length} />} nota="clientes y prospectos" />
         <Cifra
           etiqueta="Webs entregadas"
-          valor={String(entregadas.length)}
+          valor={<Contador n={entregadas.length} />}
           nota={entregadas.length ? entregadas.join(" y ") : POR_ANADIR}
         />
         <Cifra
           etiqueta="Demos hechas"
-          valor={embudo ? `${embudo.demosHechas} / ${embudo.demosCiclo}` : POR_ANADIR}
+          valor={embudo ? <><Contador n={embudo.demosHechas} /> / {embudo.demosCiclo}</> : POR_ANADIR}
           nota="del ciclo actual"
         />
         <Cifra
           etiqueta="Sin web"
-          valor={embudo ? String(embudo.sinWeb) : POR_ANADIR}
+          valor={embudo ? <Contador n={embudo.sinWeb} /> : POR_ANADIR}
           nota={embudo ? `de ${embudo.listadas} empresas listadas` : "empresas listadas"}
         />
         <Cifra etiqueta="Cobrado" valor="[ ]" nota="por añadir" />

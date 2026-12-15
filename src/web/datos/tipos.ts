@@ -28,6 +28,8 @@ export interface Proyecto {
   stack: string | null;
   repo: string | null;
   carpeta: string | null;
+  /** Tipo de negocio del prospecto. */
+  sector: string | null;
   /** Fecha ISO (AAAA-MM-DD) del último archivo modificado. */
   ultimaActividad: string | null;
 }

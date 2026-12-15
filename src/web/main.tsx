@@ -8,6 +8,7 @@ import "@fontsource/fraunces/500-italic.css";
 import "./estilos/tokens.css";
 import "./estilos/base.css";
 import "./estilos/layout.css";
+import "./estilos/efectos.css";
 import { App } from "./App";
 
 // Punto de entrada de la web.

@@ -27,6 +27,17 @@ const textoLead = { nuevo: "Nuevo", contactado: "Contactado", interesado: "Inter
 export const nombreLead = textoLead;
 export const opcionesLead = ESTADOS_LEAD.map((e) => ({ valor: e, texto: textoLead[e] }));
 
+const sectoresBase = [
+  "Hostelería", "Comercio", "Salud y bienestar", "Belleza", "Servicios profesionales", "Educación",
+  "Construcción y reformas", "Climatización", "Energía solar", "Cultura y ocio", "Alimentación",
+];
+
+/** Tipos de negocio para sugerir: los habituales más los que ya has usado. */
+export const sugerenciasSector = (datos: Datos): string[] =>
+  [...new Set([...sectoresBase, ...datos.proyectos.map((p) => p.sector).filter((s): s is string => !!s)])].sort((a, b) =>
+    a.localeCompare(b, "es"),
+  );
+
 /** «Ninguno» más todos los proyectos, para elegir a cuál se refiere un evento o un aviso. */
 export const opcionesProyecto = (datos: Datos) => [
   { valor: "", texto: "Ninguno" },
