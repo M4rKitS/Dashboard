@@ -1,0 +1,153 @@
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.cifra {
+  flex: 1 1 190px;
+  padding: 22px 24px;
+}
+
+.cifra-valor {
+  margin: 6px 0 2px;
+  color: var(--azul);
+  font-size: 2.875rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.resumen-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.semana {
+  flex: 1.5 1 440px;
+}
+
+.semana-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.semana ul {
+  margin-top: 12px;
+}
+
+.semana li {
+  border-top: 1px solid var(--borde);
+}
+
+.tarea {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.tarea input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0;
+  accent-color: var(--azul);
+}
+
+.tarea-titulo {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.tarea-contexto {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+.resumen-lateral {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.resumen-texto {
+  margin: 10px 0 14px;
+}
+
+.tarifas > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--azul-profundo);
+}
+
+.tarifas dt {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.tarifas dd {
+  margin: 0;
+}
+
+.tarifa-detalle {
+  grid-column: 1;
+}
+
+.tarifa-precio {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  text-align: right;
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.tarifa-precio span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.ingresos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ingresos > div:first-child {
+  flex: 1 1 380px;
+}
+
+.ingresos-huecos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ingresos-huecos p {
+  padding: 14px 18px;
+  border: 1px dashed var(--texto-secundario);
+  border-radius: var(--radio-control);
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .cifra {
+    flex-basis: 150px;
+    padding: 18px;
+  }
+
+  .cifra-valor {
+    font-size: 2.125rem;
+  }
+}
