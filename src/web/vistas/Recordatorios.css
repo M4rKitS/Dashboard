@@ -1,0 +1,32 @@
+.recordatorios-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.recordatorios-cuerpo > section {
+  flex: 1 1 340px;
+}
+
+.recordatorios-vacio {
+  margin-top: 10px;
+  color: var(--nota);
+  font-size: 1.125rem;
+}
+
+.aviso {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--azul-profundo);
+  border-radius: var(--radio-control);
+}
+
+.aviso-titulo {
+  font-weight: 700;
+}
+
+.aviso-enlace {
+  margin-top: 4px;
+  color: var(--cian-claro);
+}
