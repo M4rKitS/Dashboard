@@ -1,0 +1,30 @@
+.ficha-volver {
+  align-self: flex-start;
+}
+
+.ficha-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.ficha-cuerpo > section {
+  flex: 1 1 360px;
+}
+
+.datos > div {
+  margin-top: 14px;
+}
+
+.datos dt {
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.datos dd {
+  margin-top: 2px;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}

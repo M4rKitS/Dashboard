@@ -1,0 +1,76 @@
+.embudo-nota {
+  margin: 4px 0 18px;
+}
+
+.embudo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.embudo-paso {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 300px;
+  max-width: 100%;
+  padding: 14px 20px;
+  border-radius: var(--radio-control);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.embudo-paso strong {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.leads-tabla {
+  min-width: 720px;
+}
+
+.prospectos-titulo {
+  margin-bottom: 14px;
+}
+
+.prospectos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.prospecto {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+}
+
+.prospecto-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prospecto-cabecera h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.prospecto-dato {
+  color: var(--nota);
+  font-size: 0.9375rem;
+}
+
+.prospecto-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 600;
+}
