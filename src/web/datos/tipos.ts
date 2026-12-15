@@ -40,7 +40,11 @@ export interface Tarea {
 }
 
 export interface Datos {
-  ajustes: { zonaHoraria: string };
+  ajustes: {
+    zonaHoraria: string;
+    /** Carpeta que contiene las de los proyectos; las rutas guardadas sin "/" inicial cuelgan de ella. */
+    carpetaBase: string | null;
+  };
   /** Fecha ISO de la última actualización de los datos. */
   actualizado: string | null;
   embudo: { listadas: number; sinWeb: number; demosCiclo: number; demosHechas: number; horasPorDemo: number } | null;

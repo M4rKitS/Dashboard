@@ -28,7 +28,10 @@ rutasDatos.get("/api/datos", async (c) => {
   const ajuste = Object.fromEntries(listaAjustes.map((a) => [a.clave, a.valor]));
 
   return c.json({
-    ajustes: { zonaHoraria: leerJson<string>(ajuste.zonaHoraria) ?? "Europe/Helsinki" },
+    ajustes: {
+      zonaHoraria: leerJson<string>(ajuste.zonaHoraria) ?? "Europe/Helsinki",
+      carpetaBase: leerJson<string>(ajuste.carpetaBase),
+    },
     actualizado: leerJson<string>(ajuste.actualizado),
     embudo: leerJson(ajuste.embudo),
     tarifas: leerJson(ajuste.tarifas),

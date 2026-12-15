@@ -41,6 +41,7 @@ for (const p of datos.proyectos ?? []) {
 
 const ajustes = {
   zonaHoraria: datos.ajustes?.zonaHoraria,
+  carpetaBase: datos.ajustes?.carpetaBase,
   actualizado: datos.actualizado,
   embudo: datos.embudo,
   tarifas: datos.tarifas,
