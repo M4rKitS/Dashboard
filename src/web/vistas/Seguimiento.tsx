@@ -47,7 +47,7 @@ export function Seguimiento() {
 
   return (
     <>
-      <Cabecera etiqueta="Seguimiento" subtitulo="Arrastra cada tarjeta a su etapa. Haz clic para ver y editar todo." />
+      <Cabecera etiqueta="Seguimiento" titulo="Cada cliente en su *etapa*" subtitulo="Arrastra cada tarjeta a su etapa. Haz clic para ver y editar todo." />
       <AvisoError />
       {dialogo && <DialogoTarjeta tarjeta={dialogo.tarjeta} onCerrar={() => setDialogo(null)} />}
       <p className="solo-lector" role="status">
@@ -110,14 +110,21 @@ export function Seguimiento() {
                   }}
                 >
                   <button type="button" className="ficha-boton" onClick={() => setDialogo({ tarjeta: t })}>
-                    <span className="ficha-nombre">{t.nombre}</span>
-                    {t.lugar && <span className="ficha-lugar">{t.lugar}</span>}
-                    <span className="ficha-pie">
+                    <span className="ficha-cabeza">
+                      <span className="ficha-nombre">{t.nombre}</span>
+                      {t.lugar && <span className="ficha-lugar">{t.lugar}</span>}
+                    </span>
+                    <span className="ficha-etiquetas">
                       <span className={esCliente(t) ? "etiqueta-cliente" : "etiqueta-prospecto"}>{esCliente(t) ? "Cliente" : "Prospecto"}</span>
                       {t.enPausa && <span className="etiqueta-pausa">En pausa</span>}
-                      {t.fechaSiguiente && <span className="ficha-fecha">{fechaCorta(t.fechaSiguiente)}</span>}
                     </span>
-                    {t.siguiente && <span className="ficha-siguiente">{t.siguiente}</span>}
+                    {t.siguiente && (
+                      <span className="ficha-paso">
+                        <span className="ficha-paso-etiqueta">Siguiente paso</span>
+                        <span className="ficha-siguiente">{t.siguiente}</span>
+                        {t.fechaSiguiente && <span className="ficha-fecha">{fechaCorta(t.fechaSiguiente)}</span>}
+                      </span>
+                    )}
                   </button>
                 </article>
               ))}

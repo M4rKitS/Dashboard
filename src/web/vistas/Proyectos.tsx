@@ -22,6 +22,7 @@ export function Proyectos() {
     <>
       <Cabecera
         etiqueta="Proyectos"
+        titulo="Lo que *construyes* y mantienes"
         subtitulo="Tus clientes y proyectos propios. Los prospectos tienen su sitio en Prospección."
       />
       <AvisoError />
@@ -40,38 +41,40 @@ export function Proyectos() {
         {proyectos.length === 0 ? (
           <p className="secundario proyectos-vacio">{POR_ANADIR} Todavía no hay proyectos.</p>
         ) : (
-          <div className="tabla-caja">
-            <table className="tabla proyectos-tabla">
-              <thead>
-                <tr>
-                  <th scope="col">Proyecto</th>
-                  <th scope="col">Estado</th>
-                  <th scope="col">Stack</th>
-                  <th scope="col">Repositorio</th>
-                  <th scope="col">Última actividad</th>
-                </tr>
-              </thead>
-              <tbody>
-                {proyectos.map((p) => (
-                  <tr key={p.id}>
-                    <th scope="row">
-                      {p.nombre}
-                      <span className="proyecto-tipo">{tipos[p.tipo]}</span>
-                      <button type="button" className="boton-claro boton-pequeno proyecto-editar" onClick={() => setProyecto({ proyecto: p })}>
-                        Editar {p.nombre}
-                      </button>
-                    </th>
-                    <td>
-                      <span className="chip">{valor(p.estado)}</span>
-                    </td>
-                    <td>{valor(p.stack)}</td>
-                    <td>{p.repo ?? "sin repositorio"}</td>
-                    <td>{valor(fechaCorta(p.ultimaActividad))}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="proyectos-lista">
+            {proyectos.map((p, n) => (
+              <li key={p.id} className="proyecto" style={{ "--n": n } as React.CSSProperties}>
+                <div className="proyecto-cabeza">
+                  <h3>{p.nombre}</h3>
+                  <span className={p.tipo === "cliente" ? "etiqueta-cliente" : "etiqueta-prospecto"}>{tipos[p.tipo]}</span>
+                </div>
+                <dl className="proyecto-datos">
+                  <div>
+                    <dt>Estado</dt>
+                    <dd>{p.estado ? <span className="chip">{p.estado}</span> : valor(null)}</dd>
+                  </div>
+                  <div>
+                    <dt>Última actividad</dt>
+                    <dd>{valor(fechaCorta(p.ultimaActividad))}</dd>
+                  </div>
+                  <div className="proyecto-ancho">
+                    <dt>Stack</dt>
+                    <dd>{valor(p.stack)}</dd>
+                  </div>
+                  <div className="proyecto-ancho">
+                    <dt>Repositorio</dt>
+                    <dd>{p.repo ?? "sin repositorio"}</dd>
+                  </div>
+                </dl>
+                <div className="proyecto-acciones">
+                  <button type="button" className="boton-claro" onClick={() => setProyecto({ proyecto: p })}>
+                    Editar
+                    <span className="solo-lector"> {p.nombre}</span>
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
         <p className="secundario proyectos-nota">
           Los prospectos están en <Link to="/prospeccion">Prospección</Link>.

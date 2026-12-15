@@ -20,7 +20,7 @@ export function FichaProspecto() {
   if (!proyecto) {
     return (
       <>
-        <Cabecera etiqueta="Prospección" subtitulo="No encuentro ese proyecto de prospección." />
+        <Cabecera etiqueta="Prospección" titulo="Prospecto sin *encontrar*" subtitulo="No encuentro ese proyecto de prospección." />
         <Link className="boton-claro ficha-volver" to="/prospeccion">
           Volver a Prospección
         </Link>
@@ -32,7 +32,7 @@ export function FichaProspecto() {
 
   return (
     <>
-      <Cabecera etiqueta={proyecto.nombre} subtitulo={valor(proyecto.lugar)} />
+      <Cabecera etiqueta="Ficha de prospecto" titulo={`${proyecto.nombre}`} subtitulo={valor(proyecto.lugar)} />
       <AvisoError />
       {editando &&
         (tarjeta ? (

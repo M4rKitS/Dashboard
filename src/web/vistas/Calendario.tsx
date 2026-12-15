@@ -69,7 +69,7 @@ export function Calendario() {
 
   return (
     <>
-      <Cabecera etiqueta="Calendario" subtitulo="Elige un día y pulsa Añadir. Los siguientes pasos con fecha aparecen solos." />
+      <Cabecera etiqueta="Calendario" titulo="Tu agenda, *día* a día" subtitulo="Elige un día y pulsa Añadir. Los siguientes pasos con fecha aparecen solos." />
       <AvisoError />
       {ventana?.tipo === "evento" && <DialogoEvento evento={ventana.evento} fecha={elegido} onCerrar={() => setVentana(null)} />}
       {ventana?.tipo === "aviso" && <DialogoRecordatorio recordatorio={ventana.recordatorio} onCerrar={() => setVentana(null)} />}

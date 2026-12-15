@@ -41,7 +41,7 @@ export function Recordatorios() {
 
   return (
     <>
-      <Cabecera etiqueta="Recordatorios" subtitulo="Avisos con fecha, hora y repetición. Se pueden crear, cambiar y borrar." />
+      <Cabecera etiqueta="Recordatorios" titulo="Que nada se te *olvide*" subtitulo="Avisos con fecha, hora y repetición. Se pueden crear, cambiar y borrar." />
       <AvisoError />
       {ventana && <DialogoRecordatorio recordatorio={ventana.recordatorio} onCerrar={() => setVentana(null)} />}
 

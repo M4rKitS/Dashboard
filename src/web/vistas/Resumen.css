@@ -1,12 +1,23 @@
 .cifras {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1280px) {
+  .cifras {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cifras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .cifra {
-  flex: 1 1 190px;
-  padding: 22px 24px;
+  padding: 20px;
 }
 
 .cifra-valor {
@@ -30,12 +41,41 @@
 
 .semana-cabecera {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+}
+
+.semana-cuenta {
+  margin-top: 4px;
+}
+
+.cifras-acciones {
+  justify-content: flex-end;
+  margin-top: -12px;
+}
+
+/* Barra de progreso de las tareas de la semana: se llena al cargar. */
+.progreso {
+  height: 8px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--columna);
+}
+
+.progreso span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--azul);
+  transform-origin: left;
+  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: crece 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .semana ul {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .semana li {

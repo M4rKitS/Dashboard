@@ -43,6 +43,7 @@ export function Resumen() {
     <>
       <Cabecera
         etiqueta={mesActual(datos.ajustes.zonaHoraria)}
+        titulo="Todo tu trabajo, de un *vistazo*"
         subtitulo="Clientes, prospección, webs y proyectos propios en una sola pantalla."
       />
 
@@ -75,26 +76,29 @@ export function Resumen() {
         />
         <Cifra etiqueta="Cobrado" valor="[ ]" nota="por añadir" />
       </section>
-      <div className="acciones">
-        <button type="button" className="boton-claro boton-pequeno" onClick={() => setVentana({ tipo: "embudo" })}>
-          {embudo ? "Editar cifras del embudo" : "Añadir cifras del embudo"}
+      <div className="acciones cifras-acciones">
+        <button type="button" className="enlace-boton" onClick={() => setVentana({ tipo: "embudo" })}>
+          {embudo ? "Editar las cifras del embudo" : "Añadir cifras del embudo"}
         </button>
       </div>
 
       <div className="resumen-cuerpo">
         <section className="tarjeta semana" aria-labelledby="semana-titulo">
           <div className="semana-cabecera">
-            <h2 id="semana-titulo" className="etiqueta">
-              Esta semana
-            </h2>
-            <p className="secundario">
-              {hechas} de {tareasSemana.length} hechas
-            </p>
-          </div>
-          <div className="acciones semana-acciones">
+            <div>
+              <h2 id="semana-titulo" className="etiqueta">
+                Esta semana
+              </h2>
+              <p className="secundario semana-cuenta">
+                {hechas} de {tareasSemana.length} hechas
+              </p>
+            </div>
             <button type="button" className="boton boton-pequeno" onClick={() => setVentana({ tipo: "tarea" })}>
               Nueva tarea
             </button>
+          </div>
+          <div className="progreso" role="progressbar" aria-label="Tareas hechas" aria-valuemin={0} aria-valuemax={tareasSemana.length} aria-valuenow={hechas}>
+            <span style={{ width: `${tareasSemana.length ? (hechas / tareasSemana.length) * 100 : 0}%` }} />
           </div>
           {tareasSemana.length === 0 ? (
             <p className="secundario">{POR_ANADIR} Todavía no hay tareas esta semana.</p>

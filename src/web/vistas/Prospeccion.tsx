@@ -22,6 +22,7 @@ export function Prospeccion() {
     <>
       <Cabecera
         etiqueta="Prospección"
+        titulo="Negocios por *descubrir*"
         subtitulo="Negocios a los que quieres ofrecer una web: los que apuntas tú y la lista de instaladores."
       />
       <AvisoError />
@@ -123,6 +124,7 @@ function Levante() {
   const { datos } = useDatos();
   const { embudo } = datos;
   const [editando, setEditando] = useState(false);
+  const [vista, setVista] = useState<"leads" | "embudo">("leads");
 
   // El ancho de las barras es decorativo (cada paso es más estrecho que el anterior), no una escala.
   const pasos = embudo
@@ -138,6 +140,15 @@ function Levante() {
   return (
     <>
       {editando && <DialogoEmbudo onCerrar={() => setEditando(false)} />}
+      <div role="tablist" aria-label="Instaladores de Levante" className="segmentos pestanas">
+        <button type="button" role="tab" aria-selected={vista === "leads"} onClick={() => setVista("leads")}>
+          Leads
+        </button>
+        <button type="button" role="tab" aria-selected={vista === "embudo"} onClick={() => setVista("embudo")}>
+          Embudo del ciclo
+        </button>
+      </div>
+      {vista === "embudo" && (
       <section className="tarjeta" aria-labelledby="embudo-titulo">
         <div className="seccion-cabecera">
           <h2 id="embudo-titulo" className="etiqueta">
@@ -165,7 +176,8 @@ function Levante() {
           <p className="secundario embudo-nota">{POR_ANADIR} Sin datos del embudo todavía.</p>
         )}
       </section>
-      <Leads />
+      )}
+      {vista === "leads" && <Leads />}
     </>
   );
 }

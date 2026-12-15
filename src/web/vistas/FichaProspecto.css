@@ -13,18 +13,36 @@
   flex: 1 1 360px;
 }
 
+.datos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Cada dato en su propio recuadro, con la etiqueta encima. */
 .datos > div {
-  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-control);
+  transition: border-color 0.2s;
+}
+
+.datos > div:hover {
+  border-color: var(--azul);
 }
 
 .datos dt {
   color: var(--texto-secundario);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .datos dd {
-  margin-top: 2px;
-  font-size: 1.125rem;
+  margin-top: 4px;
+  font-size: 1.0625rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }

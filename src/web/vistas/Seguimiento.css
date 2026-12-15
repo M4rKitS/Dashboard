@@ -52,9 +52,9 @@
   flex: 1 0 184px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   min-height: 160px;
-  padding: 14px 12px 12px;
+  padding: 16px 12px 14px;
   border-top: 4px solid var(--tono);
   border-radius: var(--radio);
   background: var(--columna);
@@ -126,10 +126,10 @@
 .ficha-boton {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: stretch;
+  gap: 14px;
   width: 100%;
-  padding: 14px;
+  padding: 16px;
   border: 0;
   border-radius: inherit;
   background: none;
@@ -139,60 +139,63 @@
   cursor: inherit;
 }
 
+.ficha-cabeza {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .ficha-nombre {
   font-size: 1.1875rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .ficha-lugar {
   color: var(--texto-secundario);
   font-size: 0.9375rem;
+  line-height: 1.4;
 }
 
-.ficha-pie {
+.ficha-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* El siguiente paso va en un bloque aparte, con su etiqueta, para distinguirlo del resto. */
+.ficha-paso {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-top: 6px;
+  gap: 4px 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde);
 }
 
-.etiqueta-cliente,
-.etiqueta-prospecto,
-.etiqueta-pausa,
-.ficha-fecha {
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 0.8125rem;
+.ficha-paso-etiqueta {
+  flex-basis: 100%;
+  color: var(--texto-secundario);
+  font-size: 0.75rem;
   font-weight: 700;
-}
-
-.etiqueta-cliente {
-  background: var(--azul);
-  color: #fff;
-}
-
-.etiqueta-prospecto {
-  border: 1px solid var(--azul);
-  color: var(--azul-apoyo);
-}
-
-.etiqueta-pausa {
-  background: var(--columna);
-  color: var(--nota);
-}
-
-.ficha-fecha {
-  background: var(--tinta);
-  color: #fff;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .ficha-siguiente {
-  margin-top: 4px;
   color: var(--azul-apoyo);
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.4;
+}
+
+.ficha-fecha {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
 }
 
 /* Soltar: la columna se ilumina mientras la tarjeta pasa por encima. */
