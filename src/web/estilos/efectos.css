@@ -49,24 +49,24 @@
 .contenido > :nth-child(n + 5) { animation-delay: 240ms; }
 
 /* Palabra clave de la cabecera: degradado en el texto y un destello que lo cruza.
-   Es el mismo efecto que en m4rkits.dev (versión para fondo claro). El destello
+   Es el mismo efecto que en m4rkits.dev (versión para fondo oscuro). El destello
    se repite cada vez que la cabecera entra en pantalla (ver Cabecera.tsx). */
 .cabecera em {
   padding: 0.18em 0.16em 0.36em;
   margin: 0 -0.16em;
-  color: var(--azul);
+  color: var(--cian-claro);
   background-image:
     linear-gradient(
       104deg,
       transparent 0 42%,
       rgba(47, 107, 255, 0) 42%,
       rgba(56, 189, 248, 0.9) 46.5%,
-      rgba(125, 211, 252, 1) 48.5%,
+      rgba(255, 255, 255, 1) 48.5%,
       rgba(56, 189, 248, 0.9) 50.5%,
       rgba(47, 107, 255, 0) 55%,
       transparent 55% 100%
     ),
-    linear-gradient(95deg, #0b1f3a 0%, #1f46c9 38%, #2f6bff 54%, #12306e 78%, #0b1f3a 100%);
+    linear-gradient(95deg, #a9c4ff 0%, #7fa6ff 38%, #5b8dff 54%, #38bdf8 78%, #a9c4ff 100%);
   background-size: 260% 100%, 100% 100%;
   background-repeat: no-repeat;
   background-position: 0% 0, 0 0;
