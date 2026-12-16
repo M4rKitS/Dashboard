@@ -18,6 +18,7 @@
     "servicio": "node scripts/servicio.mjs",
     "copia": "node scripts/copia-seguridad.mjs",
     "demo": "node scripts/demo.mjs",
+    "avisos": "node scripts/avisos.mjs",
     "actualizar": "npm run build && node scripts/servicio.mjs reiniciar"
   },
   "dependencies": {

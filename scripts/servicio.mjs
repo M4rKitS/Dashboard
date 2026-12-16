@@ -24,9 +24,11 @@ const intentar = (fn) => {
 const escapar = (t) => t.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 function contenidoPlist() {
-  // Primero una copia de seguridad y después el servidor; si cae, launchd lo vuelve a levantar.
+  // Primero una copia de seguridad, luego los avisos de recordatorios en segundo plano y por
+  // último el servidor; si cae, launchd lo vuelve a levantar (y con él, los avisos).
   const orden =
     `"${process.execPath}" scripts/copia-seguridad.mjs; ` +
+    `"${process.execPath}" scripts/avisos.mjs & ` +
     `exec "${process.execPath}" node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port ${PUERTO} --strictPort`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
