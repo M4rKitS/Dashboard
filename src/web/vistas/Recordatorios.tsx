@@ -8,7 +8,7 @@ import { fechaCorta, hoyISO } from "../lib/fechas";
 import { nombreRepeticion } from "../lib/opciones";
 import "./Recordatorios.css";
 
-// Los avisos se guardan aquí. Que el Mac los muestre como notificación llega en la Fase 5.
+// Los avisos se guardan aquí. Los muestra como notificación del Mac scripts/avisos.mjs, que arranca con el servicio.
 export function Recordatorios() {
   const { datos, guardar } = useDatos();
   const [ventana, setVentana] = useState<{ recordatorio?: Recordatorio } | null>(null);
@@ -75,9 +75,8 @@ export function Recordatorios() {
           <div className="aviso">
             <p className="aviso-titulo">M4rKitS.dev</p>
             <p>Tienes un recordatorio pendiente.</p>
-            <p className="aviso-enlace">Abrir el panel</p>
           </div>
-          <p>Notificación del Mac, sin nombres de clientes ni datos: solo un título genérico. Llega en la Fase 5.</p>
+          <p>Notificación del Mac a la hora indicada (a las 9:00 si no pones hora), sin nombres de clientes ni datos: solo un título genérico. Si lo marcas como hecho, deja de avisar.</p>
         </section>
       </div>
     </>

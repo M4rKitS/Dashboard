@@ -59,7 +59,7 @@ Y pensado también para el móvil, con botones grandes:
 | 🔎 **Prospección** | Tus prospectos con tipo de negocio y una lista de empresas importada de un CSV, con filtros y seguimiento de cada una. |
 | 🧱 **Proyectos** | Clientes y proyectos propios, con ficha por pestañas, comentarios con fecha y botón para seguir trabajando en el proyecto. |
 | 🗓️ **Calendario** | Agenda mensual; los «siguientes pasos» con fecha de las tarjetas aparecen solos. |
-| ⏰ **Recordatorios** | Avisos con fecha, hora y repetición (diaria, semanal, mensual). |
+| ⏰ **Recordatorios** | Avisos con fecha, hora y repetición (diaria, semanal, mensual), que salen como notificación del Mac. |
 | 📸 **Instagram** | Plan de publicaciones: qué hacer hoy, calendario, fichas, rutina, estrategia, destacadas, decisiones y resultados. |
 
 Todo se **añade, edita y borra desde la propia pantalla**.
@@ -135,6 +135,8 @@ npm run actualizar               # compila los últimos cambios y reinicia el se
 
 Registro del servicio: `~/Library/Logs/PanelM4rKitS.log`.
 
+🔔 **Los recordatorios** te llegan como notificación del Mac: un pequeño script (`scripts/avisos.mjs`) arranca con el servicio, mira cada 30 segundos y muestra un mensaje genérico a la hora indicada (a las 9:00 si no hay hora), sin nombres de clientes. Si lo marcas como hecho, deja de avisar.
+
 ## 🗄️ Datos
 
 La base de datos vive en `~/Library/Application Support/PanelM4rKitS/datos` y las copias de seguridad en `~/Library/Application Support/PanelM4rKitS/copias`. Se puede cambiar la carpeta de datos con la variable `PANEL_DATOS`.
@@ -179,6 +181,5 @@ Tras cualquier `npm install` en una carpeta sincronizada con iCloud, ejecuta `np
 
 ## 🧭 Siguientes pasos y límites
 
-- Los avisos del Mac para los recordatorios están pendientes.
 - Todavía no hay pruebas automáticas; se ha probado a mano en escritorio y móvil.
 - Está pensado para un solo usuario y un solo equipo: no hay cuentas ni sincronización entre dispositivos.

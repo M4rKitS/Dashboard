@@ -60,7 +60,7 @@ Also designed for mobile, with big tap targets:
 | 🔎 **Prospecting** (*Prospección*) | Your own prospects with business type, plus a list of companies imported from a CSV, with filters and per-company follow-up. |
 | 🧱 **Projects** (*Proyectos*) | Clients and personal projects, with tabbed detail pages, dated comments and a button to resume work on the project. |
 | 🗓️ **Calendar** (*Calendario*) | Monthly agenda; the dated "next steps" of the pipeline cards show up automatically. |
-| ⏰ **Reminders** (*Recordatorios*) | Alerts with date, time and repetition (daily, weekly, monthly). |
+| ⏰ **Reminders** (*Recordatorios*) | Alerts with date, time and repetition (daily, weekly, monthly), shown as Mac notifications. |
 | 📸 **Instagram** | Content plan: what to do today, calendar, post pages, routine, strategy, highlights, decisions and results. |
 
 Everything can be **added, edited and deleted from the screen itself**.
@@ -136,6 +136,8 @@ npm run actualizar               # builds the latest changes and restarts the se
 
 Service log: `~/Library/Logs/PanelM4rKitS.log`.
 
+🔔 **Reminders** reach you as Mac notifications: a small script (`scripts/avisos.mjs`) starts with the service, checks every 30 seconds and shows a generic message at the set time (9:00 if there is none), with no client names. Marking a reminder as done stops it.
+
 ## 🗄️ Data
 
 The database lives in `~/Library/Application Support/PanelM4rKitS/datos` and backups in `~/Library/Application Support/PanelM4rKitS/copias`. The data folder can be changed with the `PANEL_DATOS` variable.
@@ -180,6 +182,5 @@ After any `npm install` in an iCloud-synced folder, run `npm run icloud`: it mov
 
 ## 🧭 Next steps and limits
 
-- Mac notifications for reminders are still pending.
 - There are no automated tests yet; it has been tested by hand on desktop and mobile.
 - It is meant for a single user on a single machine: no accounts and no syncing between devices.

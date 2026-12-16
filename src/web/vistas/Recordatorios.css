@@ -26,11 +26,6 @@
   font-weight: 700;
 }
 
-.aviso-enlace {
-  margin-top: 4px;
-  color: var(--cian-claro);
-}
-
 .recordatorio {
   display: flex;
   align-items: flex-start;
