@@ -575,7 +575,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-left: 22px;
+  padding-left: 26px;
+  list-style: decimal;
 }
 
 .ig-pasos li {
