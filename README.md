@@ -12,7 +12,7 @@
 ![Drizzle](https://img.shields.io/badge/Drizzle-ORM-C5F74F)
 ![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)
 
-> 🧪 **Every screenshot in this README uses invented sample data** (made-up businesses, people and dates). You can run that same panel with `npm run demo`.
+> 🧪 **Every screenshot and the video in this README use invented sample data** (made-up businesses, people and dates). No real client information is shown.
 > 🌍 The app interface is in Spanish, since it is built for a Spanish-speaking owner.
 
 ---
@@ -28,6 +28,14 @@ When you work for yourself, information ends up spread across spreadsheets, note
 - 📸 **Know what to post on Instagram today**, with copy-ready captions and step-by-step instructions.
 
 It is for personal use and runs **only on the owner's computer**: no public server, no user accounts, nothing to maintain outside the machine.
+
+## 🎬 Video tour
+
+<p align="center">
+  <a href="docs/video/panel-demo.mp4"><img src="docs/video/panel-demo.gif" alt="Animated tour of the panel" width="760"></a>
+</p>
+
+*Click the animation to open the full video (55 s, MP4).* The tour goes through the overview, drags a card between pipeline stages, browses prospecting and the calendar, ticks a task in Instagram › Today, opens a post page with its slide preview and copy button, switches to the month view, and finally shows the panel updating by itself when the plan file changes.
 
 ## 📸 Screenshots
 
@@ -114,17 +122,6 @@ flowchart LR
 └── docs/                    # Documentation and screenshots
 ```
 
-## 🚀 Try it in two minutes
-
-```bash
-npm install
-npm run demo
-```
-
-`npm run demo` creates a **sample** database and a sample Instagram folder inside `.demo/` (safe to delete) and starts the panel with them. Dates are calculated from today. Open the address shown in the terminal, usually <http://localhost:5173>.
-
-> 🔒 Demo mode never touches real data: it uses its own database and its own folder.
-
 ## 🖥️ Daily use
 
 The panel stays on at **http://localhost:5180** from the moment you log in to the Mac. You can install it as an app from Chrome or Safari to keep it in the Dock.
@@ -168,6 +165,7 @@ The content plan is not written inside the panel: another tool prepares it in a 
 ```bash
 npm run dev         # development server at http://localhost:5173
 npm run typecheck   # type check
+npm run demo        # starts the panel with invented sample data (used for the screenshots and the video)
 npm run build       # type check and build
 ```
 

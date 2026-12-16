@@ -12,7 +12,7 @@
 ![Drizzle](https://img.shields.io/badge/Drizzle-ORM-C5F74F)
 ![PWA](https://img.shields.io/badge/PWA-instalable-5A0FC8?logo=pwa&logoColor=white)
 
-> 🧪 **Todas las capturas de este README usan datos de ejemplo inventados** (negocios, personas y fechas ficticios). Puedes arrancar ese mismo panel con `npm run demo`.
+> 🧪 **Todas las capturas y el vídeo de este README usan datos de ejemplo inventados** (negocios, personas y fechas ficticios). No se muestra información real de clientes.
 
 ---
 
@@ -27,6 +27,14 @@ Cuando trabajas por tu cuenta, la información se reparte entre hojas de cálcul
 - 📸 **Saber qué publicar hoy en Instagram**, con los textos para copiar y los pasos.
 
 Es de uso personal y funciona **solo en el ordenador**: no hay servidor en internet, ni registro de usuarios, ni nada que mantener fuera de casa.
+
+## 🎬 Recorrido en vídeo
+
+<p align="center">
+  <a href="docs/video/panel-demo.mp4"><img src="docs/video/panel-demo.gif" alt="Recorrido animado por el panel" width="760"></a>
+</p>
+
+*Pulsa la animación para abrir el vídeo completo (55 s, MP4).* El recorrido pasa por el resumen, arrastra una tarjeta entre etapas del seguimiento, enseña la prospección y el calendario, marca una tarea en Instagram › Hoy, abre la ficha de una publicación con su vista previa y el botón de copiar, cambia a la vista de mes y termina enseñando cómo el panel se actualiza solo cuando cambia el archivo del plan.
 
 ## 📸 Capturas
 
@@ -113,17 +121,6 @@ flowchart LR
 └── docs/                    # Documentación y capturas
 ```
 
-## 🚀 Pruébalo en dos minutos
-
-```bash
-npm install
-npm run demo
-```
-
-`npm run demo` crea una base de datos y una carpeta de Instagram **de ejemplo** dentro de `.demo/` (se puede borrar sin miedo) y arranca el panel con ellas. Las fechas se calculan a partir de hoy. Ábrelo en la dirección que aparece en la terminal, normalmente <http://localhost:5173>.
-
-> 🔒 El modo demo nunca toca tus datos reales: usa su propia base y su propia carpeta.
-
 ## 🖥️ Uso diario
 
 El panel queda encendido en **http://localhost:5180** desde que se inicia sesión en el Mac. Se puede instalar como app desde Chrome o Safari para tenerlo en el Dock.
@@ -167,6 +164,7 @@ El plan de publicaciones no se escribe en el panel: lo prepara otra herramienta 
 ```bash
 npm run dev         # servidor de desarrollo en http://localhost:5173
 npm run typecheck   # comprueba los tipos
+npm run demo        # arranca el panel con datos de ejemplo inventados (se usó para las capturas y el vídeo)
 npm run build       # comprueba tipos y compila
 ```
 
