@@ -1,6 +1,8 @@
 # 🧭 Panel M4rKitS.dev
 
-> Un panel de control **local** para llevar un negocio freelance de desarrollo web: clientes, prospección, proyectos, calendario, recordatorios y el plan de Instagram, todo en una sola pantalla.
+🌐 **🇬🇧 English** · [🇪🇸 Español](README.es.md)
+
+> A **local** control panel for running a freelance web development business: clients, prospecting, projects, calendar, reminders and the Instagram content plan, all on one screen.
 
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
@@ -8,177 +10,178 @@
 ![Hono](https://img.shields.io/badge/Hono-API-E36002?logo=hono&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-F38020?logo=cloudflare&logoColor=white)
 ![Drizzle](https://img.shields.io/badge/Drizzle-ORM-C5F74F)
-![PWA](https://img.shields.io/badge/PWA-instalable-5A0FC8?logo=pwa&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)
 
-> 🧪 **Todas las capturas de este README usan datos de ejemplo inventados** (negocios, personas y fechas ficticios). Puedes arrancar ese mismo panel con `npm run demo`.
+> 🧪 **Every screenshot in this README uses invented sample data** (made-up businesses, people and dates). You can run that same panel with `npm run demo`.
+> 🌍 The app interface is in Spanish, since it is built for a Spanish-speaking owner.
 
 ---
 
-## ✨ ¿Para qué sirve?
+## ✨ What is it for?
 
-Cuando trabajas por tu cuenta, la información se reparte entre hojas de cálculo, notas, el calendario y la cabeza. Este panel junta lo que importa del negocio en un solo sitio, sin servicios de pago ni cuentas de terceros:
+When you work for yourself, information ends up spread across spreadsheets, notes, a calendar and your head. This panel brings the things that matter into one place, with no paid services or third-party accounts:
 
-- 👥 **Saber en qué punto está cada cliente o prospecto** y cuál es el siguiente paso.
-- 🔎 **Ordenar la prospección**: qué negocios no tienen web, a quién escribir hoy.
-- 🧱 **Tener a mano cada proyecto**: estado, demo, tecnologías, repositorio y notas.
-- 🗓️ **No perder fechas**: agenda y recordatorios con repetición.
-- 📸 **Saber qué publicar hoy en Instagram**, con los textos para copiar y los pasos.
+- 👥 **Know where each client or prospect stands** and what the next step is.
+- 🔎 **Organise prospecting**: which businesses have no website, who to write to today.
+- 🧱 **Keep every project at hand**: status, demo, tech stack, repository and notes.
+- 🗓️ **Never miss a date**: agenda and reminders with repetition.
+- 📸 **Know what to post on Instagram today**, with copy-ready captions and step-by-step instructions.
 
-Es de uso personal y funciona **solo en el ordenador**: no hay servidor en internet, ni registro de usuarios, ni nada que mantener fuera de casa.
+It is for personal use and runs **only on the owner's computer**: no public server, no user accounts, nothing to maintain outside the machine.
 
-## 📸 Capturas
+## 📸 Screenshots
 
 | | |
 |---|---|
-| **📊 Resumen**<br>![Resumen](docs/capturas/01-resumen.png) | **🧲 Seguimiento** (tarjetas que se arrastran entre etapas)<br>![Seguimiento](docs/capturas/02-seguimiento.png) |
-| **🔎 Prospección**<br>![Prospección](docs/capturas/03-prospeccion.png) | **🧱 Proyectos**<br>![Proyectos](docs/capturas/04-proyectos.png) |
-| **🗓️ Calendario**<br>![Calendario](docs/capturas/05-calendario.png) | **⏰ Recordatorios**<br>![Recordatorios](docs/capturas/06-recordatorios.png) |
-| **📸 Instagram · Hoy**<br>![Instagram, hoy](docs/capturas/07-instagram-hoy.png) | **📅 Instagram · Calendario**<br>![Instagram, calendario](docs/capturas/08-instagram-calendario.png) |
-| **🧾 Ficha de una publicación**<br>![Ficha de publicación](docs/capturas/09-instagram-ficha.png) | **🤔 Decisiones pendientes**<br>![Decisiones](docs/capturas/10-instagram-decisiones.png) |
+| **📊 Overview**<br>![Overview](docs/capturas/01-resumen.png) | **🧲 Pipeline** (cards you drag between stages)<br>![Pipeline](docs/capturas/02-seguimiento.png) |
+| **🔎 Prospecting**<br>![Prospecting](docs/capturas/03-prospeccion.png) | **🧱 Projects**<br>![Projects](docs/capturas/04-proyectos.png) |
+| **🗓️ Calendar**<br>![Calendar](docs/capturas/05-calendario.png) | **⏰ Reminders**<br>![Reminders](docs/capturas/06-recordatorios.png) |
+| **📸 Instagram · Today**<br>![Instagram, today](docs/capturas/07-instagram-hoy.png) | **📅 Instagram · Calendar**<br>![Instagram, calendar](docs/capturas/08-instagram-calendario.png) |
+| **🧾 A post's detail page**<br>![Post detail](docs/capturas/09-instagram-ficha.png) | **🤔 Pending decisions**<br>![Decisions](docs/capturas/10-instagram-decisiones.png) |
 
-Y pensado también para el móvil, con botones grandes:
+Also designed for mobile, with big tap targets:
 
-<p align="center"><img src="docs/capturas/11-movil-hoy.jpg" alt="Vista móvil de la sección Hoy de Instagram" width="280"></p>
+<p align="center"><img src="docs/capturas/11-movil-hoy.jpg" alt="Mobile view of the Instagram Today screen" width="280"></p>
 
-## 🧩 Secciones
+## 🧩 Sections
 
-| Sección | Qué hace |
+| Section | What it does |
 |---|---|
-| 📊 **Resumen** | Cifras del negocio, tareas de la semana y próximos recordatorios. |
-| 🧲 **Seguimiento** | Tablero por etapas (Prospecto → Contactado → Propuesta → Cliente → En desarrollo → Entregado) con arrastrar y soltar. |
-| 🔎 **Prospección** | Tus prospectos con tipo de negocio y una lista de empresas importada de un CSV, con filtros y seguimiento de cada una. |
-| 🧱 **Proyectos** | Clientes y proyectos propios, con ficha por pestañas, comentarios con fecha y botón para seguir trabajando en el proyecto. |
-| 🗓️ **Calendario** | Agenda mensual; los «siguientes pasos» con fecha de las tarjetas aparecen solos. |
-| ⏰ **Recordatorios** | Avisos con fecha, hora y repetición (diaria, semanal, mensual). |
-| 📸 **Instagram** | Plan de publicaciones: qué hacer hoy, calendario, fichas, rutina, estrategia, destacadas, decisiones y resultados. |
+| 📊 **Overview** (*Resumen*) | Business figures, this week's tasks and upcoming reminders. |
+| 🧲 **Pipeline** (*Seguimiento*) | Stage board (Prospect → Contacted → Proposal → Client → In development → Delivered) with drag and drop. |
+| 🔎 **Prospecting** (*Prospección*) | Your own prospects with business type, plus a list of companies imported from a CSV, with filters and per-company follow-up. |
+| 🧱 **Projects** (*Proyectos*) | Clients and personal projects, with tabbed detail pages, dated comments and a button to resume work on the project. |
+| 🗓️ **Calendar** (*Calendario*) | Monthly agenda; the dated "next steps" of the pipeline cards show up automatically. |
+| ⏰ **Reminders** (*Recordatorios*) | Alerts with date, time and repetition (daily, weekly, monthly). |
+| 📸 **Instagram** | Content plan: what to do today, calendar, post pages, routine, strategy, highlights, decisions and results. |
 
-Todo se **añade, edita y borra desde la propia pantalla**.
+Everything can be **added, edited and deleted from the screen itself**.
 
-## 🏗️ Cómo está hecho
+## 🏗️ How it is built
 
 ```mermaid
 flowchart LR
-  N["🌐 Navegador / PWA<br>React 19 + react-router"] -->|"/api/*"| W["⚙️ Worker (Hono)<br>validación + rutas"]
-  W --> D[("🗄️ D1 · SQLite local<br>Drizzle ORM")]
-  N -->|"/api/instagram/datos<br>/api/instagram/archivo"| P["🟢 Plugin de Vite (Node)<br>solo lectura"]
-  P --> F["📁 instagram.json<br>vídeos e imágenes"]
+  N["🌐 Browser / PWA<br>React 19 + react-router"] -->|"/api/*"| W["⚙️ Worker (Hono)<br>validation + routes"]
+  W --> D[("🗄️ D1 · local SQLite<br>Drizzle ORM")]
+  N -->|"/api/instagram/datos<br>/api/instagram/archivo"| P["🟢 Vite plugin (Node)<br>read-only"]
+  P --> F["📁 instagram.json<br>videos and images"]
 ```
 
-### 🧰 Tecnologías
+### 🧰 Tech stack
 
-| Capa | Qué se usa | Por qué |
+| Layer | What is used | Why |
 |---|---|---|
-| Interfaz | **React 19**, **react-router 8** (modo librería), **TypeScript 7** | Una vista por archivo, tipos compartidos con la API. |
-| Estilos | **CSS propio** con variables (`tokens.css`), sin framework de UI | Control total del diseño. Tipografías Barlow y Fraunces. |
-| Compilación | **Vite 8** | Arranque rápido y un solo comando para web y API. |
-| API | **Hono** sobre el runtime de **Cloudflare Workers** | Rutas pequeñas y tipadas; el mismo código podría desplegarse en Cloudflare. |
-| Base de datos | **Cloudflare D1** (SQLite local) con **Drizzle ORM** | Esquema en TypeScript y migraciones SQL versionadas. |
-| App instalable | **vite-plugin-pwa** | Se instala como app en el Dock y guarda la carcasa de la web. |
-| Servicio | **LaunchAgent de macOS** | El panel arranca solo al iniciar sesión y se levanta si se cae. |
+| UI | **React 19**, **react-router 8** (library mode), **TypeScript 7** | One view per file, types shared with the API. |
+| Styling | **Plain CSS** with variables (`tokens.css`), no UI framework | Full control of the design. Barlow and Fraunces typefaces. |
+| Build | **Vite 8** | Fast start-up and one command for web and API. |
+| API | **Hono** on the **Cloudflare Workers** runtime | Small, typed routes; the same code could be deployed to Cloudflare. |
+| Database | **Cloudflare D1** (local SQLite) with **Drizzle ORM** | Schema in TypeScript and versioned SQL migrations. |
+| Installable app | **vite-plugin-pwa** | Installs as a Dock app and caches the app shell. |
+| Service | **macOS LaunchAgent** | The panel starts at login and comes back up if it crashes. |
 
-### 💡 Decisiones de diseño que merece la pena contar
+### 💡 Design decisions worth telling
 
-1. **Un único Worker sirve la web y la API.** Con `@cloudflare/vite-plugin`, el Worker de Hono y la web de React corren juntos en desarrollo y al compilar. Un solo proceso, un solo puerto.
-2. **Vocabulario compartido.** Etapas, categorías y estados viven en `src/compartido/modelo.ts` y los usan a la vez la API (para validar) y la web (para pintar). Cambiar una etapa es cambiar un sitio.
-3. **Validación en el servidor.** Cada `POST` y `PATCH` pasa por validadores pequeños que recortan textos, comprueban fechas y rechazan valores fuera del vocabulario.
-4. **La API solo acepta peticiones locales.** Un middleware comprueba `Host` y `Origin`: solo `localhost`, `127.0.0.1` y `::1`. Así otra web abierta en el navegador no puede leer los datos.
-5. **Leer archivos desde Node, no desde el Worker.** El runtime de Workers no tiene sistema de archivos. Para enseñar el plan de Instagram (un JSON y sus vídeos e imágenes) hay un **plugin de Vite en Node** que sirve dos rutas de solo lectura: con lista blanca de extensiones, comprobación de que la ruta real (`realpath`) no sale de la carpeta permitida, soporte de `Range` para reproducir vídeo y la misma comprobación de host y origen.
-6. **El contenido y las marcas se guardan por separado.** El plan de Instagram vive en un JSON que actualiza otra herramienta cada semana. Lo que marca el usuario (casillas, respuestas, resultados) se guarda en la base de datos con el **`id` estable** de cada elemento como clave. Así el JSON puede cambiar sin perder nada de lo marcado.
-7. **Interfaz optimista con vuelta atrás.** Al marcar una casilla se ve el cambio al instante; si el guardado falla, se deshace y se avisa.
-8. **Datos fuera de iCloud.** La carpeta del proyecto está en un escritorio sincronizado, así que la base de datos vive en `~/Library/Application Support` y `node_modules` se mueve a una carpeta `.nosync`. Se evitan bases corruptas y archivos duplicados.
-9. **Copias de seguridad automáticas.** Se hace una copia cada vez que arranca el servicio (se conservan las últimas 30) y otra a mano con `npm run copia`.
-10. **Accesibilidad y movimiento.** HTML semántico, pestañas con roles ARIA, foco visible y las animaciones se desactivan con `prefers-reduced-motion`.
+1. **One Worker serves both the web and the API.** With `@cloudflare/vite-plugin`, the Hono Worker and the React app run together in development and in the build. One process, one port.
+2. **Shared vocabulary.** Stages, categories and statuses live in `src/compartido/modelo.ts`, used by the API (to validate) and the web (to render) at once. Renaming a stage means changing one place.
+3. **Server-side validation.** Every `POST` and `PATCH` goes through small validators that trim text, check dates and reject values outside the vocabulary.
+4. **The API only accepts local requests.** A middleware checks `Host` and `Origin`: only `localhost`, `127.0.0.1` and `::1`. That way, another website open in the browser cannot read the data.
+5. **Reading files from Node, not from the Worker.** The Workers runtime has no file system. To show the Instagram plan (a JSON file plus videos and images) there is a **Vite plugin running in Node** that serves two read-only routes: extension allow-list, a `realpath` check so the file cannot escape the allowed folder, `Range` support to play video, and the same host and origin check.
+6. **Content and user marks are stored separately.** The Instagram plan lives in a JSON file that another tool updates every week. What the user marks (checkboxes, answers, results) is stored in the database keyed by each element's **stable `id`**. The JSON can change without losing anything the user has marked.
+7. **Optimistic UI with rollback.** Ticking a checkbox shows the change instantly; if saving fails, it is undone and the user is told.
+8. **Data outside iCloud.** The project folder sits on a synced desktop, so the database lives in `~/Library/Application Support` and `node_modules` is moved into a `.nosync` folder. This avoids corrupted databases and duplicated files.
+9. **Automatic backups.** A copy is made every time the service starts (the last 30 are kept), and another by hand with `npm run copia`.
+10. **Accessibility and motion.** Semantic HTML, tabs with ARIA roles, visible focus, and animations switched off with `prefers-reduced-motion`.
 
-### 📂 Estructura del proyecto
+### 📂 Project structure
 
 ```text
 .
 ├── src/
-│   ├── web/                 # La web (React)
-│   │   ├── vistas/          #   Una vista por archivo (+ su CSS)
-│   │   ├── componentes/     #   Piezas reutilizables: formularios, cabecera, menú…
-│   │   ├── instagram/       #   Lógica de la sección Instagram (datos, fechas, tareas)
-│   │   ├── datos/           #   Proveedor de datos y tipos de la API
-│   │   └── estilos/         #   Variables de diseño, base, layout y efectos
-│   ├── worker/              # La API (Hono + D1)
-│   │   ├── rutas/           #   Una ruta por recurso
-│   │   └── esquema.ts       #   Tablas en TypeScript (Drizzle)
-│   └── compartido/          # Vocabulario común a la web y a la API
-├── servidor/                # Plugin de Vite en Node (lectura de la carpeta de Instagram)
-├── migraciones/             # SQL de las tablas, versionado
-├── scripts/                 # Servicio, copias de seguridad, carga de datos y demo
-├── demo/                    # Diapositivas de ejemplo para el modo demo
-└── docs/                    # Documentación y capturas
+│   ├── web/                 # The web app (React)
+│   │   ├── vistas/          #   One view per file (+ its CSS)
+│   │   ├── componentes/     #   Reusable pieces: forms, header, menu…
+│   │   ├── instagram/       #   Instagram section logic (data, dates, tasks)
+│   │   ├── datos/           #   Data provider and API types
+│   │   └── estilos/         #   Design tokens, base, layout and effects
+│   ├── worker/              # The API (Hono + D1)
+│   │   ├── rutas/           #   One route file per resource
+│   │   └── esquema.ts       #   Tables in TypeScript (Drizzle)
+│   └── compartido/          # Vocabulary shared by the web app and the API
+├── servidor/                # Vite plugin in Node (reads the Instagram folder)
+├── migraciones/             # Versioned SQL for the tables
+├── scripts/                 # Service, backups, data loading and demo
+├── demo/                    # Sample slides for demo mode
+└── docs/                    # Documentation and screenshots
 ```
 
-## 🚀 Pruébalo en dos minutos
+## 🚀 Try it in two minutes
 
 ```bash
 npm install
 npm run demo
 ```
 
-`npm run demo` crea una base de datos y una carpeta de Instagram **de ejemplo** dentro de `.demo/` (se puede borrar sin miedo) y arranca el panel con ellas. Las fechas se calculan a partir de hoy. Ábrelo en la dirección que aparece en la terminal, normalmente <http://localhost:5173>.
+`npm run demo` creates a **sample** database and a sample Instagram folder inside `.demo/` (safe to delete) and starts the panel with them. Dates are calculated from today. Open the address shown in the terminal, usually <http://localhost:5173>.
 
-> 🔒 El modo demo nunca toca tus datos reales: usa su propia base y su propia carpeta.
+> 🔒 Demo mode never touches real data: it uses its own database and its own folder.
 
-## 🖥️ Uso diario
+## 🖥️ Daily use
 
-El panel queda encendido en **http://localhost:5180** desde que se inicia sesión en el Mac. Se puede instalar como app desde Chrome o Safari para tenerlo en el Dock.
-
-```bash
-npm run servicio -- instalar     # lo deja encendido siempre (una sola vez)
-npm run servicio -- estado       # comprueba si está en marcha
-npm run servicio -- reiniciar    # lo reinicia
-npm run servicio -- desinstalar  # lo quita; los datos no se tocan
-npm run actualizar               # compila los últimos cambios y reinicia el servicio
-```
-
-Registro del servicio: `~/Library/Logs/PanelM4rKitS.log`.
-
-## 🗄️ Datos
-
-La base de datos vive en `~/Library/Application Support/PanelM4rKitS/datos` y las copias de seguridad en `~/Library/Application Support/PanelM4rKitS/copias`. Se puede cambiar la carpeta de datos con la variable `PANEL_DATOS`.
+The panel stays on at **http://localhost:5180** from the moment you log in to the Mac. You can install it as an app from Chrome or Safari to keep it in the Dock.
 
 ```bash
-npm run db:migrar   # crea o actualiza las tablas
-npm run db:semilla  # carga datos-iniciales.json (sustituye proyectos, tarjetas, tareas, eventos y comentarios)
-npm run db:leads    # carga la lista de empresas desde un CSV (una sola vez, con la tabla vacía)
-npm run copia       # copia de seguridad a mano
-npm run db:generar  # genera una migración nueva tras cambiar esquema.ts
+npm run servicio -- instalar     # keeps it always on (once)
+npm run servicio -- estado       # checks that it is running
+npm run servicio -- reiniciar    # restarts it
+npm run servicio -- desinstalar  # removes it; data is not touched
+npm run actualizar               # builds the latest changes and restarts the service
 ```
 
-Los datos reales (`datos-iniciales.json`, `semilla.sql`, `leads.sql`) **no se suben al repositorio**. Cargar la semilla sobre una base con datos reales borra lo que hayas escrito.
+Service log: `~/Library/Logs/PanelM4rKitS.log`.
 
-## 📸 La sección Instagram, en detalle
+## 🗄️ Data
 
-El plan de publicaciones no se escribe en el panel: lo prepara otra herramienta en un archivo `dashboard/instagram.json`, que el panel **lee** y presenta. Lo que marca el usuario se guarda aparte, en la base de datos.
-
-- 🗂️ Formato del JSON, reglas de ids y ejemplo: [`docs/instagram-json.md`](docs/instagram-json.md).
-- 🕘 Todas las horas se enseñan en la zona horaria de España, aunque el plan esté escrito en otra.
-- 🙅 El panel **no publica nada, no se conecta a Instagram y no pide contraseñas**. Las historias se suben a mano.
-- 🔁 Se refresca solo: basta con guardar el JSON para ver el cambio.
-- 🧪 Variables para pruebas: `PANEL_INSTAGRAM` (carpeta) y `PANEL_INSTAGRAM_JSON` (otro JSON).
-
-## 🛠️ Desarrollo
+The database lives in `~/Library/Application Support/PanelM4rKitS/datos` and backups in `~/Library/Application Support/PanelM4rKitS/copias`. The data folder can be changed with the `PANEL_DATOS` variable.
 
 ```bash
-npm run dev         # servidor de desarrollo en http://localhost:5173
-npm run typecheck   # comprueba los tipos
-npm run build       # comprueba tipos y compila
+npm run db:migrar   # creates or updates the tables
+npm run db:semilla  # loads datos-iniciales.json (replaces projects, cards, tasks, events and comments)
+npm run db:leads    # loads the company list from a CSV (once, with the table empty)
+npm run copia       # manual backup
+npm run db:generar  # generates a new migration after changing esquema.ts
 ```
 
-Tras cualquier `npm install` en una carpeta sincronizada con iCloud, ejecuta `npm run icloud`: deja `node_modules` en una carpeta `.nosync` para que no se duplique.
+The real data files (`datos-iniciales.json`, `semilla.sql`, `leads.sql`) are **not committed to the repository**. Loading the seed over a database with real data deletes what you have written.
 
-## 🔒 Privacidad y seguridad
+## 📸 The Instagram section in detail
 
-- 🏠 Solo uso local: la API rechaza peticiones que no vengan de esta máquina.
-- 🙈 Solo información del negocio: nada de datos bancarios, gastos personales ni credenciales.
-- 🔑 Ningún secreto ni token en el código.
-- 🧾 Los datos reales no están en el repositorio; el modo demo usa datos inventados.
+The content plan is not written inside the panel: another tool prepares it in a `dashboard/instagram.json` file, which the panel **reads** and presents. What the user marks is stored separately, in the database.
 
-## 🧭 Siguientes pasos y límites
+- 🗂️ JSON format, id rules and an example: [`docs/instagram-json.md`](docs/instagram-json.md) *(in Spanish)*.
+- 🕘 Every time is shown in Spain's time zone, even if the plan is written in another one.
+- 🙅 The panel **publishes nothing, never connects to Instagram and never asks for passwords**. Stories are uploaded by hand.
+- 🔁 It refreshes by itself: saving the JSON is enough to see the change.
+- 🧪 Variables for testing: `PANEL_INSTAGRAM` (folder) and `PANEL_INSTAGRAM_JSON` (another JSON file).
 
-- Los avisos del Mac para los recordatorios están pendientes.
-- Todavía no hay pruebas automáticas; se ha probado a mano en escritorio y móvil.
-- Está pensado para un solo usuario y un solo equipo: no hay cuentas ni sincronización entre dispositivos.
+## 🛠️ Development
+
+```bash
+npm run dev         # development server at http://localhost:5173
+npm run typecheck   # type check
+npm run build       # type check and build
+```
+
+After any `npm install` in an iCloud-synced folder, run `npm run icloud`: it moves `node_modules` into a `.nosync` folder so it is not duplicated.
+
+## 🔒 Privacy and security
+
+- 🏠 Local use only: the API rejects requests that do not come from this machine.
+- 🙈 Business information only: no banking details, personal expenses or credentials.
+- 🔑 No secrets or tokens in the code.
+- 🧾 Real data is not in the repository; demo mode uses invented data.
+
+## 🧭 Next steps and limits
+
+- Mac notifications for reminders are still pending.
+- There are no automated tests yet; it has been tested by hand on desktop and mobile.
+- It is meant for a single user on a single machine: no accounts and no syncing between devices.
