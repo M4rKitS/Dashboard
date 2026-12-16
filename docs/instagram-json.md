@@ -98,6 +98,29 @@ Notas:
 - Cada tarea de una pieza puede llevar `fecha` y `hora` propias; si no, usa las de la pieza.
 - El panel relee el archivo cada pocos segundos: basta con guardarlo para ver el cambio.
 
+## Leer lo que marca Marcos (desde otro chat o script)
+
+Las marcas no están en el JSON. Se leen del servicio local del panel, solo lectura:
+
+```bash
+curl -s http://127.0.0.1:5180/api/instagram/estado
+```
+
+Devuelve (los ids son los del JSON):
+
+```json
+{
+  "tareas": { "t-2026-12-15-reel-publicado": true, "r-interaccion@2026-12-15": false },
+  "resultados": { "p-2026-12-15-reel-que-veo-ahora": { "visualizaciones": 120, "guardados": 12, "compartidos": null, "mensajes": null, "seguidores": null } },
+  "decisiones": { "dec-mie-5": { "respuesta": "Sí, subo mie-5", "resuelta": true } }
+}
+```
+
+- Una tarea que no sale en `tareas` está sin marcar. Las repetidas llevan la fecha: `id@AAAA-MM-DD`.
+- `null` en un resultado significa que Marcos no lo ha apuntado.
+- Solo funciona con el Mac encendido y el servicio del panel en marcha. Si no responde, no hay datos.
+- Es solo para leer: no uses `PUT` ni cambies nada desde fuera.
+
 ## Archivo ausente o roto
 
 Si falta el archivo o no es JSON válido, la sección lo dice con una explicación corta y un botón
