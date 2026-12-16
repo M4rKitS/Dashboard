@@ -13,6 +13,9 @@ dist/
 datos-iniciales.json
 datos-iniciales.*.json
 
+# Datos de ejemplo generados por npm run demo
+.demo/
+
 # Sistema y editores
 .DS_Store
 *.log

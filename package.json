@@ -17,6 +17,7 @@
     "iniciar": "vite preview --host 127.0.0.1 --port 5180 --strictPort",
     "servicio": "node scripts/servicio.mjs",
     "copia": "node scripts/copia-seguridad.mjs",
+    "demo": "node scripts/demo.mjs",
     "actualizar": "npm run build && node scripts/servicio.mjs reiniciar"
   },
   "dependencies": {
