@@ -126,6 +126,10 @@
   border-style: dashed;
 }
 
+.ficha.rechazada {
+  opacity: 0.75;
+}
+
 .ficha-boton {
   display: flex;
   flex-direction: column;

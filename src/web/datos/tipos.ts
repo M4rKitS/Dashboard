@@ -1,8 +1,8 @@
 // Forma de los datos del panel tal como los entrega la API (/api/datos).
-import type { Categoria, EstadoLead, Etapa, Repeticion, TipoEvento, TipoProyecto } from "../../compartido/modelo";
+import type { Canal, Categoria, EstadoLead, Etapa, MotivoRechazo, Repeticion, TipoEvento, TipoProyecto } from "../../compartido/modelo";
 
-export { ESTADOS_LEAD, ETAPAS, REPETICIONES, TIPOS_EVENTO } from "../../compartido/modelo";
-export type { Categoria, EstadoLead, Etapa, Repeticion, TipoEvento, TipoProyecto };
+export { CANALES, ESTADOS_LEAD, ETAPAS, MOTIVOS_RECHAZO, REPETICIONES, TIPOS_EVENTO } from "../../compartido/modelo";
+export type { Canal, Categoria, EstadoLead, Etapa, MotivoRechazo, Repeticion, TipoEvento, TipoProyecto };
 
 export interface Tarjeta {
   id: string;
@@ -15,6 +15,8 @@ export interface Tarjeta {
   /** Fecha ISO (AAAA-MM-DD). Si existe, el paso aparece solo en el calendario. */
   fechaSiguiente: string | null;
   enPausa: boolean;
+  canal: Canal | null;
+  motivoRechazo: MotivoRechazo | null;
   proyectoId: string | null;
 }
 

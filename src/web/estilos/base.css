@@ -286,6 +286,7 @@ a {
 .etiqueta-cliente,
 .etiqueta-prospecto,
 .etiqueta-pausa,
+.etiqueta-rechazo,
 .ficha-fecha {
   padding: 2px 9px;
   border-radius: 999px;
@@ -306,6 +307,12 @@ a {
 .etiqueta-pausa {
   background: var(--columna);
   color: var(--nota);
+}
+
+.etiqueta-rechazo {
+  border: 1px solid #c9a4ab;
+  background: #f8eceb;
+  color: #8a3340;
 }
 
 .ficha-fecha {

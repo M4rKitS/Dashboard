@@ -5,6 +5,7 @@ import { DialogoTarjeta } from "../componentes/Dialogos";
 import { useDatos } from "../datos/DatosProvider";
 import { ETAPAS, type Categoria, type Tarjeta } from "../datos/tipos";
 import { fechaCorta } from "../lib/fechas";
+import { nombreMotivo } from "../lib/opciones";
 import "./Seguimiento.css";
 
 type Filtro = "todos" | Categoria;
@@ -96,7 +97,7 @@ export function Seguimiento() {
               {tarjetas.map((t, n) => (
                 <article
                   key={t.id}
-                  className={`ficha${arrastrando === t.id ? " arrastrada" : ""}${t.enPausa ? " en-pausa" : ""}`}
+                  className={`ficha${arrastrando === t.id ? " arrastrada" : ""}${t.enPausa ? " en-pausa" : ""}${t.motivoRechazo ? " rechazada" : ""}`}
                   style={{ "--n": n } as React.CSSProperties}
                   draggable
                   onDragStart={(e) => {
@@ -117,6 +118,7 @@ export function Seguimiento() {
                     <span className="ficha-etiquetas">
                       <span className={esCliente(t) ? "etiqueta-cliente" : "etiqueta-prospecto"}>{esCliente(t) ? "Cliente" : "Prospecto"}</span>
                       {t.enPausa && <span className="etiqueta-pausa">En pausa</span>}
+                      {t.motivoRechazo && <span className="etiqueta-rechazo">Rechazado · {nombreMotivo[t.motivoRechazo]}</span>}
                     </span>
                     {t.siguiente && (
                       <span className="ficha-paso">

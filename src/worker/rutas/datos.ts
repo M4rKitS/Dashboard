@@ -1,7 +1,7 @@
 import { asc, desc, eq, max } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { Hono } from "hono";
-import { CATEGORIAS, ETAPAS, ETAPA_CLIENTE, type Etapa } from "../../compartido/modelo";
+import { CANALES, CATEGORIAS, ETAPAS, ETAPA_CLIENTE, MOTIVOS_RECHAZO, type Etapa } from "../../compartido/modelo";
 import { ajustes, comentarios, eventos, proyectos, recordatorios, sistemas, tarjetas, tareas } from "../esquema";
 import { bajaDeProyecto } from "./edicion";
 import type { Entorno } from "../tipos";
@@ -83,6 +83,8 @@ interface CamposTarjeta {
   siguiente?: string | null;
   fechaSiguiente?: string | null;
   enPausa?: boolean;
+  canal?: (typeof CANALES)[number] | null;
+  motivoRechazo?: (typeof MOTIVOS_RECHAZO)[number] | null;
 }
 interface CamposProyecto {
   carpeta?: string | null;
@@ -127,6 +129,20 @@ function leerCampos(cuerpo: Record<string, unknown>): { tarjeta: CamposTarjeta; 
   if ("enPausa" in cuerpo) {
     if (typeof cuerpo.enPausa !== "boolean") return "Valor no válido en enPausa";
     tarjeta.enPausa = cuerpo.enPausa;
+  }
+
+  // Canal y motivo: uno de la lista, o vacío para quitarlo.
+  if ("canal" in cuerpo) {
+    const vacio = cuerpo.canal === null || cuerpo.canal === "";
+    const canal = CANALES.find((c) => c === cuerpo.canal);
+    if (!vacio && !canal) return "Canal no válido";
+    tarjeta.canal = canal ?? null;
+  }
+  if ("motivoRechazo" in cuerpo) {
+    const vacio = cuerpo.motivoRechazo === null || cuerpo.motivoRechazo === "";
+    const motivo = MOTIVOS_RECHAZO.find((m) => m === cuerpo.motivoRechazo);
+    if (!vacio && !motivo) return "Motivo de rechazo no válido";
+    tarjeta.motivoRechazo = motivo ?? null;
   }
 
   const datosProyecto = cuerpo.proyecto;
@@ -185,6 +201,8 @@ rutasDatos.post("/api/tarjetas", async (c) => {
     siguiente: tarjeta.siguiente ?? null,
     fechaSiguiente: tarjeta.fechaSiguiente ?? null,
     enPausa: tarjeta.enPausa ?? false,
+    canal: tarjeta.canal ?? null,
+    motivoRechazo: tarjeta.motivoRechazo ?? null,
     proyectoId,
     orden: await ultimaPosicion(db, etapa),
   });

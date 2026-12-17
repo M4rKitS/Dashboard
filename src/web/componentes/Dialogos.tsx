@@ -1,7 +1,7 @@
 import { useDatos } from "../datos/DatosProvider";
 import type { Evento, Proyecto, Recordatorio, Sistema, Tarea, Tarjeta } from "../datos/tipos";
 import {
-  opcionesCategoria, opcionesEtapa, opcionesEvento, opcionesProyecto, opcionesRepeticion, opcionesTipoProyecto, sugerenciasSector,
+  nombreMotivo, opcionesCanal, opcionesCategoria, opcionesEtapa, opcionesEvento, opcionesMotivo, opcionesProyecto, opcionesRepeticion, opcionesTipoProyecto, sugerenciasSector,
 } from "../lib/opciones";
 import { Comentarios } from "./Comentarios";
 import { Formulario, type CampoForm, type Pestana } from "./Formulario";
@@ -22,8 +22,10 @@ export function DialogoTarjeta({ tarjeta, etapa, onCerrar }: Cierre & { tarjeta?
     { id: "nombre", etiqueta: "Nombre", requerido: true, pestana: "ficha" },
     { id: "lugar", etiqueta: "Lugar", pestana: "ficha" },
     { id: "etapa", etiqueta: "Etapa", tipo: "botones", opciones: opcionesEtapa, pestana: "ficha", ayuda: "«Cliente» es cuando ya ha confirmado que hagas el proyecto para publicar." },
-    { id: "categoria", etiqueta: "Origen", tipo: "botones", opciones: opcionesCategoria, pestana: "ficha" },
+    { id: "categoria", etiqueta: "Tipo de contacto", tipo: "botones", opciones: opcionesCategoria, pestana: "ficha" },
     { id: "proyecto.sector", etiqueta: "Tipo de negocio", sugerencias: sugerenciasSector(datos), pestana: "ficha", ayuda: "Hostelería, clínica, taller… escribe el que sea." },
+    { id: "canal", etiqueta: "¿Por dónde llegó?", tipo: "select", opciones: opcionesCanal, pestana: "ficha", ayuda: "Sirve para ver qué canal te trae más clientes." },
+    { id: "motivoRechazo", etiqueta: "Motivo de rechazo", tipo: "select", opciones: opcionesMotivo, pestana: "ficha", ayuda: "Si dijo que no, apunta por qué: la tarjeta queda marcada como rechazada." },
     { id: "enPausa", etiqueta: "Poner en pausa", tipo: "casilla", pestana: "ficha" },
     { id: "nota", etiqueta: "Nota", tipo: "area", pestana: "ficha" },
     { id: "siguiente", etiqueta: "Siguiente paso", pestana: "paso" },
@@ -57,6 +59,7 @@ export function DialogoTarjeta({ tarjeta, etapa, onCerrar }: Cierre & { tarjeta?
             <span className={esCliente ? "etiqueta-cliente" : "etiqueta-prospecto"}>{esCliente ? "Cliente" : "Prospecto"}</span>
             <span className="etiqueta-etapa">Etapa: {tarjeta.etapa}</span>
             {tarjeta.enPausa && <span className="etiqueta-pausa">En pausa</span>}
+            {tarjeta.motivoRechazo && <span className="etiqueta-rechazo">Rechazado · {nombreMotivo[tarjeta.motivoRechazo]}</span>}
           </div>
         )
       }
@@ -71,6 +74,8 @@ export function DialogoTarjeta({ tarjeta, etapa, onCerrar }: Cierre & { tarjeta?
         nota: sinTexto(tarjeta?.nota),
         siguiente: sinTexto(tarjeta?.siguiente),
         fechaSiguiente: sinTexto(tarjeta?.fechaSiguiente),
+        canal: tarjeta?.canal ?? "",
+        motivoRechazo: tarjeta?.motivoRechazo ?? "",
         enPausa: tarjeta?.enPausa ?? false,
         "proyecto.estado": sinTexto(proyecto?.estado),
         "proyecto.demo": sinTexto(proyecto?.demo),

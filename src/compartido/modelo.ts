@@ -16,6 +16,14 @@ export type TipoEvento = (typeof TIPOS_EVENTO)[number];
 export const REPETICIONES = ["ninguna", "diaria", "semanal", "mensual"] as const;
 export type Repeticion = (typeof REPETICIONES)[number];
 
+/** Por dónde llegó un cliente o prospecto. */
+export const CANALES = ["instagram", "recomendacion", "prospeccion", "web", "linkedin", "otro"] as const;
+export type Canal = (typeof CANALES)[number];
+
+/** Por qué dijo que no (o dejó de responder). Si una tarjeta tiene motivo, cuenta como rechazada. */
+export const MOTIVOS_RECHAZO = ["precio", "sin-respuesta", "ya-tiene-web", "eligio-otro", "mal-momento", "no-encaja", "otro"] as const;
+export type MotivoRechazo = (typeof MOTIVOS_RECHAZO)[number];
+
 export const ESTADOS_LEAD = ["nuevo", "contactado", "interesado", "descartado"] as const;
 export type EstadoLead = (typeof ESTADOS_LEAD)[number];
 

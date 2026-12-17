@@ -1,5 +1,5 @@
 import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
-import { CATEGORIAS, ESTADOS_LEAD, REPETICIONES, TIPOS_EVENTO, TIPOS_PROYECTO } from "../compartido/modelo";
+import { CANALES, CATEGORIAS, MOTIVOS_RECHAZO, ESTADOS_LEAD, REPETICIONES, TIPOS_EVENTO, TIPOS_PROYECTO } from "../compartido/modelo";
 
 // Solo información del negocio. Nada de datos bancarios, gastos del hogar ni credenciales.
 // Para añadir una tabla nueva: se declara aquí, se genera la migración (npm run db:generar)
@@ -30,6 +30,10 @@ export const tarjetas = sqliteTable("tarjetas", {
   siguiente: text("siguiente"),
   fechaSiguiente: text("fecha_siguiente"),
   enPausa: integer("en_pausa", { mode: "boolean" }).notNull().default(false),
+  /** Por dónde llegó. Vacío hasta que lo apuntas. */
+  canal: text("canal", { enum: CANALES }),
+  /** Por qué dijo que no. Si tiene valor, la tarjeta cuenta como rechazada. */
+  motivoRechazo: text("motivo_rechazo", { enum: MOTIVOS_RECHAZO }),
   proyectoId: text("proyecto_id").references(() => proyectos.id),
   /** Posición dentro de su columna. */
   orden: integer("orden").notNull().default(0),
