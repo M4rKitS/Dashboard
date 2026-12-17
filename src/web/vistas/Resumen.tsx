@@ -8,6 +8,7 @@ import { useDatos } from "../datos/DatosProvider";
 import type { Tarea } from "../datos/tipos";
 import { fechaCorta, hoyISO, mesActual } from "../lib/fechas";
 import { POR_ANADIR } from "../lib/texto";
+import { Analisis } from "./Analisis";
 import "./Resumen.css";
 
 interface CifraProps {
@@ -175,6 +176,8 @@ export function Resumen() {
           </section>
         </div>
       </div>
+
+      <Analisis />
 
       <section className="tarjeta ingresos" aria-labelledby="ingresos-titulo">
         <div>

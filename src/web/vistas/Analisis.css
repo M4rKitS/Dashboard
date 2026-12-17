@@ -1,0 +1,63 @@
+.analisis-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+  .analisis-columnas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
+.analisis-subtitulo {
+  margin-bottom: 10px;
+  font: 700 1rem/1.3 var(--fuente);
+  color: var(--tinta);
+}
+
+.barras {
+  display: grid;
+  gap: 10px;
+}
+
+.barras li {
+  display: grid;
+  grid-template-columns: 150px minmax(60px, 1fr) 96px;
+  align-items: center;
+  gap: 12px;
+}
+
+.barras-nombre {
+  font-weight: 600;
+}
+
+.barras-pista {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--columna);
+}
+
+.barras-pista span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--azul);
+}
+
+.barras-valor {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.barras-valor .secundario {
+  font-weight: 500;
+}
+
+.analisis-pie {
+  margin-top: 10px;
+}
