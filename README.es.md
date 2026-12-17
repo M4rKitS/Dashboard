@@ -2,7 +2,7 @@
 
 🌐 [🇬🇧 English](README.md) · **🇪🇸 Español**
 
-> Un panel de control **local** para llevar un negocio freelance de desarrollo web: clientes, prospección, proyectos, calendario, recordatorios y el plan de Instagram, todo en una sola pantalla.
+> Un dashboard **local** para llevar un negocio freelance de desarrollo web: clientes, prospección, proyectos, calendario, recordatorios y el plan de Instagram, todo en una sola pantalla.
 
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
@@ -18,7 +18,7 @@
 
 ## ✨ ¿Para qué sirve?
 
-Cuando trabajas por tu cuenta, la información se reparte entre hojas de cálculo, notas, el calendario y la cabeza. Este panel junta lo que importa del negocio en un solo sitio, sin servicios de pago ni cuentas de terceros:
+Cuando trabajas por tu cuenta, la información se reparte entre hojas de cálculo, notas, el calendario y la cabeza. Este dashboard junta lo que importa del negocio en un solo sitio, sin servicios de pago ni cuentas de terceros:
 
 - 👥 **Saber en qué punto está cada cliente o prospecto** y cuál es el siguiente paso.
 - 🔎 **Ordenar la prospección**: qué negocios no tienen web, a quién escribir hoy.
@@ -31,10 +31,10 @@ Es de uso personal y funciona **solo en el ordenador**: no hay servidor en inter
 ## 🎬 Recorrido en vídeo
 
 <p align="center">
-  <a href="docs/video/panel-demo.mp4"><img src="docs/video/panel-demo.gif" alt="Recorrido animado por el panel" width="760"></a>
+  <a href="docs/video/panel-demo.mp4"><img src="docs/video/panel-demo.gif" alt="Recorrido animado por el dashboard" width="760"></a>
 </p>
 
-*Pulsa la animación para abrir el vídeo completo (55 s, MP4, 2560×1600).* El recorrido pasa por el resumen, arrastra una tarjeta entre etapas del seguimiento, enseña la prospección y el calendario, marca una tarea en Instagram › Hoy, abre la ficha de una publicación con su vista previa y el botón de copiar, cambia a la vista de mes y termina enseñando cómo el panel se actualiza solo cuando cambia el archivo del plan.
+*Pulsa la animación para abrir el vídeo completo (55 s, MP4, 2560×1600).* El recorrido pasa por el resumen, arrastra una tarjeta entre etapas del seguimiento, enseña la prospección y el calendario, marca una tarea en Instagram › Hoy, abre la ficha de una publicación con su vista previa y el botón de copiar, cambia a la vista de mes y termina enseñando cómo el dashboard se actualiza solo cuando cambia el archivo del plan.
 
 ## 📸 Capturas
 
@@ -83,7 +83,7 @@ flowchart LR
 | API | **Hono** sobre el runtime de **Cloudflare Workers** | Rutas pequeñas y tipadas; el mismo código podría desplegarse en Cloudflare. |
 | Base de datos | **Cloudflare D1** (SQLite local) con **Drizzle ORM** | Esquema en TypeScript y migraciones SQL versionadas. |
 | App instalable | **vite-plugin-pwa** | Se instala como app en el Dock y guarda la carcasa de la web. |
-| Servicio | **LaunchAgent de macOS** | El panel arranca solo al iniciar sesión y se levanta si se cae. |
+| Servicio | **LaunchAgent de macOS** | El dashboard arranca solo al iniciar sesión y se levanta si se cae. |
 
 ### 💡 Decisiones de diseño que merece la pena contar
 
@@ -122,7 +122,7 @@ flowchart LR
 
 ## 🖥️ Uso diario
 
-El panel queda encendido en **http://localhost:5180** desde que se inicia sesión en el Mac. Se puede instalar como app desde Chrome o Safari para tenerlo en el Dock.
+El dashboard queda encendido en **http://localhost:5180** desde que se inicia sesión en el Mac. Se puede instalar como app desde Chrome o Safari para tenerlo en el Dock.
 
 ```bash
 npm run servicio -- instalar     # lo deja encendido siempre (una sola vez)
@@ -152,11 +152,11 @@ Los datos reales (`datos-iniciales.json`, `semilla.sql`, `leads.sql`) **no se su
 
 ## 📸 La sección Instagram, en detalle
 
-El plan de publicaciones no se escribe en el panel: lo prepara otra herramienta en un archivo `dashboard/instagram.json`, que el panel **lee** y presenta. Lo que marca el usuario se guarda aparte, en la base de datos.
+El plan de publicaciones no se escribe en el dashboard: lo prepara otra herramienta en un archivo `dashboard/instagram.json`, que el dashboard **lee** y presenta. Lo que marca el usuario se guarda aparte, en la base de datos.
 
 - 🗂️ Formato del JSON, reglas de ids y ejemplo: [`docs/instagram-json.md`](docs/instagram-json.md).
 - 🕘 Todas las horas se enseñan en la zona horaria de España, aunque el plan esté escrito en otra.
-- 🙅 El panel **no publica nada, no se conecta a Instagram y no pide contraseñas**. Las historias se suben a mano.
+- 🙅 El dashboard **no publica nada, no se conecta a Instagram y no pide contraseñas**. Las historias se suben a mano.
 - 🔁 Se refresca solo: basta con guardar el JSON para ver el cambio.
 - 🧪 Variables para pruebas: `PANEL_INSTAGRAM` (carpeta) y `PANEL_INSTAGRAM_JSON` (otro JSON).
 
@@ -165,7 +165,7 @@ El plan de publicaciones no se escribe en el panel: lo prepara otra herramienta 
 ```bash
 npm run dev         # servidor de desarrollo en http://localhost:5173
 npm run typecheck   # comprueba los tipos
-npm run demo        # arranca el panel con datos de ejemplo inventados (se usó para las capturas y el vídeo)
+npm run demo        # arranca el dashboard con datos de ejemplo inventados (se usó para las capturas y el vídeo)
 npm run build       # comprueba tipos y compila
 ```
 

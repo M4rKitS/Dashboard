@@ -2,7 +2,7 @@
 
 🌐 **🇬🇧 English** · [🇪🇸 Español](README.es.md)
 
-> A **local** control panel for running a freelance web development business: clients, prospecting, projects, calendar, reminders and the Instagram content plan, all on one screen.
+> A **local** dashboard for running a freelance web development business: clients, prospecting, projects, calendar, reminders and the Instagram content plan, all on one screen.
 
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
@@ -19,7 +19,7 @@
 
 ## ✨ What is it for?
 
-When you work for yourself, information ends up spread across spreadsheets, notes, a calendar and your head. This panel brings the things that matter into one place, with no paid services or third-party accounts:
+When you work for yourself, information ends up spread across spreadsheets, notes, a calendar and your head. This dashboard brings the things that matter into one place, with no paid services or third-party accounts:
 
 - 👥 **Know where each client or prospect stands** and what the next step is.
 - 🔎 **Organise prospecting**: which businesses have no website, who to write to today.
@@ -32,10 +32,10 @@ It is for personal use and runs **only on the owner's computer**: no public serv
 ## 🎬 Video tour
 
 <p align="center">
-  <a href="docs/video/panel-demo.mp4"><img src="docs/video/panel-demo.gif" alt="Animated tour of the panel" width="760"></a>
+  <a href="docs/video/panel-demo.mp4"><img src="docs/video/panel-demo.gif" alt="Animated tour of the dashboard" width="760"></a>
 </p>
 
-*Click the animation to open the full video (55 s, MP4, 2560×1600).* The tour goes through the overview, drags a card between pipeline stages, browses prospecting and the calendar, ticks a task in Instagram › Today, opens a post page with its slide preview and copy button, switches to the month view, and finally shows the panel updating by itself when the plan file changes.
+*Click the animation to open the full video (55 s, MP4, 2560×1600).* The tour goes through the overview, drags a card between pipeline stages, browses prospecting and the calendar, ticks a task in Instagram › Today, opens a post page with its slide preview and copy button, switches to the month view, and finally shows the dashboard updating by itself when the plan file changes.
 
 ## 📸 Screenshots
 
@@ -84,7 +84,7 @@ flowchart LR
 | API | **Hono** on the **Cloudflare Workers** runtime | Small, typed routes; the same code could be deployed to Cloudflare. |
 | Database | **Cloudflare D1** (local SQLite) with **Drizzle ORM** | Schema in TypeScript and versioned SQL migrations. |
 | Installable app | **vite-plugin-pwa** | Installs as a Dock app and caches the app shell. |
-| Service | **macOS LaunchAgent** | The panel starts at login and comes back up if it crashes. |
+| Service | **macOS LaunchAgent** | The dashboard starts at login and comes back up if it crashes. |
 
 ### 💡 Design decisions worth telling
 
@@ -123,7 +123,7 @@ flowchart LR
 
 ## 🖥️ Daily use
 
-The panel stays on at **http://localhost:5180** from the moment you log in to the Mac. You can install it as an app from Chrome or Safari to keep it in the Dock.
+The dashboard stays on at **http://localhost:5180** from the moment you log in to the Mac. You can install it as an app from Chrome or Safari to keep it in the Dock.
 
 ```bash
 npm run servicio -- instalar     # keeps it always on (once)
@@ -153,11 +153,11 @@ The real data files (`datos-iniciales.json`, `semilla.sql`, `leads.sql`) are **n
 
 ## 📸 The Instagram section in detail
 
-The content plan is not written inside the panel: another tool prepares it in a `dashboard/instagram.json` file, which the panel **reads** and presents. What the user marks is stored separately, in the database.
+The content plan is not written inside the dashboard: another tool prepares it in a `dashboard/instagram.json` file, which the dashboard **reads** and presents. What the user marks is stored separately, in the database.
 
 - 🗂️ JSON format, id rules and an example: [`docs/instagram-json.md`](docs/instagram-json.md) *(in Spanish)*.
 - 🕘 Every time is shown in Spain's time zone, even if the plan is written in another one.
-- 🙅 The panel **publishes nothing, never connects to Instagram and never asks for passwords**. Stories are uploaded by hand.
+- 🙅 The dashboard **publishes nothing, never connects to Instagram and never asks for passwords**. Stories are uploaded by hand.
 - 🔁 It refreshes by itself: saving the JSON is enough to see the change.
 - 🧪 Variables for testing: `PANEL_INSTAGRAM` (folder) and `PANEL_INSTAGRAM_JSON` (another JSON file).
 
@@ -166,7 +166,7 @@ The content plan is not written inside the panel: another tool prepares it in a 
 ```bash
 npm run dev         # development server at http://localhost:5173
 npm run typecheck   # type check
-npm run demo        # starts the panel with invented sample data (used for the screenshots and the video)
+npm run demo        # starts the dashboard with invented sample data (used for the screenshots and the video)
 npm run build       # type check and build
 ```
 
