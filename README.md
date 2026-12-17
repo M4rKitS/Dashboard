@@ -1,4 +1,4 @@
-# 🧭 Panel M4rKitS.dev
+# 🧭 Dashboard M4rKitS.dev
 
 🌐 **🇬🇧 English** · [🇪🇸 Español](README.es.md)
 
@@ -35,9 +35,11 @@ It is for personal use and runs **only on the owner's computer**: no public serv
   <a href="docs/video/panel-demo.mp4"><img src="docs/video/panel-demo.gif" alt="Animated tour of the panel" width="760"></a>
 </p>
 
-*Click the animation to open the full video (55 s, MP4).* The tour goes through the overview, drags a card between pipeline stages, browses prospecting and the calendar, ticks a task in Instagram › Today, opens a post page with its slide preview and copy button, switches to the month view, and finally shows the panel updating by itself when the plan file changes.
+*Click the animation to open the full video (55 s, MP4, 2560×1600).* The tour goes through the overview, drags a card between pipeline stages, browses prospecting and the calendar, ticks a task in Instagram › Today, opens a post page with its slide preview and copy button, switches to the month view, and finally shows the panel updating by itself when the plan file changes.
 
 ## 📸 Screenshots
+
+*Captured at retina resolution (2560×1600), so they stay sharp when you zoom in.*
 
 | | |
 |---|---|

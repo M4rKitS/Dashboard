@@ -1,4 +1,4 @@
-# 🧭 Panel M4rKitS.dev
+# 🧭 Dashboard M4rKitS.dev
 
 🌐 [🇬🇧 English](README.md) · **🇪🇸 Español**
 
@@ -34,9 +34,11 @@ Es de uso personal y funciona **solo en el ordenador**: no hay servidor en inter
   <a href="docs/video/panel-demo.mp4"><img src="docs/video/panel-demo.gif" alt="Recorrido animado por el panel" width="760"></a>
 </p>
 
-*Pulsa la animación para abrir el vídeo completo (55 s, MP4).* El recorrido pasa por el resumen, arrastra una tarjeta entre etapas del seguimiento, enseña la prospección y el calendario, marca una tarea en Instagram › Hoy, abre la ficha de una publicación con su vista previa y el botón de copiar, cambia a la vista de mes y termina enseñando cómo el panel se actualiza solo cuando cambia el archivo del plan.
+*Pulsa la animación para abrir el vídeo completo (55 s, MP4, 2560×1600).* El recorrido pasa por el resumen, arrastra una tarjeta entre etapas del seguimiento, enseña la prospección y el calendario, marca una tarea en Instagram › Hoy, abre la ficha de una publicación con su vista previa y el botón de copiar, cambia a la vista de mes y termina enseñando cómo el panel se actualiza solo cuando cambia el archivo del plan.
 
 ## 📸 Capturas
+
+*Capturadas en resolución retina (2560×1600), así que se ven nítidas al ampliarlas.*
 
 | | |
 |---|---|
