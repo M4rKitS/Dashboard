@@ -435,6 +435,66 @@
   font-weight: 600;
 }
 
+.ig-tareas-cal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--borde);
+}
+
+.ig-tarea-cal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+}
+
+.ig-tarea-cal-marca {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--texto-secundario);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ig-tarea-cal-hora {
+  margin-left: auto;
+  color: var(--texto-secundario);
+  font-size: 0.8125rem;
+}
+
+.ig-tarea-cal.hecha {
+  color: var(--texto-secundario);
+}
+
+.ig-tarea-cal.hecha .ig-tarea-cal-marca {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: #fff;
+}
+
+.ig-tarea-cal.hecha .ig-tarea-cal-texto,
+.ig-mes-tarea.hecha {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.ig-mes-tarea {
+  display: block;
+  overflow: hidden;
+  color: var(--texto-secundario);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .ig-mes {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

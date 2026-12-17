@@ -1,19 +1,40 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { cuadriculaMes, diaSemana, fechaLarga, lunesDe, mayuscula, nombreDia, primeroDelMes, sumarDias, sumarMeses, tituloMes } from "./fechas";
 import { useInstagram } from "./InstagramProvider";
 import { PENDIENTE, TarjetaPieza, nombreFormato } from "./piezas";
+import { todasLasTareas, type TareaDia } from "./tareas";
 
 type Modo = "semana" | "mes";
 
+/** Una tarea del día en el calendario: tachada y con ✓ cuando ya está hecha. */
+function TareaCal({ tarea, hecha }: { tarea: TareaDia; hecha: boolean }) {
+  return (
+    <li className={`ig-tarea-cal${hecha ? " hecha" : ""}`}>
+      <span className="ig-tarea-cal-marca" aria-hidden="true">
+        {hecha ? "✓" : ""}
+      </span>
+      {hecha && <span className="solo-lector">Hecha: </span>}
+      <span className="ig-tarea-cal-texto">{tarea.texto}</span>
+      {tarea.hora && <span className="ig-tarea-cal-hora">{tarea.hora}</span>}
+    </li>
+  );
+}
+
 export function CalendarioIg() {
-  const { piezas, hoy, datos } = useInstagram();
+  const { piezas, hoy, datos, marcas } = useInstagram();
   const [modo, setModo] = useState<Modo>("semana");
   const [ancla, setAncla] = useState(hoy);
 
   const porDia = (f: string) => piezas.filter((p) => p.cuando.fecha === f);
 
   const lunes = lunesDe(ancla);
+  // Tareas del tramo que se ve (semana o mes), para tacharlas si ya están hechas.
+  const cuadricula = cuadriculaMes(ancla);
+  const desde = modo === "semana" ? lunes : (cuadricula[0] ?? lunes);
+  const hasta = modo === "semana" ? sumarDias(lunes, 6) : (cuadricula[cuadricula.length - 1] ?? lunes);
+  const tareas = useMemo(() => todasLasTareas(datos, piezas, desde, hasta), [datos, piezas, desde, hasta]);
+  const tareasDe = (f: string) => tareas.filter((t) => t.fecha === f);
   const semana = Array.from({ length: 7 }, (_, i) => sumarDias(lunes, i));
   const infoSemana = (datos.semanas ?? []).find((s) => s.desde && s.hasta && s.desde <= lunes && lunes <= s.hasta);
   const sinDia = piezas.filter((p) => !p.cuando.fecha && p.semana && p.semana >= lunes && p.semana <= sumarDias(lunes, 6));
@@ -59,6 +80,7 @@ export function CalendarioIg() {
         <ol className="ig-semana">
           {semana.map((f) => {
             const delDia = porDia(f);
+            const tareasDia = tareasDe(f);
             return (
               <li key={f} className={`ig-dia-semana${f === hoy ? " es-hoy" : ""}`}>
                 <h3>
@@ -76,6 +98,13 @@ export function CalendarioIg() {
                     ))}
                   </ul>
                 )}
+                {tareasDia.length > 0 && (
+                  <ul className="ig-tareas-cal" aria-label="Tareas del día">
+                    {tareasDia.map((t) => (
+                      <TareaCal key={t.clave} tarea={t} hecha={!!marcas.tareas[t.clave]} />
+                    ))}
+                  </ul>
+                )}
               </li>
             );
           })}
@@ -87,8 +116,9 @@ export function CalendarioIg() {
               {mayuscula(nombreDia(d)).slice(0, 3)}
             </div>
           ))}
-          {cuadriculaMes(ancla).map((f) => {
+          {cuadricula.map((f) => {
             const delDia = porDia(f);
+            const tareasDia = tareasDe(f).filter((t) => !t.repetida);
             const fuera = f.slice(0, 7) !== primeroDelMes(ancla).slice(0, 7);
             return (
               <button
@@ -109,6 +139,13 @@ export function CalendarioIg() {
                     {p.idioma ? ` ${p.idioma.toUpperCase()}` : ""}
                   </span>
                 ))}
+                {tareasDia.slice(0, 3).map((t) => (
+                  <span key={t.clave} title={t.texto} className={`ig-mes-tarea${marcas.tareas[t.clave] ? " hecha" : ""}`}>
+                    {marcas.tareas[t.clave] && <span className="solo-lector">Hecha: </span>}
+                    {t.texto}
+                  </span>
+                ))}
+                {tareasDia.length > 3 && <span className="ig-mes-tarea">+{tareasDia.length - 3} más</span>}
               </button>
             );
           })}
