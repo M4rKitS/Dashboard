@@ -46,6 +46,7 @@ It is for personal use and runs **only on the owner's computer**: no public serv
 | **🗓️ Calendar**<br>![Calendar](docs/capturas/05-calendario.png) | **⏰ Reminders**<br>![Reminders](docs/capturas/06-recordatorios.png) |
 | **📸 Instagram · Today**<br>![Instagram, today](docs/capturas/07-instagram-hoy.png) | **📅 Instagram · Calendar**<br>![Instagram, calendar](docs/capturas/08-instagram-calendario.png) |
 | **🧾 A post's detail page**<br>![Post detail](docs/capturas/09-instagram-ficha.png) | **🤔 Pending decisions**<br>![Decisions](docs/capturas/10-instagram-decisiones.png) |
+| **🧭 Where clients come from and why they say no**<br>![What works](docs/capturas/12-resumen-analisis.png) | **🙅 Noting a rejection on a card**<br>![Rejection on a card](docs/capturas/13-ficha-rechazo.png) |
 
 Also designed for mobile, with big tap targets:
 
@@ -55,10 +56,10 @@ Also designed for mobile, with big tap targets:
 
 | Section | What it does |
 |---|---|
-| 📊 **Overview** (*Resumen*) | Business figures, this week's tasks and upcoming reminders. |
-| 🧲 **Pipeline** (*Seguimiento*) | Stage board (Prospect → Contacted → Proposal → Client → In development → Delivered) with drag and drop. |
+| 📊 **Overview** (*Resumen*) | Business figures, this week's tasks, upcoming reminders and a *What works* card: which channel brings clients and why prospects say no. |
+| 🧲 **Pipeline** (*Seguimiento*) | Stage board (Prospect → Contacted → Proposal → Client → In development → Delivered) with drag and drop. Each card records how the client arrived (Instagram, referral, cold outreach…) and, if they decline, the reason. |
 | 🔎 **Prospecting** (*Prospección*) | Your own prospects with business type, plus a list of companies imported from a CSV, with filters and per-company follow-up. |
-| 🧱 **Projects** (*Proyectos*) | Clients and personal projects, with tabbed detail pages, dated comments and a button to resume work on the project. |
+| 🧱 **Projects** (*Proyectos*) | Clients and personal projects, with tabbed detail pages, dated comments. |
 | 🗓️ **Calendar** (*Calendario*) | Monthly agenda; the dated "next steps" of the pipeline cards show up automatically. |
 | ⏰ **Reminders** (*Recordatorios*) | Alerts with date, time and repetition (daily, weekly, monthly), shown as Mac notifications. |
 | 📸 **Instagram** | Content plan: what to do today, calendar, post pages, routine, strategy, highlights, decisions and results. |

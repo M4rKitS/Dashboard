@@ -45,6 +45,7 @@ Es de uso personal y funciona **solo en el ordenador**: no hay servidor en inter
 | **🗓️ Calendario**<br>![Calendario](docs/capturas/05-calendario.png) | **⏰ Recordatorios**<br>![Recordatorios](docs/capturas/06-recordatorios.png) |
 | **📸 Instagram · Hoy**<br>![Instagram, hoy](docs/capturas/07-instagram-hoy.png) | **📅 Instagram · Calendario**<br>![Instagram, calendario](docs/capturas/08-instagram-calendario.png) |
 | **🧾 Ficha de una publicación**<br>![Ficha de publicación](docs/capturas/09-instagram-ficha.png) | **🤔 Decisiones pendientes**<br>![Decisiones](docs/capturas/10-instagram-decisiones.png) |
+| **🧭 Por dónde llegan los clientes y por qué dicen que no**<br>![Qué te funciona](docs/capturas/12-resumen-analisis.png) | **🙅 Apuntar un rechazo en una tarjeta**<br>![Rechazo en una tarjeta](docs/capturas/13-ficha-rechazo.png) |
 
 Y pensado también para el móvil, con botones grandes:
 
@@ -54,10 +55,10 @@ Y pensado también para el móvil, con botones grandes:
 
 | Sección | Qué hace |
 |---|---|
-| 📊 **Resumen** | Cifras del negocio, tareas de la semana y próximos recordatorios. |
-| 🧲 **Seguimiento** | Tablero por etapas (Prospecto → Contactado → Propuesta → Cliente → En desarrollo → Entregado) con arrastrar y soltar. |
+| 📊 **Resumen** | Cifras del negocio, tareas de la semana, próximos recordatorios y una tarjeta *Qué te funciona*: por qué canal llegan los clientes y por qué te dicen que no. |
+| 🧲 **Seguimiento** | Tablero por etapas (Prospecto → Contactado → Propuesta → Cliente → En desarrollo → Entregado) con arrastrar y soltar. Cada tarjeta guarda por dónde llegó el cliente (Instagram, recomendación, prospección en frío…) y, si dice que no, el motivo. |
 | 🔎 **Prospección** | Tus prospectos con tipo de negocio y una lista de empresas importada de un CSV, con filtros y seguimiento de cada una. |
-| 🧱 **Proyectos** | Clientes y proyectos propios, con ficha por pestañas, comentarios con fecha y botón para seguir trabajando en el proyecto. |
+| 🧱 **Proyectos** | Clientes y proyectos propios, con ficha por pestañas, comentarios con fecha. |
 | 🗓️ **Calendario** | Agenda mensual; los «siguientes pasos» con fecha de las tarjetas aparecen solos. |
 | ⏰ **Recordatorios** | Avisos con fecha, hora y repetición (diaria, semanal, mensual), que salen como notificación del Mac. |
 | 📸 **Instagram** | Plan de publicaciones: qué hacer hoy, calendario, fichas, rutina, estrategia, destacadas, decisiones y resultados. |

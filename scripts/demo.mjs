@@ -39,17 +39,19 @@ const proyectos = [
   ["demo-p4", "Escuela de Surf Marejada", "prospecto", "Propuesta", "Cádiz", null, null, null, null, "Deporte"],
   ["demo-p5", "Estudio Dental Brisa", "prospecto", "Prospecto", "Murcia", null, null, null, null, "Salud"],
   ["demo-p6", "Cervecería Faro Azul", "prospecto", "Contactado", "Castellón", null, null, null, null, "Hostelería"],
+  ["demo-p8", "Taller Mecánico Rápido", "prospecto", "Rechazado", "Albacete", null, null, null, null, "Automoción"],
   ["demo-p7", "Portfolio propio", "propio", "En marcha", null, "https://demo.example.com/portfolio", "Astro", null, null, null],
 ];
 
-// id, nombre, lugar, categoria, etapa, nota, siguiente, fechaSiguiente, enPausa, proyectoId, orden
+// id, nombre, lugar, categoria, etapa, nota, siguiente, fechaSiguiente, enPausa, proyectoId, orden, canal, motivoRechazo
 const tarjetas = [
-  ["demo-t1", "Floristería Margarita Salvaje", "Elche", "fria", "Prospecto", "Instagram sin enlace. Pide los pedidos por mensaje.", "Enviar la demo de 1 página", dia(2), 0, "demo-p3", 0],
-  ["demo-t2", "Estudio Dental Brisa", "Murcia", "fria", "Prospecto", "Web antigua, no se ve bien en el móvil.", "Preparar la demo", dia(5), 0, "demo-p5", 1],
-  ["demo-t3", "Cervecería Faro Azul", "Castellón", "cercana", "Contactado", "Contestó al primer mensaje.", "Llamar para ver la carta", dia(1), 0, "demo-p6", 0],
-  ["demo-t4", "Escuela de Surf Marejada", "Cádiz", "fria", "Propuesta", "Propuesta enviada: landing y reservas.", "Preguntar si la ha visto", dia(3), 0, "demo-p4", 0],
-  ["demo-t5", "Panadería Trigo & Luna", "Valencia", "cercana", "En desarrollo", "Falta el texto de la sección «Quiénes somos».", "Enseñar la primera versión", dia(4), 0, "demo-p1", 0],
-  ["demo-t6", "Fisioterapia Aurora", "Alicante", "cercana", "Entregado", "Web publicada. Mantenimiento mensual.", "Revisar estadísticas del mes", dia(20), 0, "demo-p2", 0],
+  ["demo-t1", "Floristería Margarita Salvaje", "Elche", "fria", "Prospecto", "Instagram sin enlace. Pide los pedidos por mensaje.", "Enviar la demo de 1 página", dia(2), 0, "demo-p3", 0, "instagram", null],
+  ["demo-t2", "Estudio Dental Brisa", "Murcia", "fria", "Prospecto", "Web antigua, no se ve bien en el móvil.", "Preparar la demo", dia(5), 0, "demo-p5", 1, "prospeccion", null],
+  ["demo-t3", "Cervecería Faro Azul", "Castellón", "cercana", "Contactado", "Contestó al primer mensaje.", "Llamar para ver la carta", dia(1), 0, "demo-p6", 0, "recomendacion", null],
+  ["demo-t4", "Escuela de Surf Marejada", "Cádiz", "fria", "Propuesta", "Propuesta enviada: landing y reservas.", "Preguntar si la ha visto", dia(3), 0, "demo-p4", 0, "instagram", null],
+  ["demo-t5", "Panadería Trigo & Luna", "Valencia", "cercana", "En desarrollo", "Falta el texto de la sección «Quiénes somos».", "Enseñar la primera versión", dia(4), 0, "demo-p1", 0, "recomendacion", null],
+  ["demo-t7", "Taller Mecánico Rápido", "Albacete", "fria", "Contactado", "Le gustó la demo pero ya tenía web hecha por un familiar.", null, null, 0, "demo-p8", 1, "prospeccion", "ya-tiene-web"],
+  ["demo-t6", "Fisioterapia Aurora", "Alicante", "cercana", "Entregado", "Web publicada. Mantenimiento mensual.", "Revisar estadísticas del mes", dia(20), 0, "demo-p2", 0, "instagram", null],
 ];
 
 const tareas = [
@@ -286,7 +288,7 @@ const sql = [
   "DELETE FROM sistemas; DELETE FROM leads; DELETE FROM proyectos; DELETE FROM ajustes;",
   "DELETE FROM instagram_tareas; DELETE FROM instagram_resultados; DELETE FROM instagram_decisiones;",
   ...proyectos.map((p) => `INSERT INTO proyectos (id, nombre, tipo, estado, lugar, demo, stack, repo, carpeta, sector) VALUES (${p.map(q).join(", ")});`),
-  ...tarjetas.map((t) => `INSERT INTO tarjetas (id, nombre, lugar, categoria, etapa, nota, siguiente, fecha_siguiente, en_pausa, proyecto_id, orden) VALUES (${[t[0], t[1], t[2], t[3], t[4], t[5], t[6], t[7]].map(q).join(", ")}, ${b(t[8])}, ${q(t[9])}, ${t[10]});`),
+  ...tarjetas.map((t) => `INSERT INTO tarjetas (id, nombre, lugar, categoria, etapa, nota, siguiente, fecha_siguiente, en_pausa, proyecto_id, orden, canal, motivo_rechazo) VALUES (${[t[0], t[1], t[2], t[3], t[4], t[5], t[6], t[7]].map(q).join(", ")}, ${b(t[8])}, ${q(t[9])}, ${t[10]}, ${q(t[11])}, ${q(t[12])});`),
   ...tareas.map((t) => `INSERT INTO tareas (id, titulo, contexto, hecha, orden) VALUES (${q(t[0])}, ${q(t[1])}, ${q(t[2])}, ${b(t[3])}, ${t[4]});`),
   ...eventos.map((e) => `INSERT INTO eventos (id, titulo, fecha, hora, hora_fin, tipo, nota, proyecto_id) VALUES (${e.map(q).join(", ")});`),
   ...recordatorios.map((r) => `INSERT INTO recordatorios (id, titulo, fecha, hora, repeticion, hecho, nota, proyecto_id) VALUES (${[r[0], r[1], r[2], r[3], r[4]].map(q).join(", ")}, ${b(r[5])}, ${q(r[6])}, ${q(r[7])});`),
