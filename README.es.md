@@ -49,10 +49,6 @@ Es de uso personal y funciona **solo en el ordenador**: no hay servidor en inter
 | **🧾 Ficha de una publicación**<br>![Ficha de publicación](docs/capturas/09-instagram-ficha.png) | **🤔 Decisiones pendientes**<br>![Decisiones](docs/capturas/10-instagram-decisiones.png) |
 | **🧭 Por dónde llegan los clientes y por qué dicen que no**<br>![Qué te funciona](docs/capturas/12-resumen-analisis.png) | **🙅 Apuntar un rechazo en una tarjeta**<br>![Rechazo en una tarjeta](docs/capturas/13-ficha-rechazo.png) |
 
-Y pensado también para el móvil, con botones grandes:
-
-<p align="center"><img src="docs/capturas/11-movil-hoy.jpg" alt="Vista móvil de la sección Hoy de Instagram" width="280"></p>
-
 ## 🧩 Secciones
 
 | Sección | Qué hace |
@@ -184,5 +180,5 @@ Tras cualquier `npm install` en una carpeta sincronizada con iCloud, ejecuta `np
 
 ## 🧭 Siguientes pasos y límites
 
-- Todavía no hay pruebas automáticas; se ha probado a mano en escritorio y móvil.
+- Todavía no hay pruebas automáticas; se ha probado a mano en el Mac.
 - Está pensado para un solo usuario y un solo equipo: no hay cuentas ni sincronización entre dispositivos.

@@ -50,10 +50,6 @@ It is for personal use and runs **only on the owner's computer**: no public serv
 | **🧾 A post's detail page**<br>![Post detail](docs/capturas/09-instagram-ficha.png) | **🤔 Pending decisions**<br>![Decisions](docs/capturas/10-instagram-decisiones.png) |
 | **🧭 Where clients come from and why they say no**<br>![What works](docs/capturas/12-resumen-analisis.png) | **🙅 Noting a rejection on a card**<br>![Rejection on a card](docs/capturas/13-ficha-rechazo.png) |
 
-Also designed for mobile, with big tap targets:
-
-<p align="center"><img src="docs/capturas/11-movil-hoy.jpg" alt="Mobile view of the Instagram Today screen" width="280"></p>
-
 ## 🧩 Sections
 
 | Section | What it does |
@@ -185,5 +181,5 @@ After any `npm install` in an iCloud-synced folder, run `npm run icloud`: it mov
 
 ## 🧭 Next steps and limits
 
-- There are no automated tests yet; it has been tested by hand on desktop and mobile.
+- There are no automated tests yet; it has been tested by hand on the Mac.
 - It is meant for a single user on a single machine: no accounts and no syncing between devices.
